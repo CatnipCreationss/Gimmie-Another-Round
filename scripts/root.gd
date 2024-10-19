@@ -9,8 +9,9 @@ var num_bottles = 10
 
 
 func _ready():
-	var custom_cursor = load("res://assets/tempCursor.PNG") # Variable for the mouse image
-	Input.set_custom_mouse_cursor(custom_cursor) # Sets the mouse to the image
+	var custom_cursor = load("res://assets/target.PNG") # Variable for the mouse image
+	var hotspot = Vector2(32, 32)  # This centers the target, might wanna make it smaller....
+	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, hotspot)
 	
 	#left
 	leftspawn.append($spawnpoints/left/markerL11)

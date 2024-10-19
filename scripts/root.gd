@@ -66,9 +66,12 @@ func spawn_bottles(count):
 		
 		var bottle_instance = bottlescene.instantiate()  # Create a bottle instance
 		var random_index = randi_range(0, totalspawn.size()-1)  # Get a random spawn point
+		#print(totalspawn.size())
 		var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
 		bottle_instance.position = spawn_position  # Set the bottle's position
+		#print(bottle_instance.position)
 		add_child(bottle_instance)  # Add the bottle to the scene
 		
-		totalspawn.erase(random_index) #Apparently they use erase and not remove in Godot
-		print(i)
+		totalspawn.remove_at(random_index) #Apparently they use erase and not remove in Godot
+		#print(random_index)
+		#print(totalspawn)

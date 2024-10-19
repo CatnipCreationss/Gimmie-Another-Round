@@ -1,12 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://db5vpa5m8ugkq"]
+[gd_scene load_steps=4 format=3 uid="uid://db5vpa5m8ugkq"]
 
 [ext_resource type="Texture2D" uid="uid://pum8yidu06yj" path="res://assets/tempBottle.PNG" id="1_esjof"]
+[ext_resource type="Script" path="res://scripts/bottle.gd" id="1_morep"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g665s"]
 size = Vector2(92, 198)
 
 [node name="bottle" type="Area2D"]
 scale = Vector2(0.5, 0.5)
+script = ExtResource("1_morep")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_esjof")
@@ -14,3 +16,5 @@ texture = ExtResource("1_esjof")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1, -1)
 shape = SubResource("RectangleShape2D_g665s")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

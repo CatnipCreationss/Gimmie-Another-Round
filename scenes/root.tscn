@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=7 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
 [ext_resource type="Texture2D" uid="uid://d2d0rdfjanxpk" path="res://assets/background.png" id="1_wly6u"]
 [ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
 [ext_resource type="Script" path="res://scenes/score.gd" id="4_x5eu8"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="5_nmldb"]
+[ext_resource type="Script" path="res://scenes/timer_bar.gd" id="6_m68t7"]
 
 [node name="Root" type="Node2D"]
 script = ExtResource("1_lt8k8")
@@ -152,4 +153,26 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TimerBar" type="Line2D" parent="."]
+position = Vector2(4, 24)
+points = PackedVector2Array(30, 62, 990, 62)
+width = 80.0
+default_color = Color(1, 0.8, 0.2, 1)
+script = ExtResource("6_m68t7")
+
+[node name="Timer" type="Timer" parent="TimerBar"]
+wait_time = 0.5
+autostart = true
+
+[node name="ColorRect" type="ColorRect" parent="TimerBar"]
+z_index = -1
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 1000.0
+offset_bottom = 116.0
+mouse_filter = 2
+color = Color(0.462745, 0.32549, 0.223529, 1)
+
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
+[connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
+[connection signal="timeout" from="TimerBar/Timer" to="TimerBar" method="_on_timer_timeout"]

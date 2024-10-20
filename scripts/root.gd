@@ -76,7 +76,7 @@ func spawn_bottles(count):
 		# Set the order number for the bottle
 		bottle_instance.set("order", i + 1)
 		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit) #Connecting each bottle to the hit signal 
-
+		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss) #Connecting each bottle to the miss signal 
 		# Sets the label node text to display the bottle's order number so the player knows which one to shoot
 		var label = bottle_instance.get_node("Label") # Goes to the label node of the bottle
 		label.text = str(i + 1)
@@ -91,3 +91,6 @@ func spawn_bottles(count):
 
 func _on_bottle_bottle_hit() -> void:
 	$Score.update_score() #Update score :0
+
+func _on_bottle_bottle_miss() -> void:
+	$TimerBar.decrease_missed_bottle_time() 

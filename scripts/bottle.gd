@@ -2,8 +2,8 @@ extends Area2D
 
 var tmp = 0 # Debugging spawn locations
 var order = 0  # Sets the order on which it has to get shot
-signal bottle_hit #Bottle hit singal
-
+signal bottle_hit #Bottle hit signal
+signal bottle_miss #Bottle hit signal
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -21,4 +21,5 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 			get_parent().set("next_bottle_to_shoot", order + 1)  # Increment the next bottle number pn the root node
 			queue_free()  # Despawn the bottle
 		else:
+			emit_signal("bottle_miss")
 			print("Wrong bottle: " + str(order)) # Debugging

@@ -1,7 +1,14 @@
+<<<<<<< HEAD
 [gd_scene load_steps=4 format=3 uid="uid://dslwhw1hsrsjj"]
 
 [ext_resource type="Script" path="res://scripts/bottle.gd" id="1_morep"]
 [ext_resource type="Texture2D" path="res://assets/bottle.png" id="2_vv41a"]
+=======
+[gd_scene load_steps=4 format=3 uid="uid://db5vpa5m8ugkq"]
+
+[ext_resource type="Script" path="res://scripts/bottle.gd" id="1_morep"]
+[ext_resource type="Texture2D" uid="uid://be7ekkmd15n2t" path="res://assets/bottle.png" id="2_vv41a"]
+>>>>>>> 8ff32d86807522d710203eb2e4126f6c93d884b1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g665s"]
 size = Vector2(116, 247)

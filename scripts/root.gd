@@ -56,8 +56,6 @@ func _ready():
 	spawn_bottles(num_bottles)
 
 
-
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
@@ -75,14 +73,13 @@ func spawn_bottles(count):
 		var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
 		bottle_instance.position = spawn_position  # Set the bottle's position
 		#print(bottle_instance.position)
-		
 		# Set the order number for the bottle
 		bottle_instance.set("order", i + 1)
+		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit) #Connecting each bottle to the hit signal 
 
 		# Sets the label node text to display the bottle's order number so the player knows which one to shoot
 		var label = bottle_instance.get_node("Label") # Goes to the label node of the bottle
 		label.text = str(i + 1)
-		
 		
 		
 		add_child(bottle_instance)  # Add the bottle to the scene
@@ -91,3 +88,6 @@ func spawn_bottles(count):
 		# Apparently erased is for ID, and remove_at is for indexes oops
 		#print(random_index)
 		#print(totalspawn)
+
+func _on_bottle_bottle_hit() -> void:
+	$Score.update_score() #Update score :0

@@ -19,7 +19,7 @@ grow_vertical = 2
 texture = ExtResource("1_wly6u")
 
 [node name="bottle" parent="." instance=ExtResource("2_40jd2")]
-position = Vector2(112, 352)
+position = Vector2(229, 1098)
 
 [node name="spawnpoints" type="Node" parent="."]
 

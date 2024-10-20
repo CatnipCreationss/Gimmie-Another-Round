@@ -5,13 +5,17 @@ var leftspawn = []
 var centerspawn = []
 var rightspawn = []
 
-var num_bottles = 10
+var next_bottle_to_shoot = 1 # For the shooitng order system
+
+var num_bottles = 5 # How many bottles to spawn
 
 
 func _ready():
 	var custom_cursor = load("res://assets/target.PNG") # Variable for the mouse image
-	var hotspot = Vector2(32, 32)  # This centers the target, might wanna make it smaller....
-	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, hotspot)
+	var mouse = Vector2(32, 32)  # This centers the target, might wanna make it smaller.... I already shrunk it from 494x494 to 64x64 oop sorry Kate
+	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
+	
+	# Organized for debugging purposes
 	
 	#left
 	leftspawn.append($spawnpoints/left/markerL11)
@@ -63,7 +67,7 @@ func spawn_bottles(count):
 
 	for i in range(count):
 		if totalspawn.size() == 0:
-			return  -1 # Stop if there are no more spawn points available
+			return  -1 # Stop if there are no more spawn points available somehow lmao
 		
 		var bottle_instance = bottlescene.instantiate()  # Create a bottle instance
 		var random_index = randi_range(0, totalspawn.size()-1)  # Get a random spawn point
@@ -71,8 +75,19 @@ func spawn_bottles(count):
 		var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
 		bottle_instance.position = spawn_position  # Set the bottle's position
 		#print(bottle_instance.position)
+		
+		# Set the order number for the bottle
+		bottle_instance.set("order", i + 1)
+
+		# Sets the label node text to display the bottle's order number so the player knows which one to shoot
+		var label = bottle_instance.get_node("Label") # Goes to the label node of the bottle
+		label.text = str(i + 1)
+		
+		
+		
 		add_child(bottle_instance)  # Add the bottle to the scene
 		
 		totalspawn.remove_at(random_index) #Apparently they use erase and not remove in Godot
+		# Apparently erased is for ID, and remove_at is for indexes oops
 		#print(random_index)
 		#print(totalspawn)

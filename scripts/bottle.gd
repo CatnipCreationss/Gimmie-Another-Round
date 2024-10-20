@@ -1,6 +1,8 @@
 extends Area2D
 
-var tmp = 0
+var tmp = 0 # Debugging spawn locations
+var order = 0  # Sets the order on which it has to get shot
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -8,7 +10,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	tmp+=1
+	tmp+=1 # Debugging spawn locations
 	
 	
 
@@ -16,5 +18,10 @@ func _process(delta: float) -> void:
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		print(tmp)
-		queue_free() # This will despawn the bottle
+		# Check if this is the correct bottle to shoot
+		if order == get_parent().get("next_bottle_to_shoot"): # Goes to the parent node, the root/main scene. Checks if the bottle "order" is the scene "order" so ensure the right bottle is deleted and the others aren't
+			print("Correct bottle: " + str(order)) # Debugging
+			get_parent().set("next_bottle_to_shoot", order + 1)  # Increment the next bottle number pn the root node
+			queue_free()  # Despawn the bottle
+		else:
+			print("Wrong bottle: " + str(order)) # Debugging

@@ -7,7 +7,7 @@
 size = Vector2(116, 247)
 
 [node name="bottle" type="Area2D"]
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.3, 0.3)
 script = ExtResource("1_morep")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -17,5 +17,13 @@ texture = ExtResource("2_vv41a")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_g665s")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -56.6667
+offset_top = -153.333
+offset_right = 72.3333
+offset_bottom = -65.3333
+theme_override_font_sizes/font_size = 128
+text = "Test"
 
 [connection signal="input_event" from="." to="." method="_on_input_event"]

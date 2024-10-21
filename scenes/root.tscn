@@ -3,9 +3,9 @@
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
 [ext_resource type="Texture2D" uid="uid://d2d0rdfjanxpk" path="res://assets/background.png" id="1_wly6u"]
 [ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
-[ext_resource type="Script" path="res://scenes/score.gd" id="4_x5eu8"]
+[ext_resource type="Script" path="res://scripts/score.gd" id="4_x5eu8"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="5_nmldb"]
-[ext_resource type="Script" path="res://scenes/timer_bar.gd" id="6_m68t7"]
+[ext_resource type="Script" path="res://scripts/timer_bar.gd" id="6_m68t7"]
 
 [node name="Root" type="Node2D"]
 script = ExtResource("1_lt8k8")

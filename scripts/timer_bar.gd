@@ -2,6 +2,8 @@ extends Line2D
 var miss_value := 100 #how much "time" we take off when player misses
 var default_time_value = 20 #how much "time" we take off by default 
 
+var full_time = points[1].x #represents the amount for the timer to be full
+
 #NOTE: how this works is the the Timer node is just a count of how often we take "time" off the Time Bar.
 #The Time Bar represents how much time the player has left and the round ends when the line reaches 0 length. (start point == end point)
 
@@ -31,3 +33,6 @@ func decrease_missed_bottle_time() -> void:
 		$Timer.stop()
 	else:
 		points[1].x -= miss_value
+		
+func restart_timer() -> void:
+	points[1].x = full_time

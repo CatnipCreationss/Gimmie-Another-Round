@@ -9,14 +9,13 @@ var next_bottle_to_shoot = 1 # For the shooitng order system
 
 var num_bottles = 5 # How many bottles to spawn
 var curr_bottles = 0 #How many bottles currently in the scene
+var round_number = 1
 
 
 func _ready():
 	var custom_cursor = load("res://assets/target.PNG") # Variable for the mouse image
 	var mouse = Vector2(32, 32)  # This centers the target, might wanna make it smaller.... I already shrunk it from 494x494 to 64x64 oop sorry Kate
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
-	
-	connect("get_new_round", _spawn_new_round)
 	
 	# Organized for debugging purposes
 	
@@ -110,3 +109,7 @@ func _spawn_new_round() -> void:
 	
 	# Reset reound variables
 	next_bottle_to_shoot = 1
+	round_number += 1
+	
+	# Restart timer
+	$TimerBar.restart_timer()

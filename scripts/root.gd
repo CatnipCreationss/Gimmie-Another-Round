@@ -8,12 +8,15 @@ var rightspawn = []
 var next_bottle_to_shoot = 1 # For the shooitng order system
 
 var num_bottles = 5 # How many bottles to spawn
+var curr_bottles = 0 #How many bottles currently in the scene
 
 
 func _ready():
 	var custom_cursor = load("res://assets/target.PNG") # Variable for the mouse image
 	var mouse = Vector2(32, 32)  # This centers the target, might wanna make it smaller.... I already shrunk it from 494x494 to 64x64 oop sorry Kate
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
+	
+	connect("get_new_round", _spawn_new_round)
 	
 	# Organized for debugging purposes
 	
@@ -84,6 +87,7 @@ func spawn_bottles(count):
 		
 		
 		$Bottles.add_child(bottle_instance)  # Add the bottle to the scene
+		curr_bottles += 1
 		
 		totalspawn.remove_at(random_index) #Apparently they use erase and not remove in Godot
 		# Apparently erased is for ID, and remove_at is for indexes oops
@@ -92,6 +96,17 @@ func spawn_bottles(count):
 
 func _on_bottle_bottle_hit() -> void:
 	$Score.update_score() #Update score :0
+	curr_bottles -= 1
+	
+	# Get new round if no bottles left
+	if curr_bottles == 0:
+		_spawn_new_round()
 
 func _on_bottle_bottle_miss() -> void:
 	$TimerBar.decrease_missed_bottle_time() 
+	
+func _spawn_new_round() -> void:
+	spawn_bottles(num_bottles)
+	
+	# Reset reound variables
+	next_bottle_to_shoot = 1

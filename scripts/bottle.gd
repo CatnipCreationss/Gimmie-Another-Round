@@ -4,8 +4,7 @@ var tmp = 0 # Debugging spawn locations
 var order = 0  # Sets the order on which it has to get shot
 signal bottle_hit #Bottle hit signal
 signal bottle_miss #Bottle hit signal
-signal on_bottle
-signal off_bottle
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -29,15 +28,3 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 		else:
 			emit_signal("bottle_miss")
 			print("Wrong bottle: " + str(order)) # Debugging
-
-
-func _on_area_entered(area: Area2D) -> void:
-	pass # Replace with function body.
-
-
-func _on_mouse_entered() -> void:
-	emit_signal("on_bottle")
-
-
-func _on_mouse_exited() -> void:
-	emit_signal("off_bottle")

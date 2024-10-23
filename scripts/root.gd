@@ -15,7 +15,7 @@ var round_number = 1
 var hit_streak = 0
 var clicks = num_bottles
 
-var on_bottle = false
+
 
 
 func _ready():
@@ -100,11 +100,6 @@ func spawn_bottles(count):
 		#print(random_index)
 		#print(totalspawn)
 
-func _on_bottle():
-	on_bottle = true
-
-func _off_bottle():
-	on_bottle = false
 
 func _on_bottle_bottle_hit() -> void:
 	$Score.update_score(hit_streak) #Update score :0

@@ -1,4 +1,6 @@
 extends Node2D
+
+
 var bottlescene = preload("res://scenes/bottle.tscn")
 
 var leftspawn = []
@@ -10,6 +12,10 @@ var next_bottle_to_shoot = 1 # For the shooitng order system
 var num_bottles = 5 # How many bottles to spawn
 var curr_bottles = 0 #How many bottles currently in the scene
 var round_number = 1
+var hit_streak = 0
+var clicks = num_bottles
+
+var on_bottle = false
 
 
 func _ready():
@@ -64,7 +70,8 @@ func _process(delta: float) -> void:
 
 func spawn_bottles(count):
 	var totalspawn = leftspawn + centerspawn + rightspawn  # Combine all areas
-
+	clicks = num_bottles
+	
 	for i in range(count):
 		if totalspawn.size() == 0:
 			return  -1 # Stop if there are no more spawn points available somehow lmao
@@ -93,9 +100,17 @@ func spawn_bottles(count):
 		#print(random_index)
 		#print(totalspawn)
 
+func _on_bottle():
+	on_bottle = true
+
+func _off_bottle():
+	on_bottle = false
+
 func _on_bottle_bottle_hit() -> void:
-	$Score.update_score() #Update score :0
+	$Score.update_score(hit_streak) #Update score :0
 	curr_bottles -= 1
+	#clicks -= 1
+	hit_streak += 1
 	
 	# Get new round if no bottles left
 	if curr_bottles == 0:
@@ -103,6 +118,8 @@ func _on_bottle_bottle_hit() -> void:
 
 func _on_bottle_bottle_miss() -> void:
 	$TimerBar.decrease_missed_bottle_time() 
+	hit_streak = 0
+	clicks = curr_bottles
 	
 func _spawn_new_round() -> void:
 	spawn_bottles(num_bottles)
@@ -113,3 +130,27 @@ func _spawn_new_round() -> void:
 	
 	# Restart timer
 	$TimerBar.restart_timer()
+
+
+func miss_bottle(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		var bottle_clicked = false
+		
+		# Loop through all the bottles to check if one was clicked
+		for bottle in $Bottles.get_children():
+			var collision_shape = bottle.get_node("CollisionShape2D")
+			if collision_shape.shape is RectangleShape2D:
+				var local_mouse_pos = bottle.to_local(event.position)
+				
+				# Get the "area" of the rectangle
+				var area = collision_shape.shape.extents
+				print(area)
+				
+				# Check if the local mouse position is inside the rectangle's extents
+				if abs(local_mouse_pos.x) <= area.x and abs(local_mouse_pos.y) <= area.y:
+					bottle_clicked = true
+					break
+		
+		# If no bottle was clicked, trigger a miss
+		if not bottle_clicked:
+			_on_bottle_bottle_miss()  # Trigger miss event

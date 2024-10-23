@@ -1,5 +1,5 @@
 extends Node2D
-
+var bottle_amount = 5
 var current_score := 0
 var score_value := 10 #how many points you get per bottle
 @onready var label := $Label
@@ -12,5 +12,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	label.text = str(current_score)
 
-func update_score() -> void:
-	current_score += score_value
+func update_score(streak) -> void:
+	if streak >= bottle_amount: # This conditional is kinda useless rn, but later on I assume we will want to control the streak point combination further
+		current_score += score_value*(floor(streak/bottle_amount)) # Rounds down to the nearest int
+	else:
+		current_score += score_value

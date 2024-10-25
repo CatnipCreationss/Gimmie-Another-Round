@@ -3,6 +3,7 @@ extends Node2D
 
 var bottlescene = preload("res://scenes/bottle.tscn")
 
+# Spawns
 var leftspawn = []
 var centerspawn = []
 var rightspawn = []
@@ -12,10 +13,13 @@ var next_bottle_to_shoot = 1 # For the shooitng order system
 var num_bottles = 5 # How many bottles to spawn
 var curr_bottles = 0 #How many bottles currently in the scene
 
-var clicks = 0
+# For stats and streaks
+var clicks = float()
 var round_number = 1
 var hit_streak = 0
 var max_streak = 0
+var accuracy = float()
+var misses = float()
 
 
 
@@ -70,6 +74,9 @@ func _ready():
 func _process(delta: float) -> void:
 	if hit_streak > max_streak:
 		max_streak = hit_streak
+	if clicks > 0: # I am scared of dividing 0 by 0 and do not want to test it
+		accuracy = float((clicks-misses)/clicks)
+	
 	#print(clicks)
 	#print(max_streak)
 	#print(hit_streak)
@@ -77,9 +84,10 @@ func _process(delta: float) -> void:
 func spawn_bottles(count):
 	var totalspawn = leftspawn + centerspawn + rightspawn  # Combine all areas
 	
-	#print(clicks)
-	#print(max_streak) # Debugging accuracy and longest streak
-	#print(hit_streak)
+	print(clicks)
+	print(max_streak) # Debugging accuracy and longest streak
+	print(hit_streak)
+	print(accuracy)
 	
 	for i in range(count):
 		if totalspawn.size() == 0:
@@ -124,6 +132,7 @@ func _on_bottle_bottle_miss() -> void:
 	$TimerBar.decrease_missed_bottle_time() 
 	hit_streak = 0
 	clicks += 1
+	misses += 1
 	
 func _spawn_new_round() -> void:
 	spawn_bottles(num_bottles)
@@ -149,7 +158,7 @@ func miss_bottle(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 				
 				# Get the "area" of the rectangle
 				var area = collision_shape.shape.extents
-				print(area)
+				#print(area)
 				
 				# Check if the local mouse position is inside the rectangle's extents
 				if abs(local_mouse_pos.x) <= area.x and abs(local_mouse_pos.y) <= area.y:

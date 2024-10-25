@@ -1,24 +1,45 @@
 extends Area2D
 
+class_name Bottle
+
+enum bottle_type { normal, time_inc } # bottle types, add more later on
+@export var type := bottle_type.normal # Default type
+
+
+
 var tmp = 0 # Debugging spawn locations
 var order = 0  # Sets the order on which it has to get shot
 signal bottle_hit #Bottle hit signal
 signal bottle_miss #Bottle hit signal
+
+signal time_inc
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	match bottle_type:
+		bottle_type.normal:
+			pass
+		bottle_type.time_inc:
+			pass #Later on use this to change texture
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	tmp+=1 # Debugging spawn locations
+	pass #tmp+=1 # Debugging spawn locations
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
-		# Check if this is the correct bottle to shoot
-		if order == get_parent().get("next_bottle_to_shoot"): # Goes to the parent node, the root/main scene. Checks if the bottle "order" is the scene "order" so ensure the right bottle is deleted and the others aren't
-			emit_signal("bottle_hit") 
+		# Check if this is the correct bottle to shoot\
+		
+		print(get_parent().get_parent().get("next_bottle_to_shoot"))
+		
+		if type == bottle_type.normal and order == get_parent().get_parent().get("next_bottle_to_shoot"): # Goes to the parent node, the root/main scene. Checks if the bottle "order" is the scene "order" so ensure the right bottle is deleted and the others aren't
 			print("Correct bottle: " + str(order)) # Debugging
-			get_parent().set("next_bottle_to_shoot", order + 1)  # Increment the next bottle number pn the root node
+			get_parent().get_parent().set("next_bottle_to_shoot", order + 1)  # Increment the next bottle number pn the root node
+			queue_free()  # Despawn the bottle
+			
+			emit_signal("bottle_hit") # This needs to be emitted at the end, so next round is correctly set up if this is the last bottle
+		elif type == bottle_type.time_inc:
+			emit_signal("time_inc")
 			queue_free()  # Despawn the bottle
 		else:
 			emit_signal("bottle_miss")

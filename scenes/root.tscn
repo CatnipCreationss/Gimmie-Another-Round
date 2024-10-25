@@ -1,11 +1,14 @@
-[gd_scene load_steps=7 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=8 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
-[ext_resource type="Texture2D" uid="uid://d2d0rdfjanxpk" path="res://assets/background.png" id="1_wly6u"]
 [ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
-[ext_resource type="Script" path="res://scenes/score.gd" id="4_x5eu8"]
+[ext_resource type="Texture2D" uid="uid://rrcekp5h0x61" path="res://assets/backgroundv2.png" id="2_b3xdd"]
+[ext_resource type="Script" path="res://scripts/score.gd" id="4_x5eu8"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="5_nmldb"]
-[ext_resource type="Script" path="res://scenes/timer_bar.gd" id="6_m68t7"]
+[ext_resource type="Script" path="res://scripts/timer_bar.gd" id="6_m68t7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
+size = Vector2(1368, 1003)
 
 [node name="Root" type="Node2D"]
 script = ExtResource("1_lt8k8")
@@ -19,7 +22,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_wly6u")
+texture = ExtResource("2_b3xdd")
 
 [node name="Bottle" parent="." instance=ExtResource("2_40jd2")]
 z_index = 1
@@ -30,98 +33,100 @@ position = Vector2(229, 1098)
 [node name="left" type="Node" parent="spawnpoints"]
 
 [node name="markerL11" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(94, 489)
+position = Vector2(63, 458)
 
 [node name="markerL12" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(177, 490)
+position = Vector2(146, 458)
 
 [node name="markerL13" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(271, 489)
+position = Vector2(240, 458)
 
 [node name="markerL21" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(93, 573)
+position = Vector2(65, 537)
 
 [node name="markerL22" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(176, 574)
+position = Vector2(148, 537)
 
 [node name="markerL23" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(270, 573)
+position = Vector2(242, 537)
 
 [node name="markerL31" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(96, 647)
+position = Vector2(68, 616)
 
 [node name="markerL32" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(179, 648)
+position = Vector2(151, 616)
 
 [node name="markerL33" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(273, 647)
+position = Vector2(245, 616)
 
 [node name="right" type="Node" parent="spawnpoints"]
 
 [node name="markerR11" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(762, 482)
+position = Vector2(688, 458)
 
 [node name="markerR12" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(845, 483)
+position = Vector2(771, 458)
 
 [node name="markerR13" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(939, 482)
+position = Vector2(865, 458)
 
 [node name="markerR21" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(761, 566)
+position = Vector2(687, 537)
 
 [node name="markerR22" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(844, 567)
+position = Vector2(770, 537)
 
 [node name="markerR23" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(938, 566)
+position = Vector2(864, 537)
 
 [node name="markerR31" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(764, 640)
+position = Vector2(690, 616)
 
 [node name="markerR32" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(847, 641)
+position = Vector2(773, 616)
 
 [node name="markerR33" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(941, 640)
+position = Vector2(867, 616)
 
 [node name="centre" type="Node" parent="spawnpoints"]
 
 [node name="markerC11" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(379, 481)
+position = Vector2(326, 458)
 
 [node name="markerC12" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(462, 482)
+position = Vector2(409, 458)
 
 [node name="markerC13" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(556, 481)
+position = Vector2(503, 458)
 
 [node name="markerC21" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(378, 565)
+position = Vector2(325, 537)
 
 [node name="markerC22" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(461, 566)
+position = Vector2(408, 537)
 
 [node name="markerC23" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(555, 565)
+position = Vector2(502, 537)
 
 [node name="markerC31" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(381, 639)
+position = Vector2(328, 616)
 
 [node name="markerC32" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(464, 640)
+position = Vector2(411, 616)
 
 [node name="markerC33" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(558, 639)
+position = Vector2(505, 616)
 
 [node name="markerC14" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(649, 481)
+position = Vector2(596, 458)
 
 [node name="markerC24" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(648, 565)
+position = Vector2(595, 537)
 
 [node name="markerC34" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(651, 639)
+position = Vector2(598, 616)
+
+[node name="Bottles" type="Node" parent="."]
 
 [node name="Score" type="Node2D" parent="."]
 position = Vector2(1185, 85)
@@ -174,9 +179,21 @@ offset_bottom = 116.0
 mouse_filter = 2
 color = Color(0.462745, 0.32549, 0.223529, 1)
 
-[connection signal="area_entered" from="Bottle" to="Bottle" method="_on_area_entered"]
+[node name="StreakTimer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(674, 491.5)
+shape = SubResource("RectangleShape2D_gtfxt")
+
+[node name="bottle" parent="." instance=ExtResource("2_40jd2")]
+position = Vector2(1106, 276)
+
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
 [connection signal="mouse_entered" from="Bottle" to="Bottle" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Bottle" to="Bottle" method="_on_mouse_exited"]
 [connection signal="timeout" from="TimerBar/Timer" to="TimerBar" method="_on_timer_timeout"]
+[connection signal="input_event" from="Area2D" to="." method="miss_bottle"]

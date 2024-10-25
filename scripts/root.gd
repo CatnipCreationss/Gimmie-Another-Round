@@ -135,13 +135,9 @@ func _on_bottle_bottle_hit() -> void:
 	if curr_bottles == 0:
 		_spawn_new_round()
 
-
 func _on_time_bottle_hit() -> void:
 	$TimerBar.increase_time_time_bottle()
 	_on_bottle_bottle_hit()
-
-
-
 
 func _on_bottle_bottle_miss() -> void:
 	$TimerBar.decrease_missed_bottle_time() 

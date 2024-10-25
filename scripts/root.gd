@@ -96,10 +96,10 @@ func spawn_bottles(count):
 		var bottle_instance = bottlescene.instantiate()  # Create a bottle instance
 		var rand_bottle = randi_range(0,10)
 		
-		if rand_bottle == 8: # temp for testing
-			bottle_instance.set("type", Bottle.bottle_type.time_inc) # Sets it to time bottle type
-		else:
-			bottle_instance.set("type", Bottle.bottle_type.normal) # Sets it to normal bottle type
+		#if rand_bottle == 8: # temp for testing
+		#	bottle_instance.set("type", Bottle.bottle_type.time_inc) # Sets it to time bottle type
+		#else:
+		#	bottle_instance.set("type", Bottle.bottle_type.normal) # Sets it to normal bottle type
 		
 		var random_index = randi_range(0, totalspawn.size()-1)  # Get a random spawn point
 		#print(totalspawn.size())

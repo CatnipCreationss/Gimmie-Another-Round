@@ -24,7 +24,7 @@ var misses = float()
 
 
 func _ready():
-	var custom_cursor = load("res://assets/target.PNG") # Variable for the mouse image
+	var custom_cursor = load("res://assets/target.png") # Variable for the mouse image
 	var mouse = Vector2(32, 32)  # This centers the target, might wanna make it smaller.... I already shrunk it from 494x494 to 64x64 oop sorry Kate
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
 	
@@ -94,6 +94,12 @@ func spawn_bottles(count):
 			return  -1 # Stop if there are no more spawn points available somehow lmao
 		
 		var bottle_instance = bottlescene.instantiate()  # Create a bottle instance
+		var rand_bottle = randi_range(0,10)
+		
+		if rand_bottle == 8: # temp for testing
+			bottle_instance.set("type", Bottle.bottle_type.time_inc) # Sets it to time bottle type
+		else:
+			bottle_instance.set("type", Bottle.bottle_type.normal) # Sets it to normal bottle type
 		
 		var random_index = randi_range(0, totalspawn.size()-1)  # Get a random spawn point
 		#print(totalspawn.size())
@@ -104,6 +110,8 @@ func spawn_bottles(count):
 		bottle_instance.set("order", i + 1)
 		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit) #Connecting each bottle to the hit signal 
 		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss) #Connecting each bottle to the miss signal 
+		bottle_instance.connect("time_inc", _on_time_bottle_hit)
+		
 		# Sets the label node text to display the bottle's order number so the player knows which one to shoot
 		var label = bottle_instance.get_node("Label") # Goes to the label node of the bottle
 		label.text = str(i + 1)
@@ -124,9 +132,16 @@ func _on_bottle_bottle_hit() -> void:
 	clicks += 1
 	hit_streak += 1
 	
-	# Get new round if no bottles left
 	if curr_bottles == 0:
 		_spawn_new_round()
+
+
+func _on_time_bottle_hit() -> void:
+	$TimerBar.increase_missed_bottle_time()
+	_on_bottle_bottle_hit()
+
+
+
 
 func _on_bottle_bottle_miss() -> void:
 	$TimerBar.decrease_missed_bottle_time() 

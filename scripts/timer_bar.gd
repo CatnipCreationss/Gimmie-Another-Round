@@ -34,5 +34,13 @@ func decrease_missed_bottle_time() -> void:
 	else:
 		points[1].x -= miss_value
 		
+
+func increase_missed_bottle_time() -> void:
+	# NOTE: At some point when you have time working better we should make sure it doesnt go above a max time
+	# At least Visually?
+		points[1].x += miss_value
+
+
+		
 func restart_timer() -> void:
 	points[1].x = full_time

@@ -22,6 +22,7 @@ grow_vertical = 2
 texture = ExtResource("1_wly6u")
 
 [node name="Bottle" parent="." instance=ExtResource("2_40jd2")]
+z_index = 1
 position = Vector2(229, 1098)
 
 [node name="spawnpoints" type="Node" parent="."]
@@ -173,6 +174,9 @@ offset_bottom = 116.0
 mouse_filter = 2
 color = Color(0.462745, 0.32549, 0.223529, 1)
 
+[connection signal="area_entered" from="Bottle" to="Bottle" method="_on_area_entered"]
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
+[connection signal="mouse_entered" from="Bottle" to="Bottle" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Bottle" to="Bottle" method="_on_mouse_exited"]
 [connection signal="timeout" from="TimerBar/Timer" to="TimerBar" method="_on_timer_timeout"]

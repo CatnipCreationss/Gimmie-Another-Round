@@ -17,18 +17,21 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_vv41a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_g665s")
 
 [node name="Label" type="Label" parent="."]
-offset_left = -56.6667
-offset_top = -93.3333
-offset_right = 167.333
-offset_bottom = -5.33363
+offset_left = -113.333
+offset_top = 16.6667
+offset_right = 110.666
+offset_bottom = 104.666
+theme_override_colors/font_color = Color(0.25098, 0.137255, 0, 1)
 theme_override_fonts/font = ExtResource("3_4nuuf")
-theme_override_font_sizes/font_size = 64
+theme_override_font_sizes/font_size = 47
 text = "Test"
-vertical_alignment = 2
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="input_event" from="." to="." method="_on_input_event"]

@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
-[ext_resource type="Texture2D" uid="uid://d2d0rdfjanxpk" path="res://assets/background.png" id="1_wly6u"]
 [ext_resource type="PackedScene" uid="uid://db5vpa5m8ugkq" path="res://scenes/bottle.tscn" id="2_40jd2"]
+[ext_resource type="Texture2D" uid="uid://c0q6nx4mkelt1" path="res://assets/backgroundv2.png" id="2_q46lu"]
 
 [node name="Root" type="Node2D"]
 script = ExtResource("1_lt8k8")
@@ -16,7 +16,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_wly6u")
+texture = ExtResource("2_q46lu")
 
 [node name="bottle" parent="." instance=ExtResource("2_40jd2")]
 position = Vector2(229, 1098)

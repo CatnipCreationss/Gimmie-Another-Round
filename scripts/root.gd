@@ -11,10 +11,11 @@ var next_bottle_to_shoot = 1 # For the shooitng order system
 
 var num_bottles = 5 # How many bottles to spawn
 var curr_bottles = 0 #How many bottles currently in the scene
+
+var clicks = 0
 var round_number = 1
 var hit_streak = 0
-var clicks = num_bottles
-
+var max_streak = 0
 
 
 
@@ -22,6 +23,7 @@ func _ready():
 	var custom_cursor = load("res://assets/target.PNG") # Variable for the mouse image
 	var mouse = Vector2(32, 32)  # This centers the target, might wanna make it smaller.... I already shrunk it from 494x494 to 64x64 oop sorry Kate
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
+	
 	
 	# Organized for debugging purposes
 	
@@ -66,11 +68,18 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if hit_streak > max_streak:
+		max_streak = hit_streak
+	#print(clicks)
+	#print(max_streak)
+	#print(hit_streak)
 
 func spawn_bottles(count):
 	var totalspawn = leftspawn + centerspawn + rightspawn  # Combine all areas
-	clicks = num_bottles
+	
+	#print(clicks)
+	#print(max_streak) # Debugging accuracy and longest streak
+	#print(hit_streak)
 	
 	for i in range(count):
 		if totalspawn.size() == 0:
@@ -104,7 +113,7 @@ func spawn_bottles(count):
 func _on_bottle_bottle_hit() -> void:
 	$Score.update_score(hit_streak) #Update score :0
 	curr_bottles -= 1
-	#clicks -= 1
+	clicks += 1
 	hit_streak += 1
 	
 	# Get new round if no bottles left
@@ -114,7 +123,7 @@ func _on_bottle_bottle_hit() -> void:
 func _on_bottle_bottle_miss() -> void:
 	$TimerBar.decrease_missed_bottle_time() 
 	hit_streak = 0
-	clicks = curr_bottles
+	clicks += 1
 	
 func _spawn_new_round() -> void:
 	spawn_bottles(num_bottles)
@@ -129,6 +138,7 @@ func _spawn_new_round() -> void:
 
 func miss_bottle(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
+		#clicks += 1
 		var bottle_clicked = false
 		
 		# Loop through all the bottles to check if one was clicked

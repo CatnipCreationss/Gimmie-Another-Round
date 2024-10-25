@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://djlfn6bfivspd"]
+[gd_scene load_steps=5 format=3 uid="uid://djlfn6bfivspd"]
 
 [ext_resource type="Script" path="res://scripts/bottle.gd" id="1_morep"]
 [ext_resource type="Texture2D" uid="uid://be7ekkmd15n2t" path="res://assets/bottle.png" id="2_vv41a"]
+[ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="3_4nuuf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g665s"]
 size = Vector2(116, 247)
@@ -24,8 +25,10 @@ offset_left = -56.6667
 offset_top = -153.333
 offset_right = 72.3333
 offset_bottom = -65.3333
-theme_override_font_sizes/font_size = 128
+theme_override_fonts/font = ExtResource("3_4nuuf")
+theme_override_font_sizes/font_size = 64
 text = "Test"
+vertical_alignment = 2
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="input_event" from="." to="." method="_on_input_event"]

@@ -182,7 +182,6 @@ color = Color(0.462745, 0.32549, 0.223529, 1)
 wait_time = 2.0
 
 [node name="Area2D" type="Area2D" parent="."]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(674, 491.5)

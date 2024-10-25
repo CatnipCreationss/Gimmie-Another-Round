@@ -1,8 +1,16 @@
-[gd_scene load_steps=4 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=8 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
-[ext_resource type="PackedScene" uid="uid://db5vpa5m8ugkq" path="res://scenes/bottle.tscn" id="2_40jd2"]
-[ext_resource type="Texture2D" uid="uid://c0q6nx4mkelt1" path="res://assets/backgroundv2.png" id="2_q46lu"]
+
+[ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
+[ext_resource type="Texture2D" uid="uid://rrcekp5h0x61" path="res://assets/backgroundv2.png" id="2_b3xdd"]
+[ext_resource type="Script" path="res://scripts/score.gd" id="4_x5eu8"]
+[ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="5_nmldb"]
+[ext_resource type="Script" path="res://scripts/timer_bar.gd" id="6_m68t7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
+size = Vector2(1368, 1003)
+
 
 [node name="Root" type="Node2D"]
 script = ExtResource("1_lt8k8")
@@ -16,9 +24,13 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+<<<<<<< HEAD
 texture = ExtResource("2_q46lu")
+=======
+texture = ExtResource("2_b3xdd")
+>>>>>>> master
 
-[node name="bottle" parent="." instance=ExtResource("2_40jd2")]
+[node name="Bottle" parent="." instance=ExtResource("2_40jd2")]
 position = Vector2(229, 1098)
 
 [node name="spawnpoints" type="Node" parent="."]
@@ -118,3 +130,70 @@ position = Vector2(648, 565)
 
 [node name="markerC34" type="Marker2D" parent="spawnpoints/centre"]
 position = Vector2(651, 639)
+
+[node name="Bottles" type="Node" parent="."]
+
+[node name="Score" type="Node2D" parent="."]
+position = Vector2(1185, 85)
+script = ExtResource("4_x5eu8")
+
+[node name="Border" type="ColorRect" parent="Score"]
+offset_left = -142.0
+offset_top = -61.0
+offset_right = 136.0
+offset_bottom = 66.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Score"]
+offset_left = -136.0
+offset_top = -55.0
+offset_right = 130.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.611765, 0.352941, 0.235294, 1)
+
+[node name="Label" type="Label" parent="Score"]
+offset_left = -126.0
+offset_top = -15.0
+offset_right = 125.0
+offset_bottom = 51.0
+theme_override_fonts/font = ExtResource("5_nmldb")
+theme_override_font_sizes/font_size = 34
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerBar" type="Line2D" parent="."]
+position = Vector2(4, 24)
+points = PackedVector2Array(30, 62, 990, 62)
+width = 80.0
+default_color = Color(1, 0.8, 0.2, 1)
+script = ExtResource("6_m68t7")
+
+[node name="Timer" type="Timer" parent="TimerBar"]
+wait_time = 0.5
+autostart = true
+
+[node name="ColorRect" type="ColorRect" parent="TimerBar"]
+z_index = -1
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 1000.0
+offset_bottom = 116.0
+mouse_filter = 2
+color = Color(0.462745, 0.32549, 0.223529, 1)
+
+[node name="StreakTimer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(674, 491.5)
+shape = SubResource("RectangleShape2D_gtfxt")
+
+[connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
+[connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
+[connection signal="timeout" from="TimerBar/Timer" to="TimerBar" method="_on_timer_timeout"]
+[connection signal="input_event" from="Area2D" to="." method="miss_bottle"]

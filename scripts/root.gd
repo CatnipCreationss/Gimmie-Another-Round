@@ -137,7 +137,7 @@ func _on_bottle_bottle_hit() -> void:
 
 
 func _on_time_bottle_hit() -> void:
-	$TimerBar.increase_missed_bottle_time()
+	$TimerBar.increase_time_time_bottle()
 	_on_bottle_bottle_hit()
 
 

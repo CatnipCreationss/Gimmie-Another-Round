@@ -40,7 +40,7 @@ func increase_time_time_bottle() -> void:
 		current_time = full_time
 		$Timer.start()
 	else:
-		current_time += time_bottle_time_value
+		current_time += time_bottle_time_value*15
 
 func restart_timer() -> void:
 	current_time = full_time

@@ -83,23 +83,34 @@ func _process(delta: float) -> void:
 
 func spawn_bottles(count):
 	var totalspawn = leftspawn + centerspawn + rightspawn  # Combine all areas
+	var bottle_instance = bottlescene.instantiate()
 	
 	print(clicks)
 	print(max_streak) # Debugging accuracy and longest streak
 	print(hit_streak)
 	print(accuracy)
 	
+	if round_number == 4:
+		count += 1
+	
+	var rand_bottle = randi_range(0,2)
+	if rand_bottle == 1: # temp for testing
+		bottle_instance = bottlescene.instantiate()
+		var random_index = randi_range(0, totalspawn.size()-1)
+		var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
+		bottle_instance.position = spawn_position  # Set the bottle's position
+		bottle_instance.set("type", Bottle.bottle_type.time_inc) # Sets it to time bottle type
+		bottle_instance.connect("time_inc", _on_time_bottle_hit)
+		$Bottles.add_child(bottle_instance)
+		totalspawn.remove_at(random_index)
+
+	
 	for i in range(count):
 		if totalspawn.size() == 0:
 			return  -1 # Stop if there are no more spawn points available somehow lmao
 		
-		var bottle_instance = bottlescene.instantiate()  # Create a bottle instance
-		var rand_bottle = randi_range(0,10)
+		bottle_instance = bottlescene.instantiate()  # Create a bottle instance
 		
-		#if rand_bottle == 8: # temp for testing
-		#	bottle_instance.set("type", Bottle.bottle_type.time_inc) # Sets it to time bottle type
-		#else:
-		#	bottle_instance.set("type", Bottle.bottle_type.normal) # Sets it to normal bottle type
 		
 		var random_index = randi_range(0, totalspawn.size()-1)  # Get a random spawn point
 		#print(totalspawn.size())
@@ -110,7 +121,7 @@ func spawn_bottles(count):
 		bottle_instance.set("order", i + 1)
 		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit) #Connecting each bottle to the hit signal 
 		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss) #Connecting each bottle to the miss signal 
-		bottle_instance.connect("time_inc", _on_time_bottle_hit)
+		
 		
 		# Sets the label node text to display the bottle's order number so the player knows which one to shoot
 		var label = bottle_instance.get_node("Label") # Goes to the label node of the bottle

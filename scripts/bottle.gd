@@ -2,7 +2,7 @@ extends Area2D
 
 class_name Bottle
 
-enum bottle_type { normal, time_inc } # bottle types, add more later on
+enum bottle_type { normal, time_inc, moving } # bottle types, add more later on
 @export var type := bottle_type.normal # Default type
 
 
@@ -21,6 +21,8 @@ func _ready() -> void:
 			pass
 		bottle_type.time_inc:
 			pass #Later on use this to change texture
+		bottle_type.moving:
+			pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -32,7 +34,7 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 		
 		print(get_parent().get_parent().get("next_bottle_to_shoot"))
 		
-		if type == bottle_type.normal and order == get_parent().get_parent().get("next_bottle_to_shoot"): # Goes to the parent node, the root/main scene. Checks if the bottle "order" is the scene "order" so ensure the right bottle is deleted and the others aren't
+		if type == bottle_type.normal and order == get_parent().get_parent().get("next_bottle_to_shoot") or type == bottle_type.moving and order == get_parent().get_parent().get("next_bottle_to_shoot"): # Goes to the parent node, the root/main scene. Checks if the bottle "order" is the scene "order" so ensure the right bottle is deleted and the others aren't
 			print("Correct bottle: " + str(order)) # Debugging
 			get_parent().get_parent().set("next_bottle_to_shoot", order + 1)  # Increment the next bottle number pn the root node
 			queue_free()  # Despawn the bottle

@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://bsqbtgfb4g1f7"]
 
-[ext_resource type="Script" path="res://scenes/main_menu.gd" id="1_2ahu4"]
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_2ahu4"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_l73e8"]
 [ext_resource type="Script" path="res://scripts/start_play_button.gd" id="2_gwqs7"]
 [ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="2_h7qca"]

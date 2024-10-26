@@ -187,9 +187,6 @@ wait_time = 2.0
 position = Vector2(674, 491.5)
 shape = SubResource("RectangleShape2D_gtfxt")
 
-[node name="bottle" parent="." instance=ExtResource("2_40jd2")]
-position = Vector2(1106, 276)
-
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
 [connection signal="timeout" from="TimerBar/Timer" to="TimerBar" method="_on_timer_timeout"]

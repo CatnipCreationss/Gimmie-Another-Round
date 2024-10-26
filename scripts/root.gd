@@ -1,6 +1,6 @@
 extends Node2D
 
-
+var path := "res://player_data.txt"
 var bottlescene = preload("res://scenes/bottle.tscn")
 
 # Spawns
@@ -154,6 +154,7 @@ func _spawn_new_round() -> void:
 	
 	# Restart timer
 	$TimerBar.restart_timer()
+	save_to_file()
 
 
 func miss_bottle(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -179,3 +180,13 @@ func miss_bottle(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 		# If no bottle was clicked, trigger a miss
 		if not bottle_clicked:
 			_on_bottle_bottle_miss()  # Trigger miss event
+
+func save_to_file():
+	var player_data = str(clicks)+" "+str(round_number)+" "+str(hit_streak)+" "+str(max_streak)+" "+str(accuracy)+" "+str(misses) 
+	var file = FileAccess.open(path, FileAccess.WRITE)
+	file.store_string(player_data)
+
+func load_from_file():
+	var file = FileAccess.open(path, FileAccess.READ)
+	var content = file.get_as_text()
+	return content

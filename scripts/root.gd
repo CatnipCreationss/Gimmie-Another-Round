@@ -90,11 +90,14 @@ func spawn_bottles(count):
 	print(hit_streak)
 	print(accuracy)
 	
-	if round_number == 4:
-		count += 1
+	if round_number%4 == 0: # Everyone 5 rounds, an extra bottle spawns
+		num_bottles += 1
+	
+	if round_number%3 == 0:
+		$TimerBar/Timer.wait_time -= .025
 	
 	var rand_bottle = randi_range(0,2)
-	if rand_bottle == 1: # temp for testing
+	if rand_bottle == 1 and round_number >= 5: # after round 5 time bottles start randomly spawn
 		bottle_instance = bottlescene.instantiate()
 		var random_index = randi_range(0, totalspawn.size()-1)
 		var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
@@ -108,6 +111,8 @@ func spawn_bottles(count):
 	for i in range(count):
 		if totalspawn.size() == 0:
 			return  -1 # Stop if there are no more spawn points available somehow lmao
+		
+		
 		
 		bottle_instance = bottlescene.instantiate()  # Create a bottle instance
 		
@@ -148,6 +153,7 @@ func _on_bottle_bottle_hit() -> void:
 
 func _on_time_bottle_hit() -> void:
 	$TimerBar.increase_time_time_bottle()
+	curr_bottles += 1 # neutralizes the extra bottleness
 	_on_bottle_bottle_hit()
 
 func _on_bottle_bottle_miss() -> void:
@@ -159,7 +165,7 @@ func _on_bottle_bottle_miss() -> void:
 func _spawn_new_round() -> void:
 	spawn_bottles(num_bottles)
 	
-	# Reset reound variables
+	# Reset round variables
 	next_bottle_to_shoot = 1
 	round_number += 1
 	

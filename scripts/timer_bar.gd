@@ -36,11 +36,11 @@ func decrease_missed_bottle_time() -> void:
 
 #gotcha!!
 func increase_time_time_bottle() -> void:
-	if current_time + time_bottle_time_value > full_time:
+	if current_time + time_bottle_time_value >= full_time:
 		current_time = full_time
 		$Timer.start()
 	else:
-		current_time += time_bottle_time_value*15
+		current_time += time_bottle_time_value
 
 func restart_timer() -> void:
 	current_time = full_time

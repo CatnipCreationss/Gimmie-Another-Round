@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cb7xa52aylrli"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y2o5q"]
+size = Vector2(23, 657.5)
+
+[node name="BottleWallLeft" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(12.5, 328.5)
+shape = SubResource("RectangleShape2D_y2o5q")

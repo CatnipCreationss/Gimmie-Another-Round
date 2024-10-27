@@ -1,6 +1,6 @@
 extends Node2D
 
-var path := "res://player_data.txt"
+var path := "res://game-stats/player-data.json"
 var bottlescene = preload("res://scenes/bottle.tscn")
 
 # Spawns
@@ -190,14 +190,20 @@ func miss_bottle(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 			_on_bottle_bottle_miss()  # Trigger miss event
 
 func save_to_file():
-	var player_data = str(clicks)+" "+str(round_number)+" "+str(hit_streak)+" "+str(max_streak)+" "+str(accuracy)+" "+str(misses) 
+	var player_data = {
+		"Total Clicks" : clicks,
+		"Total Rounds" : round_number,
+		"Highest Streak" : hit_streak,
+		"Accuracy %" : accuracy,
+		"Total Misses" : misses
+	} 
 	var file = FileAccess.open(path, FileAccess.WRITE)
-	file.store_string(player_data)
-
+	file.seek_end() #it stores data for every game (we could have this as an option on game over scene)
+	file.store_string(JSON.stringify(player_data))
+	
 func load_from_file():
 	var file = FileAccess.open(path, FileAccess.READ)
-	var content = file.get_as_text()
-	return content
+	print(file.get_as_text())
 	
 func _on_combo_bottle_hit():
 	bonus_combo = 2
@@ -228,3 +234,4 @@ func _on_random_bottle_hit():
 func _on_timer_bar_game_over() -> void:
 	save_to_file()
 	print("game_over")
+	print()

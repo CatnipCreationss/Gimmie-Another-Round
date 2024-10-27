@@ -13,7 +13,7 @@ var bonusbottles = []
 var next_bottle_to_shoot = 1 # For the shooitng order system
 var bonus_combo = 1
 
-var num_bottles = 4 # How many bottles to spawn
+var num_bottles = 5 # How many bottles to spawn
 var curr_bottles = 0 #How many bottles currently in the scene
 
 # For stats and streaks
@@ -34,6 +34,7 @@ func _ready():
 	initialize_spawn_points()
 	
 	spawn_bottles(num_bottles)
+
 
 # Organize spawn points
 func initialize_spawn_points():
@@ -68,8 +69,8 @@ func spawn_bottles(count):
 	if round_number % 3 == 0:
 		$TimerBar/Timer.wait_time -= 0.025
 	
-	var bonus = 1#randi_range(0,4)
-	if round_number >= 1:
+	var bonus = randi_range(0,4)
+	if round_number >= 5:
 		if bonus == 1:
 			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.random)
 			$Bottles.add_child(bottle_instance)
@@ -136,7 +137,7 @@ func _on_bottle_bottle_hit() -> void:
 	alivebottles.remove_at(0)
 	
 	if curr_bottles == 0:
-		for bottle in bonusbottles:
+		for bottle in bonusbottles: # So the bonus bottles dont keep existing in a new round
 			bonusbottles.erase(bottle)
 			bottle.queue_free()
 		_spawn_new_round()
@@ -144,6 +145,7 @@ func _on_bottle_bottle_hit() -> void:
 func _on_time_bottle_hit() -> void:
 	$TimerBar.increase_time_time_bottle()
 	curr_bottles += 1 # neutralizes the extra bottleness
+	bonusbottles.remove_at(0)
 	_on_bottle_bottle_hit()
 
 func _on_bottle_bottle_miss() -> void:
@@ -203,6 +205,7 @@ func _on_combo_bottle_hit():
 	bonus_combo = 2
 	curr_bottles += 1 # neutralizes the extra bottleness
 	$BonusTimer.start()
+	bonusbottles.remove_at(0)
 	_on_bottle_bottle_hit()
 
 func _combo_over():
@@ -221,5 +224,6 @@ func _on_random_bottle_hit():
 		label.text = str(new_order)  # Update the displayed order on the bottle's label
 	
 	curr_bottles += 1
+	bonusbottles.remove_at(0)
 	_on_bottle_bottle_hit()
 	

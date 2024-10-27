@@ -9,6 +9,7 @@ var centerspawn = []
 var rightspawn = []
 
 var next_bottle_to_shoot = 1 # For the shooitng order system
+var bonus_combo = 1
 
 var num_bottles = 5 # How many bottles to spawn
 var curr_bottles = 0 #How many bottles currently in the scene
@@ -96,47 +97,50 @@ func spawn_bottles(count):
 	if round_number%3 == 0: # Every 3 rounds the timer gets faster
 		$TimerBar/Timer.wait_time -= .025
 	
-	var rand_bottle = randi_range(0,2)
-	if rand_bottle == 1 and round_number >= 5: # after round 5 time bottles start randomly spawn
-		bottle_instance = bottlescene.instantiate()
-		var random_index = randi_range(0, totalspawn.size()-1)
-		var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
-		bottle_instance.position = spawn_position  # Set the bottle's position
-		bottle_instance.set("type", Bottle.bottle_type.time_inc) # Sets it to time bottle type
-		bottle_instance.connect("time_inc", _on_time_bottle_hit)
-		$Bottles.add_child(bottle_instance)
-		totalspawn.remove_at(random_index)
-
+	var rand_bottle = randi_range(0,4)
+	if round_number >= 5:
+		if rand_bottle == 1: # after round 5 time bottles start randomly spawn
+			bottle_instance = bottlescene.instantiate()
+			var random_index = randi_range(0, totalspawn.size()-1)
+			var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
+			bottle_instance.position = spawn_position  # Set the bottle's position
+			bottle_instance.set("type", Bottle.bottle_type.time_inc) # Sets it to time bottle type
+			bottle_instance.connect("time_inc", _on_time_bottle_hit)
+			$Bottles.add_child(bottle_instance)
+			totalspawn.remove_at(random_index)
+			
+		if rand_bottle == 2:
+			bottle_instance = bottlescene.instantiate()
+			var random_index = randi_range(0, totalspawn.size()-1)
+			var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
+			bottle_instance.position = spawn_position  # Set the bottle's position
+			bottle_instance.set("type", Bottle.bottle_type.combo) # Sets it to time bottle type
+			bottle_instance.connect("combo", _on_combo_bottle_hit)
+			bottle_instance.connect("combo_over", _on_combo_bottle_hit)
+			$Bottles.add_child(bottle_instance)
+			totalspawn.remove_at(random_index)
 	
 	for i in range(count):
 		if totalspawn.size() == 0:
 			return  -1 # Stop if there are no more spawn points available somehow lmao
 		
 		var random_slider = randi_range(0,10)
-		
 		bottle_instance = bottlescene.instantiate()  # Create a bottle instance
-		
-		bottle_instance.set("type", Bottle.bottle_type.moving)
-		
-		if random_slider % 5 == 0 and round_number >= 7:
+		bottle_instance.set("type", Bottle.bottle_type.normal)
+		if random_slider % 5 == 0 and round_number >= 7: # About one in 5 bottles will slide after round 7
 			bottle_instance.set("type", Bottle.bottle_type.moving)
-		
-		
 		var random_index = randi_range(0, totalspawn.size()-1)  # Get a random spawn point
-		#print(totalspawn.size())
 		var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
 		bottle_instance.position = spawn_position  # Set the bottle's position
-		#print(bottle_instance.position)
+		
 		# Set the order number for the bottle
 		bottle_instance.set("order", i + 1)
 		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit) #Connecting each bottle to the hit signal 
 		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss) #Connecting each bottle to the miss signal 
 		
-		
 		# Sets the label node text to display the bottle's order number so the player knows which one to shoot
 		var label = bottle_instance.get_node("Label") # Goes to the label node of the bottle
 		label.text = str(i + 1)
-		
 		
 		$Bottles.add_child(bottle_instance)  # Add the bottle to the scene
 		curr_bottles += 1
@@ -148,7 +152,7 @@ func spawn_bottles(count):
 
 
 func _on_bottle_bottle_hit() -> void:
-	$Score.update_score(hit_streak) #Update score :0
+	$Score.update_score(hit_streak*bonus_combo) #Update score :0
 	curr_bottles -= 1
 	clicks += 1
 	hit_streak += 1
@@ -213,3 +217,11 @@ func load_from_file():
 	var file = FileAccess.open(path, FileAccess.READ)
 	var content = file.get_as_text()
 	return content
+	
+func _on_combo_bottle_hit():
+	bonus_combo = 2
+	curr_bottles += 1 # neutralizes the extra bottleness
+	_on_bottle_bottle_hit()
+
+func _combo_over():
+	bonus_combo = 1

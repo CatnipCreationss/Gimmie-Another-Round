@@ -2,8 +2,9 @@ extends Area2D
 
 class_name Bottle
 
-enum bottle_type { normal, time_inc, moving } # bottle types, add more later on
+enum bottle_type { normal, time_inc, moving, random, combo } # bottle types, add more later on
 @export var type := bottle_type.normal # Default type
+@onready var bottle_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var SPEED = 50
 
@@ -14,15 +15,22 @@ signal bottle_miss #Bottle hit signal
 
 signal time_inc
 
+signal combo
+signal combo_over
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	match bottle_type:
+	match type:
 		bottle_type.normal:
-			pass
+			bottle_sprite.play("default")
 		bottle_type.time_inc:
-			pass #Later on use this to change texture
+			bottle_sprite.play("time") #Later on use this to change texture
 		bottle_type.moving:
-			pass
+			bottle_sprite.play("default") 
+		bottle_type.combo:
+			bottle_sprite.play("combo")
+		bottle_type.random:
+			bottle_sprite.play("random")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -44,6 +52,10 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 		elif type == bottle_type.time_inc:
 			emit_signal("time_inc")
 			queue_free()  # Despawn the bottle
+		elif type == bottle_type.combo:
+			emit_signal("combo")
+			$BonusTimer.start()
+			queue_free()  # Despawn the bottle
 		else:
 			emit_signal("bottle_miss")
 			print("Wrong bottle: " + str(order)) # Debugging
@@ -51,10 +63,14 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	if type == bottle_type.moving:
-		print(99)
+		#print(99)
 		
 		if area is Bottle_wall:
 			SPEED = SPEED*-1
 		
 		if area is Bottle:
 			SPEED = SPEED*-1
+
+
+func _on_bonus_timer_timeout() -> void:
+	emit_signal("combo_over")

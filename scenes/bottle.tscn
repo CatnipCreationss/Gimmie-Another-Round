@@ -1,11 +1,49 @@
-[gd_scene load_steps=5 format=3 uid="uid://djlfn6bfivspd"]
+[gd_scene load_steps=9 format=3 uid="uid://djlfn6bfivspd"]
 
 [ext_resource type="Script" path="res://scripts/bottle.gd" id="1_morep"]
 [ext_resource type="Texture2D" uid="uid://be7ekkmd15n2t" path="res://assets/bottle.png" id="2_vv41a"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="3_4nuuf"]
+[ext_resource type="Texture2D" uid="uid://dv648qr7ltv82" path="res://assets/beerbottle.png" id="4_xkudn"]
+[ext_resource type="Texture2D" uid="uid://d06hy8nkfpsvh" path="res://assets/darkbottle.png" id="5_ped48"]
+[ext_resource type="Texture2D" uid="uid://bw4gytskwjx4l" path="res://assets/goodbottle.png" id="6_raxdb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g665s"]
 size = Vector2(116, 247)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sao3g"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_xkudn")
+}],
+"loop": true,
+"name": &"combo",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_vv41a")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_ped48")
+}],
+"loop": true,
+"name": &"random",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_raxdb")
+}],
+"loop": true,
+"name": &"time",
+"speed": 5.0
+}]
 
 [node name="bottle" type="Area2D"]
 z_index = 1
@@ -13,6 +51,7 @@ scale = Vector2(0.3, 0.3)
 script = ExtResource("1_morep")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+visible = false
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_vv41a")
 
@@ -21,6 +60,7 @@ position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_g665s")
 
 [node name="Label" type="Label" parent="."]
+z_index = 1
 offset_left = -56.6667
 offset_top = -93.3333
 offset_right = 167.333
@@ -30,7 +70,16 @@ theme_override_font_sizes/font_size = 64
 text = "Test"
 vertical_alignment = 2
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_sao3g")
+animation = &"combo"
+
+[node name="BonusTimer" type="Timer" parent="."]
+wait_time = 3.0
+
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="input_event" from="." to="." method="_on_input_event"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="timeout" from="BonusTimer" to="." method="_on_bonus_timer_timeout"]

@@ -190,6 +190,7 @@ func miss_bottle(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 			_on_bottle_bottle_miss()  # Trigger miss event
 
 func save_to_file():
+	
 	var player_data = {
 		"Total Clicks" : clicks,
 		"Total Rounds" : round_number,
@@ -197,13 +198,26 @@ func save_to_file():
 		"Accuracy %" : accuracy,
 		"Total Misses" : misses
 	} 
-	var file = FileAccess.open(path, FileAccess.WRITE)
-	file.seek_end() #it stores data for every game (we could have this as an option on game over scene)
-	file.store_string(JSON.stringify(player_data))
 	
-func load_from_file():
+	var game_data = {}
+	
 	var file = FileAccess.open(path, FileAccess.READ)
-	print(file.get_as_text())
+	
+	if file == null:
+		game_data["Game "+str(1)] = player_data
+		print(game_data)
+		
+	else:	
+		game_data = JSON.parse_string(file.get_as_text())
+		print(game_data)
+		var game_number = game_data.size()
+		game_data["Game "+ str(game_number+1)] = player_data
+	
+	file.close()
+	file = FileAccess.open(path, FileAccess.WRITE)
+	file.store_string(JSON.stringify(game_data))	
+	file.close()
+	
 	
 func _on_combo_bottle_hit():
 	bonus_combo = 2

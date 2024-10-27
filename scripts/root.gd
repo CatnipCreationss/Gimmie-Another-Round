@@ -7,11 +7,12 @@ var bottlescene = preload("res://scenes/bottle.tscn")
 var leftspawn = []
 var centerspawn = []
 var rightspawn = []
+var alivebottles = []
 
 var next_bottle_to_shoot = 1 # For the shooitng order system
 var bonus_combo = 1
 
-var num_bottles = 5 # How many bottles to spawn
+var num_bottles = 3 # How many bottles to spawn
 var curr_bottles = 0 #How many bottles currently in the scene
 
 # For stats and streaks
@@ -29,46 +30,21 @@ func _ready():
 	var mouse = Vector2(32, 32)  # This centers the target, might wanna make it smaller.... I already shrunk it from 494x494 to 64x64 oop sorry Kate
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
 	
-	
-	# Organized for debugging purposes
-	
-	#left
-	leftspawn.append($spawnpoints/left/markerL11)
-	leftspawn.append($spawnpoints/left/markerL12)
-	leftspawn.append($spawnpoints/left/markerL13)
-	leftspawn.append($spawnpoints/left/markerL21)
-	leftspawn.append($spawnpoints/left/markerL22)
-	leftspawn.append($spawnpoints/left/markerL23)
-	leftspawn.append($spawnpoints/left/markerL31)
-	leftspawn.append($spawnpoints/left/markerL32)
-	leftspawn.append($spawnpoints/left/markerL33)
-	
-	#centre
-	centerspawn.append($spawnpoints/centre/markerC11)
-	centerspawn.append($spawnpoints/centre/markerC12)
-	centerspawn.append($spawnpoints/centre/markerC13)
-	centerspawn.append($spawnpoints/centre/markerC14)
-	centerspawn.append($spawnpoints/centre/markerC21)
-	centerspawn.append($spawnpoints/centre/markerC22)
-	centerspawn.append($spawnpoints/centre/markerC23)
-	centerspawn.append($spawnpoints/centre/markerC24)
-	centerspawn.append($spawnpoints/centre/markerC31)
-	centerspawn.append($spawnpoints/centre/markerC32)
-	centerspawn.append($spawnpoints/centre/markerC33)
-	centerspawn.append($spawnpoints/centre/markerC34)
-	
-	#right
-	rightspawn.append($spawnpoints/right/markerR11)
-	rightspawn.append($spawnpoints/right/markerR12)
-	rightspawn.append($spawnpoints/right/markerR13)
-	rightspawn.append($spawnpoints/right/markerR21)
-	rightspawn.append($spawnpoints/right/markerR22)
-	rightspawn.append($spawnpoints/right/markerR23)
-	rightspawn.append($spawnpoints/right/markerR31)
-	rightspawn.append($spawnpoints/right/markerR32)
-	rightspawn.append($spawnpoints/right/markerR33)
+	initialize_spawn_points()
 	
 	spawn_bottles(num_bottles)
+
+# Organize spawn points
+func initialize_spawn_points():
+	leftspawn = get_spawn_markers("left", ["markerL11", "markerL12", "markerL13", "markerL21", "markerL22", "markerL23", "markerL31", "markerL32", "markerL33"])
+	centerspawn = get_spawn_markers("centre", ["markerC11", "markerC12", "markerC13", "markerC14", "markerC21", "markerC22", "markerC23", "markerC24", "markerC31", "markerC32", "markerC33", "markerC34"])
+	rightspawn = get_spawn_markers("right", ["markerR11", "markerR12", "markerR13", "markerR21", "markerR22", "markerR23", "markerR31", "markerR32", "markerR33"])
+
+func get_spawn_markers(group: String, marker_names: Array) -> Array:
+	var markers = []
+	for name in marker_names:
+		markers.append($spawnpoints.get_node(group + "/" + name))
+	return markers
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -97,9 +73,18 @@ func spawn_bottles(count):
 	if round_number%3 == 0: # Every 3 rounds the timer gets faster
 		$TimerBar/Timer.wait_time -= .025
 	
-	var rand_bottle = randi_range(0,4)
+	var rand_bottle = randi_range(0,5)
 	if round_number >= 5:
-		if rand_bottle == 1: # after round 5 time bottles start randomly spawn
+		if rand_bottle == 1:
+			bottle_instance = bottlescene.instantiate()
+			var random_index = randi_range(0, totalspawn.size()-1)
+			var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
+			bottle_instance.position = spawn_position  # Set the bottle's position
+			bottle_instance.set("type", Bottle.bottle_type.random) # Sets it to time bottle type
+			bottle_instance.connect("random", _on_random_bottle_hit)
+			$Bottles.add_child(bottle_instance)
+			totalspawn.remove_at(random_index)
+		if rand_bottle == 2: # after round 5 time bottles start randomly spawn
 			bottle_instance = bottlescene.instantiate()
 			var random_index = randi_range(0, totalspawn.size()-1)
 			var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
@@ -109,7 +94,7 @@ func spawn_bottles(count):
 			$Bottles.add_child(bottle_instance)
 			totalspawn.remove_at(random_index)
 			
-		if rand_bottle == 2:
+		if rand_bottle == 3:
 			bottle_instance = bottlescene.instantiate()
 			var random_index = randi_range(0, totalspawn.size()-1)
 			var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
@@ -134,7 +119,8 @@ func spawn_bottles(count):
 		bottle_instance.position = spawn_position  # Set the bottle's position
 		
 		# Set the order number for the bottle
-		bottle_instance.set("order", i + 1)
+		bottle_instance.set("order", i+1)
+		alivebottles.append(bottle_instance)
 		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit) #Connecting each bottle to the hit signal 
 		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss) #Connecting each bottle to the miss signal 
 		
@@ -150,12 +136,25 @@ func spawn_bottles(count):
 		#print(random_index)
 		#print(totalspawn)
 
+func create_bottle_instance(totalspawn: Array) -> Node2D:
+	var bottle_instance = bottlescene.instantiate()
+	var random_index = randi_range(0, totalspawn.size() - 1)
+	var spawn_position = totalspawn[random_index].global_position
+	totalspawn.remove_at(random_index)
+	
+	bottle_instance.position = spawn_position
+	#bottle_instance.set("order", order + 1)
+	#bottle_instance.set("type", select_bottle_type())
+	#bottle_instance.get_node("Label").text = str(order + 1)
+	alivebottles.append(bottle_instance)
+	return bottle_instance
 
 func _on_bottle_bottle_hit() -> void:
 	$Score.update_score(hit_streak*bonus_combo) #Update score :0
 	curr_bottles -= 1
 	clicks += 1
 	hit_streak += 1
+	alivebottles.remove_at(0)
 	
 	if curr_bottles == 0:
 		_spawn_new_round()
@@ -225,3 +224,14 @@ func _on_combo_bottle_hit():
 
 func _combo_over():
 	bonus_combo = 1
+
+func _on_random_bottle_hit():
+	# Shuffle the alivebottles list to create a new order
+	alivebottles.shuffle() # Yall have no idea how happy i was to find this method
+	
+	# Reassign the order numbers and update their labels
+	for i in range(alivebottles.size()):
+		var bottle = alivebottles[i]
+		bottle.set("order", i + 1)  # Set the new order for each bottle
+		var label = bottle.get_node("Label")
+		label.text = str(i + 1)  # Update the displayed order on the bottle's label)

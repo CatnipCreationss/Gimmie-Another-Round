@@ -18,6 +18,8 @@ signal time_inc
 signal combo
 signal combo_over
 
+signal random
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	match type:
@@ -56,6 +58,9 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 			emit_signal("combo")
 			$BonusTimer.start()
 			queue_free()  # Despawn the bottle
+		elif type == bottle_type.random:
+			emit_signal("random")
+			queue_free()
 		else:
 			emit_signal("bottle_miss")
 			print("Wrong bottle: " + str(order)) # Debugging

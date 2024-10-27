@@ -12,7 +12,7 @@ var alivebottles = []
 var next_bottle_to_shoot = 1 # For the shooitng order system
 var bonus_combo = 1
 
-var num_bottles = 3 # How many bottles to spawn
+var num_bottles = 4 # How many bottles to spawn
 var curr_bottles = 0 #How many bottles currently in the scene
 
 # For stats and streaks
@@ -62,18 +62,20 @@ func spawn_bottles(count):
 	var totalspawn = leftspawn + centerspawn + rightspawn  # Combine all areas
 	var bottle_instance = bottlescene.instantiate()
 	
-	print(clicks)
-	print(max_streak) # Debugging accuracy and longest streak
-	print(hit_streak)
-	print(accuracy)
+	#print(clicks)
+	#print(max_streak) # Debugging accuracy and longest streak
+	#print(hit_streak)
+	#print(accuracy)
 	
 	if round_number%5 == 0: # Every 5 rounds, an extra bottle spawns
 		num_bottles += 1
+		count +=1
+	print(num_bottles)
 	
 	if round_number%3 == 0: # Every 3 rounds the timer gets faster
 		$TimerBar/Timer.wait_time -= .025
 	
-	var rand_bottle = randi_range(0,5)
+	var rand_bottle = 1#randi_range(0,5)
 	if round_number >= 5:
 		if rand_bottle == 1:
 			bottle_instance = bottlescene.instantiate()
@@ -106,6 +108,7 @@ func spawn_bottles(count):
 			totalspawn.remove_at(random_index)
 	
 	for i in range(count):
+		#print(i)
 		if totalspawn.size() == 0:
 			return  -1 # Stop if there are no more spawn points available somehow lmao
 		
@@ -130,6 +133,7 @@ func spawn_bottles(count):
 		
 		$Bottles.add_child(bottle_instance)  # Add the bottle to the scene
 		curr_bottles += 1
+		
 		
 		totalspawn.remove_at(random_index) #Apparently they use erase and not remove in Godot
 		# Apparently erased is for ID, and remove_at is for indexes oops
@@ -226,12 +230,27 @@ func _combo_over():
 	bonus_combo = 1
 
 func _on_random_bottle_hit():
-	# Shuffle the alivebottles list to create a new order
-	alivebottles.shuffle() # Yall have no idea how happy i was to find this method
+	# Shuffle the alivebottles list to create a new shooting order
+	alivebottles.shuffle()
 	
-	# Reassign the order numbers and update their labels
+	# Reassign the order numbers starting from `next_bottle_to_shoot`
 	for i in range(alivebottles.size()):
 		var bottle = alivebottles[i]
-		bottle.set("order", i + 1)  # Set the new order for each bottle
+		var new_order = next_bottle_to_shoot + i  # Start numbering from `next_bottle_to_shoot`
+		bottle.set("order", new_order)  # Set the new order for each bottle
 		var label = bottle.get_node("Label")
-		label.text = str(i + 1)  # Update the displayed order on the bottle's label)
+		label.text = str(new_order)  # Update the displayed order on the bottle's label
+
+	print("New random order assigned to remaining bottles starting from:", next_bottle_to_shoot)
+
+
+	#alivebottles.shuffle() # Yall have no idea how happy i was to find this method
+	#print(num_bottles)
+	## Reassign the order numbers and update their labels
+	#for i in range(next_bottle_to_shoot,(num_bottles)):
+		#var bottle = alivebottles[i-1]
+		#bottle.set("order", i)  # Set the new order for each bottle
+		#var label = bottle.get_node("Label")
+		#label.text = str(i)  # Update the displayed order on the bottle's label)
+	#curr_bottles += 1 # neutralizes the extra bottleness
+	#_on_bottle_bottle_hit()

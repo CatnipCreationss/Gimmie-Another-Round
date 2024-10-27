@@ -26,7 +26,7 @@ func _ready() -> void:
 		bottle_type.normal:
 			bottle_sprite.play("default")
 		bottle_type.time_inc:
-			bottle_sprite.play("time") #Later on use this to change texture
+			bottle_sprite.play("time") # 230 495 <- important
 		bottle_type.moving:
 			bottle_sprite.play("default") 
 		bottle_type.combo:
@@ -43,7 +43,7 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		# Check if this is the correct bottle to shoot\
 		
-		print(get_parent().get_parent().get("next_bottle_to_shoot"))
+		#print(get_parent().get_parent().get("next_bottle_to_shoot"))
 		
 		if type == bottle_type.normal and order == get_parent().get_parent().get("next_bottle_to_shoot") or type == bottle_type.moving and order == get_parent().get_parent().get("next_bottle_to_shoot"): # Goes to the parent node, the root/main scene. Checks if the bottle "order" is the scene "order" so ensure the right bottle is deleted and the others aren't
 			print("Correct bottle: " + str(order)) # Debugging

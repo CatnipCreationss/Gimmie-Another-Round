@@ -5,7 +5,7 @@ class_name Bottle
 enum bottle_type { normal, time_inc, moving } # bottle types, add more later on
 @export var type := bottle_type.normal # Default type
 
-
+var SPEED = 50
 
 var tmp = 0 # Debugging spawn locations
 var order = 0  # Sets the order on which it has to get shot
@@ -26,7 +26,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass #tmp+=1 # Debugging spawn locations
+	if type == bottle_type.moving:
+		global_position.x += SPEED*delta
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
@@ -46,3 +47,14 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 		else:
 			emit_signal("bottle_miss")
 			print("Wrong bottle: " + str(order)) # Debugging
+
+
+func _on_area_entered(area: Area2D) -> void:
+	if type == bottle_type.moving:
+		print(99)
+		
+		if area is Bottle_wall:
+			SPEED = SPEED*-1
+		
+		if area is Bottle:
+			SPEED = SPEED*-1

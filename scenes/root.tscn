@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=9 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
 [ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/score.gd" id="4_x5eu8"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="5_nmldb"]
 [ext_resource type="Script" path="res://scripts/timer_bar.gd" id="6_m68t7"]
+[ext_resource type="PackedScene" uid="uid://cb7xa52aylrli" path="res://scenes/bottle_wall.tscn" id="7_8g2h3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
 size = Vector2(1368, 1003)
@@ -186,6 +187,20 @@ wait_time = 2.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(674, 491.5)
 shape = SubResource("RectangleShape2D_gtfxt")
+
+[node name="Walls" type="Node" parent="."]
+
+[node name="BottleWallLeft" parent="Walls" instance=ExtResource("7_8g2h3")]
+position = Vector2(13, 5)
+
+[node name="BottleWallMiddleLeft" parent="Walls" instance=ExtResource("7_8g2h3")]
+position = Vector2(276, 54)
+
+[node name="BottleWallMiddleRight" parent="Walls" instance=ExtResource("7_8g2h3")]
+position = Vector2(625, 28)
+
+[node name="BottleWallRight" parent="Walls" instance=ExtResource("7_8g2h3")]
+position = Vector2(902, 77)
 
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]

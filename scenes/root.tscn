@@ -202,7 +202,11 @@ position = Vector2(625, 28)
 [node name="BottleWallRight" parent="Walls" instance=ExtResource("7_8g2h3")]
 position = Vector2(902, 77)
 
+[node name="BonusTimer" type="Timer" parent="."]
+wait_time = 3.0
+
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
 [connection signal="timeout" from="TimerBar/Timer" to="TimerBar" method="_on_timer_timeout"]
 [connection signal="input_event" from="Area2D" to="." method="miss_bottle"]
+[connection signal="timeout" from="BonusTimer" to="." method="_combo_over"]

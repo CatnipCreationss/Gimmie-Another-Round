@@ -16,7 +16,7 @@ signal bottle_miss #Bottle hit signal
 signal time_inc
 
 signal combo
-signal combo_over
+#signal combo_over
 
 signal random
 
@@ -56,7 +56,7 @@ func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 			queue_free()  # Despawn the bottle
 		elif type == bottle_type.combo:
 			emit_signal("combo")
-			$BonusTimer.start()
+			#$BonusTimer.start()
 			queue_free()  # Despawn the bottle
 		elif type == bottle_type.random:
 			emit_signal("random")
@@ -77,5 +77,5 @@ func _on_area_entered(area: Area2D) -> void:
 			SPEED = SPEED*-1
 
 
-func _on_bonus_timer_timeout() -> void:
-	emit_signal("combo_over")
+#func _on_bonus_timer_timeout() -> void:
+	#emit_signal("combo_over")

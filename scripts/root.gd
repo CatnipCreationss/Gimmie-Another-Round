@@ -8,6 +8,7 @@ var leftspawn = []
 var centerspawn = []
 var rightspawn = []
 var alivebottles = []
+var bonusbottles = []
 
 var next_bottle_to_shoot = 1 # For the shooitng order system
 var bonus_combo = 1
@@ -67,8 +68,8 @@ func spawn_bottles(count):
 	if round_number % 3 == 0:
 		$TimerBar/Timer.wait_time -= 0.025
 	
-	var bonus = randi_range(0,4)
-	if round_number >= 5:
+	var bonus = 1#randi_range(0,4)
+	if round_number >= 1:
 		if bonus == 1:
 			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.random)
 			$Bottles.add_child(bottle_instance)
@@ -116,11 +117,13 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 		alivebottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.time_inc:
 		bottle_instance.connect("time_inc", _on_time_bottle_hit)
+		bonusbottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.combo:
 		bottle_instance.connect("combo", _on_combo_bottle_hit)
-		bottle_instance.connect("combo_over", _combo_over)
+		bonusbottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.random:
 		bottle_instance.connect("random", _on_random_bottle_hit)
+		bonusbottles.append(bottle_instance)
 	
 	return bottle_instance
 
@@ -133,6 +136,9 @@ func _on_bottle_bottle_hit() -> void:
 	alivebottles.remove_at(0)
 	
 	if curr_bottles == 0:
+		for bottle in bonusbottles:
+			bonusbottles.erase(bottle)
+			bottle.queue_free()
 		_spawn_new_round()
 
 func _on_time_bottle_hit() -> void:
@@ -196,6 +202,7 @@ func load_from_file():
 func _on_combo_bottle_hit():
 	bonus_combo = 2
 	curr_bottles += 1 # neutralizes the extra bottleness
+	$BonusTimer.start()
 	_on_bottle_bottle_hit()
 
 func _combo_over():

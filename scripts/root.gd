@@ -59,99 +59,71 @@ func _process(delta: float) -> void:
 	#print(hit_streak)
 
 func spawn_bottles(count):
-	var totalspawn = leftspawn + centerspawn + rightspawn  # Combine all areas
-	var bottle_instance = bottlescene.instantiate()
-	
-	#print(clicks)
-	#print(max_streak) # Debugging accuracy and longest streak
-	#print(hit_streak)
-	#print(accuracy)
-	
-	if round_number%5 == 0: # Every 5 rounds, an extra bottle spawns
+	var totalspawn = leftspawn + centerspawn + rightspawn
+	if round_number % 5 == 0:
 		num_bottles += 1
-		count +=1
-	print(num_bottles)
+		count += 1 
 	
-	if round_number%3 == 0: # Every 3 rounds the timer gets faster
-		$TimerBar/Timer.wait_time -= .025
+	if round_number % 3 == 0:
+		$TimerBar/Timer.wait_time -= 0.025
 	
-	var rand_bottle = 1#randi_range(0,5)
+	var bonus = randi_range(0,4)
 	if round_number >= 5:
-		if rand_bottle == 1:
-			bottle_instance = bottlescene.instantiate()
-			var random_index = randi_range(0, totalspawn.size()-1)
-			var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
-			bottle_instance.position = spawn_position  # Set the bottle's position
-			bottle_instance.set("type", Bottle.bottle_type.random) # Sets it to time bottle type
-			bottle_instance.connect("random", _on_random_bottle_hit)
+		if bonus == 1:
+			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.random)
 			$Bottles.add_child(bottle_instance)
-			totalspawn.remove_at(random_index)
-		if rand_bottle == 2: # after round 5 time bottles start randomly spawn
-			bottle_instance = bottlescene.instantiate()
-			var random_index = randi_range(0, totalspawn.size()-1)
-			var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
-			bottle_instance.position = spawn_position  # Set the bottle's position
-			bottle_instance.set("type", Bottle.bottle_type.time_inc) # Sets it to time bottle type
-			bottle_instance.connect("time_inc", _on_time_bottle_hit)
+			var label = bottle_instance.get_node("Label")
+			label.text = str("Random")
+		elif bonus == 2:
+			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.time_inc)
 			$Bottles.add_child(bottle_instance)
-			totalspawn.remove_at(random_index)
-			
-		if rand_bottle == 3:
-			bottle_instance = bottlescene.instantiate()
-			var random_index = randi_range(0, totalspawn.size()-1)
-			var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
-			bottle_instance.position = spawn_position  # Set the bottle's position
-			bottle_instance.set("type", Bottle.bottle_type.combo) # Sets it to time bottle type
-			bottle_instance.connect("combo", _on_combo_bottle_hit)
-			bottle_instance.connect("combo_over", _on_combo_bottle_hit)
+			var label = bottle_instance.get_node("Label")
+			label.text = str("Time")
+		elif bonus == 3:
+			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.combo)
 			$Bottles.add_child(bottle_instance)
-			totalspawn.remove_at(random_index)
+			var label = bottle_instance.get_node("Label")
+			label.text = str("combo")
 	
 	for i in range(count):
-		#print(i)
 		if totalspawn.size() == 0:
-			return  -1 # Stop if there are no more spawn points available somehow lmao
+			return -1  # Stop if no more spawn points
 		
-		var random_slider = randi_range(0,10)
-		bottle_instance = bottlescene.instantiate()  # Create a bottle instance
-		bottle_instance.set("type", Bottle.bottle_type.normal)
-		if random_slider % 5 == 0 and round_number >= 7: # About one in 5 bottles will slide after round 7
-			bottle_instance.set("type", Bottle.bottle_type.moving)
-		var random_index = randi_range(0, totalspawn.size()-1)  # Get a random spawn point
-		var spawn_position = totalspawn[random_index].global_position  # Get position of the random marker
-		bottle_instance.position = spawn_position  # Set the bottle's position
+		var bottle_type = Bottle.bottle_type.normal
+		if round_number >= 7 and randi_range(0, 4) == 0:
+			bottle_type = Bottle.bottle_type.moving
+		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
 		
-		# Set the order number for the bottle
-		bottle_instance.set("order", i+1)
-		alivebottles.append(bottle_instance)
-		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit) #Connecting each bottle to the hit signal 
-		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss) #Connecting each bottle to the miss signal 
-		
-		# Sets the label node text to display the bottle's order number so the player knows which one to shoot
-		var label = bottle_instance.get_node("Label") # Goes to the label node of the bottle
+		var label = bottle_instance.get_node("Label")
 		label.text = str(i + 1)
-		
-		$Bottles.add_child(bottle_instance)  # Add the bottle to the scene
+		bottle_instance.set("order", i + 1)
+		$Bottles.add_child(bottle_instance)
 		curr_bottles += 1
-		
-		
-		totalspawn.remove_at(random_index) #Apparently they use erase and not remove in Godot
-		# Apparently erased is for ID, and remove_at is for indexes oops
-		#print(random_index)
-		#print(totalspawn)
 
-func create_bottle_instance(totalspawn: Array) -> Node2D:
+
+func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) -> Node2D:
 	var bottle_instance = bottlescene.instantiate()
 	var random_index = randi_range(0, totalspawn.size() - 1)
 	var spawn_position = totalspawn[random_index].global_position
 	totalspawn.remove_at(random_index)
 	
 	bottle_instance.position = spawn_position
-	#bottle_instance.set("order", order + 1)
-	#bottle_instance.set("type", select_bottle_type())
-	#bottle_instance.get_node("Label").text = str(order + 1)
-	alivebottles.append(bottle_instance)
+	bottle_instance.set("type", bottle_type)
+	
+	if bottle_type == Bottle.bottle_type.normal or bottle_type == Bottle.bottle_type.moving:
+		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit)
+		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss)
+		alivebottles.append(bottle_instance)
+	elif bottle_type == Bottle.bottle_type.time_inc:
+		bottle_instance.connect("time_inc", _on_time_bottle_hit)
+	elif bottle_type == Bottle.bottle_type.combo:
+		bottle_instance.connect("combo", _on_combo_bottle_hit)
+		bottle_instance.connect("combo_over", _combo_over)
+	elif bottle_type == Bottle.bottle_type.random:
+		bottle_instance.connect("random", _on_random_bottle_hit)
+	
 	return bottle_instance
+
 
 func _on_bottle_bottle_hit() -> void:
 	$Score.update_score(hit_streak*bonus_combo) #Update score :0
@@ -233,24 +205,14 @@ func _on_random_bottle_hit():
 	# Shuffle the alivebottles list to create a new shooting order
 	alivebottles.shuffle()
 	
-	# Reassign the order numbers starting from `next_bottle_to_shoot`
+	# Reassign the order numbers
 	for i in range(alivebottles.size()):
 		var bottle = alivebottles[i]
-		var new_order = next_bottle_to_shoot + i  # Start numbering from `next_bottle_to_shoot`
+		var new_order = next_bottle_to_shoot + i  # Start numbering from next_bottle_to_shoot so it doesnt start from one
 		bottle.set("order", new_order)  # Set the new order for each bottle
 		var label = bottle.get_node("Label")
 		label.text = str(new_order)  # Update the displayed order on the bottle's label
-
-	print("New random order assigned to remaining bottles starting from:", next_bottle_to_shoot)
-
-
-	#alivebottles.shuffle() # Yall have no idea how happy i was to find this method
-	#print(num_bottles)
-	## Reassign the order numbers and update their labels
-	#for i in range(next_bottle_to_shoot,(num_bottles)):
-		#var bottle = alivebottles[i-1]
-		#bottle.set("order", i)  # Set the new order for each bottle
-		#var label = bottle.get_node("Label")
-		#label.text = str(i)  # Update the displayed order on the bottle's label)
-	#curr_bottles += 1 # neutralizes the extra bottleness
-	#_on_bottle_bottle_hit()
+	
+	curr_bottles += 1
+	_on_bottle_bottle_hit()
+	

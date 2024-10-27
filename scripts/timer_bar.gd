@@ -7,6 +7,7 @@ var min_time := points[0].x
 var full_time := points[1].x #represents the amount for the timer to be full
 var current_time := full_time
 var time_bottle_time_value := 150
+signal game_over
 
 #NOTE: how this works is the the Timer node is just a count of how often we take "time" off the Time Bar.
 #The Time Bar represents how much time the player has left and the round ends when the line reaches 0 length. (start point == end point)
@@ -25,12 +26,13 @@ func _on_timer_timeout() -> void: #called every timer_wait_time seconds
 			current_time = min_time
 	else: 
 		$Timer.stop() #stop timer so the TimeBar doesn't keep going down
-		print("time's up")
+		emit_signal("game_over")
 
 func decrease_missed_bottle_time() -> void:
 	if current_time - miss_value < 0:
 		current_time = min_time
 		$Timer.stop()
+		emit_signal("game_over")
 	else:
 		current_time -= miss_value
 

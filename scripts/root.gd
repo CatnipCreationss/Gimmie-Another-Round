@@ -48,7 +48,6 @@ func get_spawn_markers(group: String, marker_names: Array) -> Array:
 		markers.append($spawnpoints.get_node(group + "/" + name))
 	return markers
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if hit_streak > max_streak:
@@ -164,7 +163,6 @@ func _spawn_new_round() -> void:
 	
 	# Restart timer
 	$TimerBar.restart_timer()
-	save_to_file()
 
 
 func miss_bottle(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -227,3 +225,6 @@ func _on_random_bottle_hit():
 	bonusbottles.remove_at(0)
 	_on_bottle_bottle_hit()
 	
+func _on_timer_bar_game_over() -> void:
+	save_to_file()
+	print("game_over")

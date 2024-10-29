@@ -7,7 +7,6 @@ enum bottle_type { normal, time_inc, moving, random, combo } # bottle types, add
 @onready var bottle_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 var SPEED = 50
-
 var tmp = 0 # Debugging spawn locations
 var order = 0  # Sets the order on which it has to get shot
 signal bottle_hit #Bottle hit signal

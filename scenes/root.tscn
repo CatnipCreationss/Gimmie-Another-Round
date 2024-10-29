@@ -13,6 +13,13 @@ size = Vector2(1368, 1003)
 [node name="Root" type="Node2D"]
 script = ExtResource("1_lt8k8")
 
+[node name="on_click_score" type="Label" parent="."]
+offset_top = -42.0
+offset_right = 40.0
+offset_bottom = -19.0
+theme_override_fonts/font = ExtResource("5_nmldb")
+text = "0"
+
 [node name="Background" type="CanvasLayer" parent="."]
 layer = -1
 

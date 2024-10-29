@@ -3,6 +3,7 @@ extends Node2D
 var path := "res://game-stats/player-data.json"
 var bottlescene = preload("res://scenes/bottle.tscn")
 
+@onready var on_click_score = $on_click_score
 # Spawns
 var leftspawn = []
 var centerspawn = []
@@ -12,7 +13,8 @@ var bonusbottles = []
 
 var next_bottle_to_shoot = 1 # For the shooitng order system
 var bonus_combo = 1
-
+var score_time_on_screen = 15
+var score_current_time_on_screen = score_time_on_screen
 var num_bottles = 5 # How many bottles to spawn
 var curr_bottles = 0 #How many bottles currently in the scene
 
@@ -53,6 +55,12 @@ func _process(delta: float) -> void:
 		max_streak = hit_streak
 	if clicks > 0: # I am scared of dividing 0 by 0 and do not want to test it
 		accuracy = float((clicks-misses)/clicks)
+		
+	if score_current_time_on_screen >= 0 and score_current_time_on_screen < score_time_on_screen:
+		on_click_score.visible = true
+		score_current_time_on_screen += 1
+	else:
+		on_click_score.visible = false
 	#print(clicks)
 	#print(max_streak)
 	#print(hit_streak)
@@ -125,9 +133,14 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 	
 	return bottle_instance
 
-
 func _on_bottle_bottle_hit() -> void:
+	
 	$Score.update_score(hit_streak*bonus_combo) #Update score :0
+	
+	score_current_time_on_screen = 0
+	on_click_score.text = "+" + str(10 + hit_streak*bonus_combo)
+	on_click_score.position = get_global_mouse_position()
+	
 	curr_bottles -= 1
 	clicks += 1
 	hit_streak += 1
@@ -146,10 +159,15 @@ func _on_time_bottle_hit() -> void:
 	_on_bottle_bottle_hit()
 
 func _on_bottle_bottle_miss() -> void:
+	score_current_time_on_screen = 0
+	on_click_score.text = str("-time") 
+	on_click_score.position = get_global_mouse_position()
+	
 	$TimerBar.decrease_missed_bottle_time() 
 	hit_streak = 0
 	clicks += 1
 	misses += 1
+	
 	
 func _spawn_new_round() -> void:
 	round_number += 1 # This being before makes the variables make more sense
@@ -211,8 +229,7 @@ func save_to_file():
 		print(game_data)
 		var game_number = game_data.size()
 		game_data["Game "+ str(game_number+1)] = player_data
-	
-	file.close()
+		
 	file = FileAccess.open(path, FileAccess.WRITE)
 	file.store_string(JSON.stringify(game_data))	
 	file.close()
@@ -224,6 +241,7 @@ func _on_combo_bottle_hit():
 	$BonusTimer.start()
 	bonusbottles.remove_at(0)
 	_on_bottle_bottle_hit()
+	
 
 func _combo_over():
 	bonus_combo = 1

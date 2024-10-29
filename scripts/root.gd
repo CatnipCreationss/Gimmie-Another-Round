@@ -30,7 +30,6 @@ func _ready():
 	var custom_cursor = load("res://assets/target.png") # Variable for the mouse image
 	var mouse = Vector2(32, 32)  # This centers the target, might wanna make it smaller.... I already shrunk it from 494x494 to 64x64 oop sorry Kate
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
-	
 	initialize_spawn_points()
 	
 	spawn_bottles(num_bottles)
@@ -54,7 +53,6 @@ func _process(delta: float) -> void:
 		max_streak = hit_streak
 	if clicks > 0: # I am scared of dividing 0 by 0 and do not want to test it
 		accuracy = float((clicks-misses)/clicks)
-	
 	#print(clicks)
 	#print(max_streak)
 	#print(hit_streak)
@@ -155,6 +153,7 @@ func _on_bottle_bottle_miss() -> void:
 	
 func _spawn_new_round() -> void:
 	round_number += 1 # This being before makes the variables make more sense
+	$Round/Label.text = "Round " + str(round_number)
 	spawn_bottles(num_bottles)
 	
 	# Reset round variables

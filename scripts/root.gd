@@ -135,10 +135,10 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 
 func _on_bottle_bottle_hit() -> void:
 	
-	$Score.update_score(hit_streak*bonus_combo) #Update score :0
+	var score_to_add = $Score.update_score(hit_streak*bonus_combo) #Update score :0
 	
 	score_current_time_on_screen = 0
-	on_click_score.text = "+" + str(10 + hit_streak*bonus_combo)
+	on_click_score.text = "+" + str(score_to_add)
 	on_click_score.position = get_global_mouse_position()
 	
 	curr_bottles -= 1

@@ -12,8 +12,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	label.text = str(current_score)
 
-func update_score(streak) -> void:
+func update_score(streak) -> int:
+	var score_to_add = score_value
 	if streak >= 10: # This conditional is kinda useless rn, but later on I assume we will want to control the streak point combination further
-		current_score += score_value*(floor(streak/bottle_amount)) # Rounds down to the nearest int
-	else:
-		current_score += score_value
+		score_to_add = score_value*(floor(streak/bottle_amount))
+	current_score += score_value
+	return score_to_add

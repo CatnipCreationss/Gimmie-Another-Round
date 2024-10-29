@@ -2,8 +2,10 @@ extends Node2D
 
 var path := "res://game-stats/player-data.json"
 var bottlescene = preload("res://scenes/bottle.tscn")
+var scorescene = preload("res://scenes/score.tscn")
 
 @onready var on_click_score = $on_click_score
+
 # Spawns
 var leftspawn = []
 var centerspawn = []
@@ -134,23 +136,35 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 	return bottle_instance
 
 func _on_bottle_bottle_hit() -> void:
-	
-	var score_to_add = $Score.update_score(hit_streak*bonus_combo) #Update score :0
-	
+	var score_to_add = $Score.update_score(hit_streak * bonus_combo) # Score Update :0
+	var score_instance = scorescene.instantiate()
+	$Bottles.add_child(score_instance)
 	score_current_time_on_screen = 0
 	on_click_score.text = "+" + str(score_to_add)
-	on_click_score.position = get_global_mouse_position()
 	
+		# Set initial position of the score indicator
+	score_instance.position = get_global_mouse_position()
+	score_instance.text = on_click_score.text
+	
+	# Set initial position of the score indicator
+	score_instance.global_position = get_global_mouse_position()
+
+	
+	#score_instance.tween_property(self, "position", position+Vector2.UP*1, 2)
+	
+	# Handle bottle state updates
 	curr_bottles -= 1
 	clicks += 1
 	hit_streak += 1
 	alivebottles.remove_at(0)
 	
+	# If no bottles left, start new round
 	if curr_bottles == 0:
-		for bottle in bonusbottles: # So the bonus bottles dont keep existing in a new round
+		for bottle in bonusbottles:
 			bonusbottles.erase(bottle)
 			bottle.queue_free()
 		_spawn_new_round()
+
 
 func _on_time_bottle_hit() -> void:
 	$TimerBar.increase_time_time_bottle()

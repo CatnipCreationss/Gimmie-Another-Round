@@ -2,7 +2,7 @@ extends Node2D
 
 var path := "res://game-stats/player-data.json"
 var bottlescene = preload("res://scenes/bottle.tscn")
-
+var bullet_hole_scene = preload("res://scenes/bullethole.tscn")
 @onready var on_click_score = $on_click_score
 # Spawns
 var leftspawn = []
@@ -168,6 +168,8 @@ func _on_bottle_bottle_miss() -> void:
 	clicks += 1
 	misses += 1
 	
+	_spawn_bullet_hole()
+	
 	
 func _spawn_new_round() -> void:
 	round_number += 1 # This being before makes the variables make more sense
@@ -180,6 +182,7 @@ func _spawn_new_round() -> void:
 	
 	# Restart timer
 	$TimerBar.restart_timer()
+	_clear_bullet_holes()
 
 
 func miss_bottle(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -266,3 +269,12 @@ func _on_timer_bar_game_over() -> void:
 	save_to_file()
 	print("game_over")
 	print()
+
+func _spawn_bullet_hole() -> void: 
+	var bullethole = bullet_hole_scene.instantiate()
+	bullethole.position = get_global_mouse_position()
+	$BulletHoles.add_child(bullethole)
+	
+func _clear_bullet_holes() -> void:
+	for bullethole in $BulletHoles.get_children():
+		bullethole.queue_free()

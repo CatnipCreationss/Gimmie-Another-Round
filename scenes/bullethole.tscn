@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://4ww8htwlkcev"]
+
+[ext_resource type="Texture2D" uid="uid://ci1cj4ci3b278" path="res://assets/bullethole.png" id="1_tt6t7"]
+
+[node name="Node2D" type="Sprite2D"]
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("1_tt6t7")

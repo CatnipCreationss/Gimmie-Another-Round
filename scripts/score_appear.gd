@@ -6,10 +6,11 @@ func _ready() -> void:
 	var tween = get_tree().create_tween()
 
 	# Animate the position to move up
-	tween.tween_property(self, "position", Vector2(self.position.x, -100), 1.0)
+	tween.tween_property(self, "position", Vector2(position.x, position.y-50), .25)
 
 	# Animate the modulate property to fade out (assuming modulate is fully opaque initially)
 	tween.tween_property(self, "modulate", Color(1, 1, 1, 0), 1.0)
 
 	# Queue free after the tween completes
-	tween.tween_callback(Callable(self, "queue_free"))
+	#tween.tween_callback(Callable(self, "queue_free"))
+	

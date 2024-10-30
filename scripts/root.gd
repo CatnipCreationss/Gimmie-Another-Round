@@ -81,6 +81,7 @@ func spawn_bottles(count):
 		if bonus == 1:
 			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.random)
 			$Bottles.add_child(bottle_instance)
+			
 			var label = bottle_instance.get_node("Label")
 			label.text = str("Random")
 		elif bonus == 2:
@@ -107,6 +108,7 @@ func spawn_bottles(count):
 		label.text = str(i + 1)
 		bottle_instance.set("order", i + 1)
 		$Bottles.add_child(bottle_instance)
+		$Tweens.add_child(bottle_instance)
 		curr_bottles += 1
 
 
@@ -138,17 +140,15 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 func _on_bottle_bottle_hit() -> void:
 	var score_to_add = $Score.update_score(hit_streak * bonus_combo) # Score Update :0
 	var score_instance = scorescene.instantiate()
-	$Bottles.add_child(score_instance)
+	score_instance.position = get_global_mouse_position()
+	$Tweens.add_child(score_instance)
 	score_current_time_on_screen = 0
 	on_click_score.text = "+" + str(score_to_add)
 	
 		# Set initial position of the score indicator
-	score_instance.position = get_global_mouse_position()
+	#score_instance.position = get_global_mouse_position()
 	score_instance.text = on_click_score.text
 	
-	# Set initial position of the score indicator
-	score_instance.global_position = get_global_mouse_position()
-
 	
 	#score_instance.tween_property(self, "position", position+Vector2.UP*1, 2)
 	
@@ -157,6 +157,7 @@ func _on_bottle_bottle_hit() -> void:
 	clicks += 1
 	hit_streak += 1
 	alivebottles.remove_at(0)
+	
 	
 	# If no bottles left, start new round
 	if curr_bottles == 0:

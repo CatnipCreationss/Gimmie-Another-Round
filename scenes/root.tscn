@@ -134,6 +134,8 @@ position = Vector2(598, 616)
 
 [node name="Bottles" type="Node" parent="."]
 
+[node name="Tweens" type="Node" parent="."]
+
 [node name="Score" type="Node2D" parent="."]
 position = Vector2(1185, 85)
 script = ExtResource("4_x5eu8")

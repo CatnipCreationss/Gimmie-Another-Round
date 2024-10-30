@@ -3,6 +3,7 @@ extends Node2D
 var path := "res://game-stats/player-data.json"
 var bottlescene = preload("res://scenes/bottle.tscn")
 var bullet_hole_scene = preload("res://scenes/bullethole.tscn")
+@onready var sound_controller = $SoundEffects
 @onready var on_click_score = $on_click_score
 
 # Spawns
@@ -137,6 +138,7 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 
 func _on_bottle_bottle_hit() -> void:
 	
+	sound_controller.play_sound("break_bottle")
 	var score_to_add = $Score.update_score(hit_streak*bonus_combo) #Update score :0
 	
 	score_current_time_on_screen = 0
@@ -171,7 +173,7 @@ func _on_bottle_bottle_miss() -> void:
 	misses += 1
 	
 	_spawn_bullet_hole()
-	
+	sound_controller.play_sound("gunshot")
 	
 func _spawn_new_round() -> void:
 	round_number += 1 # This being before makes the variables make more sense

@@ -1,6 +1,6 @@
 extends Node2D
 
-var path := "res://game-stats/player-data.json"
+var path := "user://game-stats.json"
 var bottlescene = preload("res://scenes/bottle.tscn")
 var bullet_hole_scene = preload("res://scenes/bullethole.tscn")
 @onready var sound_controller = $SoundEffects
@@ -215,7 +215,11 @@ func miss_bottle(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 
 func save_to_file():
 	
-	var player_data = {
+	#Saves current game stats and checks if we beat our prev score. If we did it updates our best game stats.
+	#File is saved in user folder. To find it follow Project->Open user data folder
+
+	var current_game_stats = {
+		"Score" : int($Score/Label.text),
 		"Total Clicks" : clicks,
 		"Total Rounds" : round_number,
 		"Highest Streak" : hit_streak,
@@ -223,24 +227,24 @@ func save_to_file():
 		"Total Misses" : misses
 	} 
 	
-	var game_data = {}
+	var game_stats = {}
 	
 	var file = FileAccess.open(path, FileAccess.READ)
-	
+	#If file doesn't exist that means there's nothing to read and this is our first game.	
 	if file == null:
-		game_data["Game "+str(1)] = player_data
-		print(game_data)
-		
+		game_stats["Last Game"] = current_game_stats
+		game_stats["Best Game"] = current_game_stats
 	else:	
-		game_data = JSON.parse_string(file.get_as_text())
-		print(game_data)
-		var game_number = game_data.size()
-		game_data["Game "+ str(game_number+1)] = player_data
-		
+		#Otherwise save and update the dictionary
+		game_stats = JSON.parse_string(file.get_as_text())
+		game_stats["Last Game"] = current_game_stats
+		if game_stats["Best Game"]["Score"] < current_game_stats["Score"]:
+			game_stats["Best Game"] = current_game_stats
+		print(game_stats)
+	#We open the file in WRITE mode (we will overwrite)
 	file = FileAccess.open(path, FileAccess.WRITE)
-	file.store_string(JSON.stringify(game_data))	
+	file.store_string(JSON.stringify(game_stats))
 	file.close()
-	
 	
 func _on_combo_bottle_hit():
 	bonus_combo = 2

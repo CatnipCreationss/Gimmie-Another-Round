@@ -4,6 +4,7 @@ var path := "res://game-stats/player-data.json"
 var bottlescene = preload("res://scenes/bottle.tscn")
 var bullet_hole_scene = preload("res://scenes/bullethole.tscn")
 @onready var on_click_score = $on_click_score
+
 # Spawns
 var leftspawn = []
 var centerspawn = []
@@ -33,7 +34,6 @@ func _ready():
 	var mouse = Vector2(32, 32)  # This centers the target, might wanna make it smaller.... I already shrunk it from 494x494 to 64x64 oop sorry Kate
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
 	initialize_spawn_points()
-	
 	spawn_bottles(num_bottles)
 
 
@@ -61,6 +61,8 @@ func _process(delta: float) -> void:
 		score_current_time_on_screen += 1
 	else:
 		on_click_score.visible = false
+		
+	_update_streak_on_screen()
 	#print(clicks)
 	#print(max_streak)
 	#print(hit_streak)
@@ -278,3 +280,7 @@ func _spawn_bullet_hole() -> void:
 func _clear_bullet_holes() -> void:
 	for bullethole in $BulletHoles.get_children():
 		bullethole.queue_free()
+
+func _update_streak_on_screen() -> void:
+	$Streak/Label.text = "x"+str(hit_streak)
+	

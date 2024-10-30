@@ -199,7 +199,7 @@ visible = false
 position = Vector2(1106, 276)
 
 [node name="Round" type="Node2D" parent="."]
-position = Vector2(1173, 264)
+position = Vector2(1173, 255)
 
 [node name="Border" type="ColorRect" parent="Round"]
 offset_left = -142.0
@@ -219,9 +219,9 @@ color = Color(0.611765, 0.352941, 0.235294, 1)
 
 [node name="Label" type="Label" parent="Round"]
 offset_left = -126.0
-offset_top = -35.0
+offset_top = -37.0
 offset_right = 125.0
-offset_bottom = 22.0
+offset_bottom = 20.0
 theme_override_fonts/font = ExtResource("5_nmldb")
 theme_override_font_sizes/font_size = 30
 text = "Round 1"
@@ -229,6 +229,36 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="BulletHoles" type="Node" parent="."]
+
+[node name="Streak" type="Node2D" parent="."]
+position = Vector2(1173, 333)
+
+[node name="Border" type="ColorRect" parent="Streak"]
+offset_left = -142.0
+offset_top = -61.0
+offset_right = 136.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Streak"]
+offset_left = -136.0
+offset_top = -55.0
+offset_right = 130.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.611765, 0.352941, 0.235294, 1)
+
+[node name="Label" type="Label" parent="Streak"]
+offset_left = -126.0
+offset_top = -35.0
+offset_right = 125.0
+offset_bottom = 22.0
+theme_override_fonts/font = ExtResource("5_nmldb")
+theme_override_font_sizes/font_size = 30
+text = "x0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]

@@ -7,6 +7,7 @@ var min_time := points[0].x
 var full_time := points[1].x #represents the amount for the timer to be full
 var current_time := full_time
 var time_bottle_time_value := 150
+var time_bar_color = default_color
 signal game_over
 
 #NOTE: how this works is the the Timer node is just a count of how often we take "time" off the Time Bar.
@@ -17,7 +18,12 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	points[1].x = current_time
-	
+	default_color = time_bar_color
+	#check if we are running out of time
+	if current_time < ((full_time-min_time) / 3): 
+		default_color = Color.BROWN
+		$Timer.wait_time = 0.8
+		
 func _on_timer_timeout() -> void: #called every timer_wait_time seconds
 	if current_time > min_time:
 		if current_time - default_decrease_time_value > 0: #checking we won't go off limits

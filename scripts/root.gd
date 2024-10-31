@@ -1,8 +1,13 @@
 extends Node2D
 
-var path := "res://game-stats/player-data.json"
+var path := "user://game-stats.json"
 var bottlescene = preload("res://scenes/bottle.tscn")
+
 var scorescene = preload("res://scenes/score.tscn")
+
+
+var bullet_hole_scene = preload("res://scenes/bullethole.tscn")
+@onready var sound_controller = $SoundEffects
 
 @onready var on_click_score = $on_click_score
 
@@ -35,7 +40,6 @@ func _ready():
 	var mouse = Vector2(32, 32)  # This centers the target, might wanna make it smaller.... I already shrunk it from 494x494 to 64x64 oop sorry Kate
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
 	initialize_spawn_points()
-	
 	spawn_bottles(num_bottles)
 
 
@@ -63,6 +67,8 @@ func _process(delta: float) -> void:
 		score_current_time_on_screen += 1
 	else:
 		on_click_score.visible = false
+		
+	_update_streak_on_screen()
 	#print(clicks)
 	#print(max_streak)
 	#print(hit_streak)
@@ -138,10 +144,14 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 	return bottle_instance
 
 func _on_bottle_bottle_hit() -> void:
+
 	var score_to_add = $Score.update_score(hit_streak * bonus_combo) # Score Update :0
 	var score_instance = scorescene.instantiate()
 	score_instance.position = get_global_mouse_position()
 	$Tweens.add_child(score_instance)
+
+	
+	sound_controller.play_sound("break_bottle")
 	score_current_time_on_screen = 0
 	#on_click_score.text = "+" + str(score_to_add)
 	
@@ -186,6 +196,8 @@ func _on_bottle_bottle_miss() -> void:
 	clicks += 1
 	misses += 1
 	
+	_spawn_bullet_hole()
+	sound_controller.play_sound("gunshot")
 	
 func _spawn_new_round() -> void:
 	round_number += 1 # This being before makes the variables make more sense
@@ -198,6 +210,7 @@ func _spawn_new_round() -> void:
 	
 	# Restart timer
 	$TimerBar.restart_timer()
+	_clear_bullet_holes()
 
 
 func miss_bottle(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -226,7 +239,11 @@ func miss_bottle(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 
 func save_to_file():
 	
-	var player_data = {
+	#Saves current game stats and checks if we beat our prev score. If we did it updates our best game stats.
+	#File is saved in user folder. To find it follow Project->Open user data folder
+
+	var current_game_stats = {
+		"Score" : int($Score/Label.text),
 		"Total Clicks" : clicks,
 		"Total Rounds" : round_number,
 		"Highest Streak" : hit_streak,
@@ -234,24 +251,24 @@ func save_to_file():
 		"Total Misses" : misses
 	} 
 	
-	var game_data = {}
+	var game_stats = {}
 	
 	var file = FileAccess.open(path, FileAccess.READ)
-	
+	#If file doesn't exist that means there's nothing to read and this is our first game.	
 	if file == null:
-		game_data["Game "+str(1)] = player_data
-		print(game_data)
-		
+		game_stats["Last Game"] = current_game_stats
+		game_stats["Best Game"] = current_game_stats
 	else:	
-		game_data = JSON.parse_string(file.get_as_text())
-		print(game_data)
-		var game_number = game_data.size()
-		game_data["Game "+ str(game_number+1)] = player_data
-		
+		#Otherwise save and update the dictionary
+		game_stats = JSON.parse_string(file.get_as_text())
+		game_stats["Last Game"] = current_game_stats
+		if game_stats["Best Game"]["Score"] < current_game_stats["Score"]:
+			game_stats["Best Game"] = current_game_stats
+		print(game_stats)
+	#We open the file in WRITE mode (we will overwrite)
 	file = FileAccess.open(path, FileAccess.WRITE)
-	file.store_string(JSON.stringify(game_data))	
+	file.store_string(JSON.stringify(game_stats))
 	file.close()
-	
 	
 func _on_combo_bottle_hit():
 	bonus_combo = 2
@@ -284,3 +301,16 @@ func _on_timer_bar_game_over() -> void:
 	save_to_file()
 	print("game_over")
 	print()
+
+func _spawn_bullet_hole() -> void: 
+	var bullethole = bullet_hole_scene.instantiate()
+	bullethole.position = get_global_mouse_position()
+	$BulletHoles.add_child(bullethole)
+	
+func _clear_bullet_holes() -> void:
+	for bullethole in $BulletHoles.get_children():
+		bullethole.queue_free()
+
+func _update_streak_on_screen() -> void:
+	$Streak/Label.text = "x"+str(hit_streak)
+	

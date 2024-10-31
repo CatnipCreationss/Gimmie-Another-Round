@@ -143,11 +143,11 @@ func _on_bottle_bottle_hit() -> void:
 	score_instance.position = get_global_mouse_position()
 	$Tweens.add_child(score_instance)
 	score_current_time_on_screen = 0
-	on_click_score.text = "+" + str(score_to_add)
+	#on_click_score.text = "+" + str(score_to_add)
 	
 		# Set initial position of the score indicator
 	#score_instance.position = get_global_mouse_position()
-	score_instance.text = on_click_score.text
+	score_instance.text = "+" + str(score_to_add)
 	
 	
 	#score_instance.tween_property(self, "position", position+Vector2.UP*1, 2)
@@ -175,8 +175,11 @@ func _on_time_bottle_hit() -> void:
 
 func _on_bottle_bottle_miss() -> void:
 	score_current_time_on_screen = 0
-	on_click_score.text = str("-time") 
-	on_click_score.position = get_global_mouse_position()
+	var score_instance = scorescene.instantiate()
+	score_instance.position = get_global_mouse_position()
+	$Tweens.add_child(score_instance)
+	score_instance.text = str("-time") 
+	#on_click_score.position = get_global_mouse_position()
 	
 	$TimerBar.decrease_missed_bottle_time() 
 	hit_streak = 0

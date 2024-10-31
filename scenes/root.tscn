@@ -187,7 +187,7 @@ offset_bottom = 116.0
 mouse_filter = 2
 color = Color(0.462745, 0.32549, 0.223529, 1)
 
-[node name="StreakTimer" type="Timer" parent="."]
+[node name="BonusTimer" type="Timer" parent="."]
 wait_time = 2.0
 
 [node name="Area2D" type="Area2D" parent="."]

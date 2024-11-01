@@ -274,6 +274,7 @@ func _on_combo_bottle_hit():
 	bonus_combo = 2
 	curr_bottles += 1 # neutralizes the extra bottleness
 	$BonusTimer.start()
+	$Score/Label.set("theme_override_colors/font_color", Color.ROYAL_BLUE)
 	bonusbottles.remove_at(0)
 	_on_bottle_bottle_hit()
 	
@@ -314,3 +315,5 @@ func _clear_bullet_holes() -> void:
 func _update_streak_on_screen() -> void:
 	$Streak/Label.text = "x"+str(hit_streak)
 	
+func _on_bonus_timer_timeout() -> void:
+	$Score/Label.set("theme_override_colors/font_color", Color.WHITE_SMOKE)

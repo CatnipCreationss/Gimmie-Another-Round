@@ -178,10 +178,6 @@ width = 80.0
 default_color = Color(1, 0.8, 0.2, 1)
 script = ExtResource("6_m68t7")
 
-[node name="Timer" type="Timer" parent="TimerBar"]
-wait_time = 0.5
-autostart = true
-
 [node name="ColorRect" type="ColorRect" parent="TimerBar"]
 z_index = -1
 offset_left = 20.0
@@ -287,5 +283,5 @@ position = Vector2(625, 114)
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
 [connection signal="game_over" from="TimerBar" to="." method="_on_timer_bar_game_over"]
-[connection signal="timeout" from="TimerBar/Timer" to="TimerBar" method="_on_timer_timeout"]
+[connection signal="timeout" from="BonusTimer" to="." method="_on_bonus_timer_timeout"]
 [connection signal="input_event" from="Area2D" to="." method="miss_bottle"]

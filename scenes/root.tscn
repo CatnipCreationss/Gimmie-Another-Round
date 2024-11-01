@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=11 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
 [ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="5_nmldb"]
 [ext_resource type="Script" path="res://scripts/timer_bar.gd" id="6_m68t7"]
 [ext_resource type="Script" path="res://scripts/sound_effects.gd" id="7_tla1y"]
+[ext_resource type="PackedScene" uid="uid://cowloxckdpha7" path="res://scenes/bottle_wall.tscn" id="8_xgmky"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
 size = Vector2(1368, 1003)
@@ -270,6 +271,18 @@ stream = SubResource("AudioStream_3tmw0")
 script = ExtResource("7_tla1y")
 
 [node name="BottleWalls" type="Node" parent="."]
+
+[node name="BottleWallL" parent="BottleWalls" instance=ExtResource("8_xgmky")]
+position = Vector2(12, 183)
+
+[node name="BottleWallR" parent="BottleWalls" instance=ExtResource("8_xgmky")]
+position = Vector2(901, 118)
+
+[node name="BottleWallLC" parent="BottleWalls" instance=ExtResource("8_xgmky")]
+position = Vector2(276, 162)
+
+[node name="BottleWallRC" parent="BottleWalls" instance=ExtResource("8_xgmky")]
+position = Vector2(625, 114)
 
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]

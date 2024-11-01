@@ -6,6 +6,7 @@
 size = Vector2(23, 657.5)
 
 [node name="BottleWall" type="Area2D"]
+scale = Vector2(0.95, 0.95)
 script = ExtResource("1_mwy8e")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

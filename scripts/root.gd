@@ -5,6 +5,7 @@ var bottlescene = preload("res://scenes/bottle.tscn")
 
 var scorescene = preload("res://scenes/score.tscn")
 
+var bonusTimer = bonusTimer.new()
 
 var bullet_hole_scene = preload("res://scenes/bullethole.tscn")
 @onready var sound_controller = $SoundEffects
@@ -106,9 +107,10 @@ func spawn_bottles(count):
 			return -1  # Stop if no more spawn points
 		
 		var bottle_type = Bottle.bottle_type.normal
-		if round_number >= 7 and randi_range(0, 4) == 0:
-			bottle_type = Bottle.bottle_type.moving
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
+		if round_number >= 7 and randi_range(0, 4) == 0:
+			bottle_instance.is_moving = true
+		
 		
 		var label = bottle_instance.get_node("Label")
 		label.text = str(i + 1)

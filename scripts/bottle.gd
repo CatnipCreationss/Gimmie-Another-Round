@@ -9,6 +9,9 @@ enum bottle_type { normal, time_inc, moving, random, combo } # bottle types, add
 var SPEED = 50
 var tmp = 0 # Debugging spawn locations
 var order = 0  # Sets the order on which it has to get shot
+
+var is_moving = false
+
 signal bottle_hit #Bottle hit signal
 signal bottle_miss #Bottle hit signal
 
@@ -35,7 +38,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if type == bottle_type.moving:
+	if is_moving == true:
 		global_position.x += SPEED*delta
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
@@ -66,7 +69,7 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 
 
 func _on_area_entered(area: Area2D) -> void:
-	if type == bottle_type.moving:
+	if is_moving == true:
 		#print(99)
 		
 		if area is Bottle_wall:

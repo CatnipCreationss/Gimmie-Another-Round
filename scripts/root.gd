@@ -255,9 +255,10 @@ func save_to_file():
 	
 	var file = FileAccess.open(path, FileAccess.READ)
 	#If file doesn't exist that means there's nothing to read and this is our first game.	
-	if file == null:
+	if file == null or file.get_as_text() == "":
 		game_stats["Last Game"] = current_game_stats
 		game_stats["Best Game"] = current_game_stats
+		print(game_stats)
 	else:	
 		#Otherwise save and update the dictionary
 		game_stats = JSON.parse_string(file.get_as_text())

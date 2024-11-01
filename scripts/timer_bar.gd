@@ -1,14 +1,14 @@
 extends Line2D
 class_name  TimeBar
 
-@export var miss_value := 1500
+@export var miss_value := 2000
 @export var time_decrease_constant := 30
 var red_time_decrease_constant := time_decrease_constant * 0.75
 var min_time := points[0].x 
 var full_time := points[1].x 
 var current_time := full_time
-var time_bottle_time_value := 1500
-
+var time_bottle_time_value := 2000
+var game_on = true
 var time_bar_color = default_color
 
 signal game_over
@@ -23,15 +23,17 @@ func _process(_delta: float) -> void:
 	points[1].x = current_time
 	default_color = time_bar_color
 	
-	if current_time <= min_time:
-		emit_signal("game_over")
-			
-	#check if we are running out of time
-	if current_time < ((full_time-min_time) / 3): 
-		default_color = Color.ORANGE_RED
-		current_time  -= _delta * red_time_decrease_constant 
-	else:
-		current_time -= _delta * time_decrease_constant
+	if game_on:
+		if current_time <= min_time:
+			game_on = false
+			emit_signal("game_over")
+		else:		
+			#check if we are running out of time
+			if current_time < ((full_time-min_time) / 3): 
+				default_color = Color.ORANGE_RED
+				current_time  -= _delta * red_time_decrease_constant 
+			else:
+				current_time -= _delta * time_decrease_constant
 		
 	
 func decrease_missed_bottle_time() -> void:
@@ -52,5 +54,6 @@ func increase_time_time_bottle() -> void:
 		current_time += time_to_increase
 
 func restart_timer() -> void:
+	var game_on = true
 	var red_time_decrease_constant := time_decrease_constant * 0.75 #have to recalculate bc time_decrease_constant changes in root.gd as rounds go up
 	current_time = full_time

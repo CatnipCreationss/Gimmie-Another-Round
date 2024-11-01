@@ -51,12 +51,12 @@ func initialize_spawn_points():
 
 func get_spawn_markers(group: String, marker_names: Array) -> Array:
 	var markers = []
-	for name in marker_names:
-		markers.append($spawnpoints.get_node(group + "/" + name))
+	for marker in marker_names:
+		markers.append($spawnpoints.get_node(group + "/" + marker))
 	return markers
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if hit_streak > max_streak:
 		max_streak = hit_streak
 	if clicks > 0: # I am scared of dividing 0 by 0 and do not want to test it
@@ -213,7 +213,7 @@ func _spawn_new_round() -> void:
 	_clear_bullet_holes()
 
 
-func miss_bottle(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func miss_bottle(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		#clicks += 1
 		var bottle_clicked = false

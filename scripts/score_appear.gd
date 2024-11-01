@@ -12,5 +12,5 @@ func _ready() -> void:
 	tween.tween_property(self, "modulate", Color(1, 1, 1, 0), 1.0)
 
 	# Queue free after the tween completes
-	#tween.tween_callback(Callable(self, "queue_free"))
+	tween.tween_callback(Callable(self, "queue_free"))
 	

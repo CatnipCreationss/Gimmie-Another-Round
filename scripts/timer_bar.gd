@@ -16,7 +16,7 @@ signal game_over
 func _ready() -> void:
 	pass
 	
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	points[1].x = current_time
 	default_color = time_bar_color
 	#check if we are running out of time

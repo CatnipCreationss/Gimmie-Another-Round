@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://scripts/score.gd" id="4_x5eu8"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="5_nmldb"]
 [ext_resource type="Script" path="res://scripts/timer_bar.gd" id="6_m68t7"]
-[ext_resource type="Script" path="res://scenes/sound_effects.gd" id="7_tla1y"]
+[ext_resource type="Script" path="res://scripts/sound_effects.gd" id="7_tla1y"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
 size = Vector2(1368, 1003)
@@ -268,6 +268,8 @@ vertical_alignment = 1
 [node name="SoundEffects" type="AudioStreamPlayer2D" parent="."]
 stream = SubResource("AudioStream_3tmw0")
 script = ExtResource("7_tla1y")
+
+[node name="BottleWalls" type="Node" parent="."]
 
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]

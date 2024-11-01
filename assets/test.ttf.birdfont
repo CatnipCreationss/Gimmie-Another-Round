@@ -1,0 +1,1797 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<font>
+<format>4.33</format>
+<program version="6.11.1" os="windows" />
+
+<postscript_name>Pixel-Western-Regular</postscript_name>
+<name>Pixel-Western</name>
+<subfamily>Regular</subfamily>
+<bold>false</bold>
+<italic>false</italic>
+<mono>false</mono>
+<full_name>Pixel-Western Regular</full_name>
+<unique_identifier>Monotype: Pixel-Western</unique_identifier>
+<version>1.0</version>
+<description></description>
+<copyright>by Michelle Lehmann (a/k/a Mirz)</copyright>
+<license></license>
+<license_url></license_url>
+<weight>400</weight>
+<italic_angle>0</italic_angle>
+<units_per_em>1024</units_per_em>
+<trademark>Nothing</trademark>
+<manufacturer></manufacturer>
+<designer></designer>
+<vendor_url></vendor_url>
+<vendor_id>Bird</vendor_id>
+<designer_url></designer_url>
+<underline_position>-10</underline_position>
+<underline_thickness>3.5</underline_thickness>
+<open_engraving>false</open_engraving>
+<same_way_back_engraving>false</same_way_back_engraving>
+<external_backgrunds>false</external_backgrunds>
+
+<horizontal>
+	<top_limit>22.2</top_limit>
+	<top_position>137.5</top_position>
+	<x-height>87.5</x-height>
+	<base_line>0</base_line>
+	<bottom_position>-25</bottom_position>
+	<bottom_limit>1.7</bottom_limit>
+	<line_gap>162.5</line_gap>
+</horizontal>
+
+<grid width="1"/>
+<grid width="2"/>
+<grid width="4"/>
+
+<background scale="1" />
+
+<base_filename>Pixel-Western Regular</base_filename>
+<base_filename_mac>Pixel-Western Regular Mac</base_filename_mac>
+<export_ttf_font>true</export_ttf_font>
+<export_otf_font>false</export_otf_font>
+<export_eot_font>true</export_eot_font>
+<export_svg_font>true</export_svg_font>
+<export_colr_table>false</export_colr_table>
+<export_svg_table>false</export_svg_table>
+<optimize_otf_for_size>false</optimize_otf_for_size>
+<optimize_otf_for_details>true</optimize_otf_for_details>
+
+<default_foreground_color></default_foreground_color>
+
+<svg_units_per_em>100</svg_units_per_em>
+<svg_decimals>5</svg_decimals>
+<ligature_tag>clig</ligature_tag>
+<disable_gvar>false</disable_gvar>
+
+
+<collection unicode="U+20" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="37.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+21" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="37.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,37.5 L 0,50 L 0,62.5 L 0,75 L 0,87.5 L 0,100 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 25,125 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 12.5,75 L 12.5,62.5 L 12.5,50 L 12.5,37.5 L 0,37.5 L 0,37.5 L 0,37.5" />
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 25,25 L 25,12.5 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+22" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="75" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 25,125 L 25,112.5 L 25,100 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,112.5 L 0,112.5" />
+			<path data="S 37.5,112.5 L 37.5,125 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 62.5,125 L 62.5,112.5 L 62.5,100 L 50,100 L 50,112.5 L 37.5,112.5 L 37.5,112.5 L 37.5,112.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+23" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="125" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,50 L 0,62.5 L 12.5,62.5 L 25,62.5 L 25,75 L 25,87.5 L 12.5,87.5 L 0,87.5 L 0,100 L 12.5,100 L 25,100 L 25,112.5 L 25,125 L 25,137.5 L 37.5,137.5 L 50,137.5 L 50,125 L 50,112.5 L 37.5,112.5 L 37.5,100 L 50,100 L 62.5,100 L 75,100 L 75,112.5 L 75,125 L 75,137.5 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 87.5,112.5 L 87.5,100 L 100,100 L 112.5,100 L 112.5,87.5 L 100,87.5 L 87.5,87.5 L 87.5,75 L 87.5,62.5 L 100,62.5 L 112.5,62.5 L 112.5,50 L 100,50 L 87.5,50 L 87.5,37.5 L 87.5,25 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 62.5,12.5 L 62.5,25 L 75,25 L 75,37.5 L 75,50 L 62.5,50 L 50,50 L 37.5,50 L 37.5,37.5 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 12.5,12.5 L 12.5,25 L 25,25 L 25,37.5 L 25,50 L 12.5,50 L 0,50 L 0,50 L 0,50" />
+			<path data="S 37.5,75 L 37.5,62.5 L 50,62.5 L 62.5,62.5 L 75,62.5 L 75,75 L 75,87.5 L 62.5,87.5 L 50,87.5 L 37.5,87.5 L 37.5,75 L 37.5,75 L 37.5,75" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+24" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 0,37.5 L 12.5,37.5 L 25,37.5 L 25,25 L 37.5,25 L 37.5,37.5 L 37.5,50 L 37.5,62.5 L 25,62.5 L 25,75 L 37.5,75 L 37.5,87.5 L 37.5,100 L 25,100 L 25,87.5 L 25,75 L 12.5,75 L 12.5,87.5 L 0,87.5 L 0,100 L 12.5,100 L 12.5,112.5 L 25,112.5 L 25,125 L 37.5,125 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 62.5,125 L 62.5,112.5 L 75,112.5 L 75,125 L 87.5,125 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 75,87.5 L 62.5,87.5 L 62.5,100 L 50,100 L 50,87.5 L 50,75 L 50,62.5 L 62.5,62.5 L 75,62.5 L 75,50 L 62.5,50 L 50,50 L 50,37.5 L 50,25 L 62.5,25 L 75,25 L 75,37.5 L 75,50 L 87.5,50 L 87.5,37.5 L 100,37.5 L 100,25 L 87.5,25 L 87.5,12.5 L 75,12.5 L 62.5,12.5 L 62.5,0 L 62.5,-12.5 L 50,-12.5 L 37.5,-12.5 L 37.5,0 L 37.5,12.5 L 25,12.5 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+25" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="137.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,100 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 12.5,150 L 25,150 L 37.5,150 L 37.5,137.5 L 25,137.5 L 25,125 L 12.5,125 L 12.5,112.5 L 12.5,100 L 0,100 L 0,100 L 0,100" />
+			<path data="S 12.5,87.5 L 12.5,100 L 25,100 L 25,112.5 L 37.5,112.5 L 37.5,125 L 37.5,137.5 L 50,137.5 L 50,125 L 50,112.5 L 50,100 L 37.5,100 L 37.5,87.5 L 25,87.5 L 12.5,87.5 L 12.5,87.5 L 12.5,87.5" />
+			<path data="S 25,0 L 25,12.5 L 25,25 L 25,37.5 L 37.5,37.5 L 37.5,50 L 37.5,62.5 L 50,62.5 L 50,75 L 50,87.5 L 62.5,87.5 L 62.5,100 L 75,100 L 75,112.5 L 75,125 L 87.5,125 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 75,87.5 L 75,75 L 62.5,75 L 62.5,62.5 L 62.5,50 L 50,50 L 50,37.5 L 50,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 25,0 L 25,0" />
+			<path data="S 75,12.5 L 75,25 L 75,37.5 L 75,50 L 87.5,50 L 87.5,62.5 L 100,62.5 L 112.5,62.5 L 112.5,50 L 100,50 L 100,37.5 L 87.5,37.5 L 87.5,25 L 87.5,12.5 L 75,12.5 L 75,12.5 L 75,12.5" />
+			<path data="S 87.5,0 L 87.5,12.5 L 100,12.5 L 100,25 L 112.5,25 L 112.5,37.5 L 112.5,50 L 125,50 L 125,37.5 L 125,25 L 125,12.5 L 112.5,12.5 L 112.5,0 L 100,0 L 87.5,0 L 87.5,0 L 87.5,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+26" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,37.5 L 0,50 L 0,62.5 L 12.5,62.5 L 12.5,75 L 0,75 L 0,87.5 L 0,100 L 12.5,100 L 12.5,87.5 L 25,87.5 L 25,75 L 37.5,75 L 50,75 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 12.5,50 L 12.5,37.5 L 0,37.5 L 0,37.5 L 0,37.5" />
+			<path data="S 12.5,100 L 12.5,112.5 L 25,112.5 L 25,125 L 37.5,125 L 37.5,137.5 L 37.5,150 L 50,150 L 50,137.5 L 50,125 L 50,112.5 L 62.5,112.5 L 75,112.5 L 75,100 L 75,87.5 L 62.5,87.5 L 50,87.5 L 50,100 L 37.5,100 L 25,100 L 12.5,100 L 12.5,100 L 12.5,100" />
+			<path data="S 12.5,25 L 12.5,37.5 L 25,37.5 L 37.5,37.5 L 50,37.5 L 50,50 L 62.5,50 L 75,50 L 75,37.5 L 75,25 L 62.5,25 L 50,25 L 50,12.5 L 50,0 L 37.5,0 L 37.5,12.5 L 25,12.5 L 25,25 L 12.5,25 L 12.5,25 L 12.5,25" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+27" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="37.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 25,125 L 25,112.5 L 25,100 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,112.5 L 0,112.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+28" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="62.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 25,112.5 L 25,125 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 37.5,100 L 37.5,87.5 L 37.5,75 L 50,75 L 50,62.5 L 37.5,62.5 L 37.5,50 L 37.5,37.5 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 25,12.5 L 25,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 37.5,137.5 L 37.5,150 L 50,150 L 50,137.5 L 37.5,137.5 L 37.5,137.5 L 37.5,137.5" />
+			<path data="S 37.5,-12.5 L 37.5,0 L 50,0 L 50,-12.5 L 37.5,-12.5 L 37.5,-12.5 L 37.5,-12.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+29" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="62.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,137.5 L 0,150 L 12.5,150 L 12.5,137.5 L 0,137.5 L 0,137.5 L 0,137.5" />
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 12.5,125 L 12.5,137.5 L 25,137.5 L 25,125 L 25,112.5 L 37.5,112.5 L 37.5,100 L 37.5,87.5 L 37.5,75 L 50,75 L 50,62.5 L 37.5,62.5 L 37.5,50 L 37.5,37.5 L 37.5,25 L 25,25 L 25,12.5 L 25,0 L 12.5,0 L 12.5,12.5 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 0,-12.5 L 0,0 L 12.5,0 L 12.5,-12.5 L 0,-12.5 L 0,-12.5 L 0,-12.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+2a" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="125" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 25,75 L 37.5,75 L 37.5,87.5 L 50,87.5 L 50,100 L 50,112.5 L 62.5,112.5 L 62.5,100 L 62.5,87.5 L 75,87.5 L 75,75 L 87.5,75 L 100,75 L 112.5,75 L 112.5,62.5 L 100,62.5 L 100,50 L 87.5,50 L 87.5,37.5 L 87.5,25 L 87.5,12.5 L 75,12.5 L 75,25 L 62.5,25 L 62.5,37.5 L 50,37.5 L 50,25 L 37.5,25 L 37.5,12.5 L 25,12.5 L 25,25 L 25,37.5 L 25,50 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+2b" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="125" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 0,74.875 L 18,74.76786 D 20.93611,74.79464 4,74.44643 8,74.66071 L 25,75 L 37.5,75 L 50,75 L 50,87.5 L 50,100 L 50,112.5 L 50,125 L 62.5,125 L 64,124.86342 L 64,113.27623 L 64,105.16519 L 64,100.19925 L 64,87.45334 L 64,75.20402 L 75,75 L 87.5,75 L 100,75 L 112.5,75 L 112.5,62.5 D 60,63.94643 108.11468,63.57143 112,62.44643 L 87.5,62.5 L 75,62.5 L 64,62.45811 L 64,50.70538 L 64,37.13181 L 64,26 L 64,14 L 50,14 L 50,14 L 50,26 L 50,32 L 50,37.5 L 50,50 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+2c" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="37.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 25,25 L 25,12.5 L 25,0 L 25,-12.5 L 12.5,-12.5 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 0,-25 L 0,-12.5 L 12.5,-12.5 L 12.5,-25 L 0,-25 L 0,-25 L 0,-25" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+2d" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="125" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,50 L 0,62.5 L 0,75 L 12.5,75 L 25,75 L 25,62.5 L 37.5,62.5 L 50,62.5 L 62.5,62.5 L 75,62.5 L 87.5,62.5 L 100,62.5 L 112.5,62.5 L 112.5,50 L 112.5,37.5 L 100,37.5 L 87.5,37.5 L 87.5,50 L 75,50 L 62.5,50 L 50,50 L 37.5,50 L 25,50 L 12.5,50 L 0,50 L 0,50 L 0,50" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+2e" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="37.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 25,25 L 25,12.5 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection name=".notdef" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="0"/>
+	<glyph id="0" left="-20" right="33" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="B -15,10 M 15,10 M 15,127.5 M -15,127.5 M -15,10" />
+			<path data="B -20,132.5 M 20,132.5 M 20,5 M -20,5 M -20,132.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+2f" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 0,37.5 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 25,62.5 L 25,75 L 25,87.5 L 37.5,87.5 L 37.5,100 L 50,100 L 50,112.5 L 50,125 L 62.5,125 L 62.5,137.5 L 75,137.5 L 75,125 L 75,112.5 L 62.5,112.5 L 62.5,100 L 62.5,87.5 L 50,87.5 L 50,75 L 37.5,75 L 37.5,62.5 L 37.5,50 L 25,50 L 25,37.5 L 25,25 L 12.5,25 L 12.5,12.5 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+30" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="125" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 12.5,125 L 25,125 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 87.5,125 L 100,125 L 100,112.5 L 100,100 L 100,87.5 L 100,75 L 112.5,75 L 112.5,62.5 L 100,62.5 L 100,50 L 100,37.5 L 100,25 L 100,12.5 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 25,12.5 L 12.5,12.5 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 25,50 L 25,37.5 L 37.5,37.5 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 75,37.5 L 87.5,37.5 L 87.5,50 L 87.5,62.5 L 75,62.5 L 75,75 L 87.5,75 L 87.5,87.5 L 87.5,100 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 37.5,100 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 25,50 L 25,50" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+31" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="50" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 25,125 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+32" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,100 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 25,125 L 37.5,125 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 75,125 L 87.5,125 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 25,112.5 L 25,100 L 12.5,100 L 0,100 L 0,100 L 0,100" />
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 25,37.5 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 62.5,37.5 L 75,37.5 L 87.5,37.5 L 87.5,25 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 62.5,12.5 L 50,12.5 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 25,37.5 L 25,50 L 37.5,50 L 37.5,37.5 L 25,37.5 L 25,37.5 L 25,37.5" />
+			<path data="S 37.5,50 L 37.5,62.5 L 50,62.5 L 50,50 L 37.5,50 L 37.5,50 L 37.5,50" />
+			<path data="S 50,62.5 L 50,75 L 62.5,75 L 62.5,62.5 L 50,62.5 L 50,62.5 L 50,62.5" />
+			<path data="S 62.5,75 L 62.5,87.5 L 75,87.5 L 75,75 L 62.5,75 L 62.5,75 L 62.5,75" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+33" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,100 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 25,125 L 37.5,125 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 75,125 L 87.5,125 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 25,112.5 L 25,100 L 12.5,100 L 0,100 L 0,100 L 0,100" />
+			<path data="S 0,0 L 0,12.5 L 0,25 L 0,37.5 L 12.5,37.5 L 25,37.5 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 75,37.5 L 75,50 L 87.5,50 L 87.5,37.5 L 87.5,25 L 87.5,12.5 L 75,12.5 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 37.5,12.5 L 25,12.5 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 37.5,62.5 L 37.5,75 L 50,75 L 62.5,75 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 37.5,62.5 L 37.5,62.5" />
+			<path data="S 62.5,75 L 62.5,87.5 L 75,87.5 L 75,75 L 62.5,75 L 62.5,75 L 62.5,75" />
+			<path data="S 62.5,50 L 62.5,62.5 L 75,62.5 L 75,50 L 62.5,50 L 62.5,50 L 62.5,50" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+34" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,37.5 L 0,50 L 0,62.5 L 0,75 L 12.5,75 L 12.5,62.5 L 25,62.5 L 37.5,62.5 L 50,62.5 L 62.5,62.5 L 62.5,75 L 62.5,87.5 L 62.5,100 L 62.5,112.5 L 50,112.5 L 50,100 L 37.5,100 L 37.5,112.5 L 37.5,125 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 87.5,125 L 87.5,112.5 L 75,112.5 L 75,100 L 75,87.5 L 75,75 L 75,62.5 L 87.5,62.5 L 87.5,50 L 87.5,37.5 L 75,37.5 L 75,25 L 87.5,25 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 50,12.5 L 50,25 L 62.5,25 L 62.5,37.5 L 50,37.5 L 37.5,37.5 L 25,37.5 L 12.5,37.5 L 0,37.5 L 0,37.5 L 0,37.5" />
+			<path data="S 12.5,75 L 12.5,87.5 L 25,87.5 L 25,75 L 12.5,75 L 12.5,75 L 12.5,75" />
+			<path data="S 25,87.5 L 25,100 L 37.5,100 L 37.5,87.5 L 25,87.5 L 25,87.5 L 25,87.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+35" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 0,87.5 L 0,100 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 50,137.5 L 50,125 L 62.5,125 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 87.5,125 L 87.5,112.5 L 87.5,100 L 75,100 L 62.5,100 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 25,112.5 L 12.5,112.5 L 12.5,100 L 12.5,87.5 L 12.5,75 L 25,75 L 37.5,75 L 50,75 L 62.5,75 L 75,75 L 75,62.5 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 0,0 L 0,12.5 L 0,25 L 0,37.5 L 12.5,37.5 L 25,37.5 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 75,37.5 L 75,50 L 75,62.5 L 87.5,62.5 L 87.5,50 L 87.5,37.5 L 87.5,25 L 87.5,12.5 L 75,12.5 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 37.5,12.5 L 25,12.5 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+36" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 12.5,125 L 25,125 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 62.5,125 L 75,125 L 75,137.5 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 100,100 L 87.5,100 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 50,75 L 62.5,75 L 75,75 L 87.5,75 L 87.5,62.5 L 75,62.5 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 87.5,25 L 87.5,37.5 L 87.5,50 L 87.5,62.5 L 100,62.5 L 100,50 L 100,37.5 L 100,25 L 100,12.5 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 25,12.5 L 12.5,12.5 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+37" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,100 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 25,125 L 37.5,125 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 87.5,125 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 25,112.5 L 25,100 L 12.5,100 L 0,100 L 0,100 L 0,100" />
+			<path data="S 25,0 L 25,12.5 L 25,25 L 37.5,25 L 37.5,37.5 L 37.5,50 L 37.5,62.5 L 50,62.5 L 50,50 L 50,37.5 L 50,25 L 62.5,25 L 62.5,12.5 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 25,0 L 25,0" />
+			<path data="S 50,62.5 L 50,75 L 62.5,75 L 62.5,62.5 L 50,62.5 L 50,62.5 L 50,62.5" />
+			<path data="S 62.5,75 L 62.5,87.5 L 75,87.5 L 75,75 L 62.5,75 L 62.5,75 L 62.5,75" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+38" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,75 L 0,87.5 L 0,100 L 0,112.5 L 0,125 L 12.5,125 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 75,125 L 87.5,125 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 87.5,75 L 75,75 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 25,112.5 L 12.5,112.5 L 12.5,100 L 12.5,87.5 L 12.5,75 L 0,75 L 0,75 L 0,75" />
+			<path data="S 0,12.5 L 0,25 L 0,37.5 L 0,50 L 0,62.5 L 12.5,62.5 L 12.5,50 L 12.5,37.5 L 12.5,25 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 75,37.5 L 75,50 L 75,62.5 L 87.5,62.5 L 87.5,50 L 87.5,37.5 L 87.5,25 L 87.5,12.5 L 75,12.5 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 12.5,12.5 L 0,12.5 L 0,12.5 L 0,12.5" />
+			<path data="S 12.5,62.5 L 12.5,75 L 25,75 L 37.5,75 L 50,75 L 62.5,75 L 75,75 L 75,62.5 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 12.5,62.5 L 12.5,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+39" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 0,37.5 L 12.5,37.5 L 25,37.5 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 75,37.5 L 75,50 L 75,62.5 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 12.5,75 L 25,75 L 37.5,75 L 50,75 L 62.5,75 L 75,75 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 25,112.5 L 12.5,112.5 L 12.5,100 L 12.5,87.5 L 12.5,75 L 0,75 L 0,87.5 L 0,100 L 0,112.5 L 0,125 L 12.5,125 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 75,125 L 87.5,125 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 87.5,75 L 87.5,62.5 L 87.5,50 L 87.5,37.5 L 87.5,25 L 87.5,12.5 L 75,12.5 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 37.5,12.5 L 25,12.5 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+3a" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="37.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,100 L 0,112.5 L 0,125 L 12.5,125 L 25,125 L 25,112.5 L 25,100 L 25,87.5 L 12.5,87.5 L 12.5,100 L 0,100 L 0,100 L 0,100" />
+			<path data="S 0,25 L 0,37.5 L 0,50 L 12.5,50 L 25,50 L 25,37.5 L 25,25 L 25,12.5 L 12.5,12.5 L 12.5,25 L 0,25 L 0,25 L 0,25" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+3b" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="37.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,87.5 L 0,100 L 0,112.5 L 12.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 12.5,75 L 12.5,87.5 L 0,87.5 L 0,87.5 L 0,87.5" />
+			<path data="S 0,12.5 L 0,25 L 0,37.5 L 12.5,37.5 L 25,37.5 L 25,25 L 25,12.5 L 25,0 L 12.5,0 L 12.5,12.5 L 0,12.5 L 0,12.5 L 0,12.5" />
+			<path data="S 0,-12.5 L 0,0 L 12.5,0 L 12.5,-12.5 L 0,-12.5 L 0,-12.5 L 0,-12.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+3c" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="150" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,12.5 L 0,25 L 0,37.5 L 0,50 L 12.5,50 L 12.5,62.5 L 25,62.5 L 37.5,62.5 L 37.5,75 L 25,75 L 25,87.5 L 37.5,87.5 L 50,87.5 L 62.5,87.5 L 75,87.5 L 75,75 L 87.5,75 L 100,75 L 112.5,75 L 112.5,87.5 L 125,87.5 L 125,75 L 137.5,75 L 137.5,62.5 L 137.5,50 L 125,50 L 112.5,50 L 100,50 L 87.5,50 L 75,50 L 75,37.5 L 62.5,37.5 L 62.5,50 L 50,50 L 50,37.5 L 37.5,37.5 L 25,37.5 L 25,25 L 25,12.5 L 12.5,12.5 L 0,12.5 L 0,12.5 L 0,12.5" />
+			<path data="S 12.5,87.5 L 12.5,100 L 25,100 L 25,87.5 L 12.5,87.5 L 12.5,87.5 L 12.5,87.5" />
+			<path data="S 50,25 L 50,37.5 L 62.5,37.5 L 62.5,25 L 50,25 L 50,25 L 50,25" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+3d" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="125" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 25,87.5 L 25,75 L 37.5,75 L 50,75 L 62.5,75 L 75,75 L 87.5,75 L 100,75 L 112.5,75 L 112.5,62.5 L 112.5,50 L 100,50 L 87.5,50 L 87.5,62.5 L 75,62.5 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 0,25 L 0,37.5 L 0,50 L 12.5,50 L 25,50 L 25,37.5 L 37.5,37.5 L 50,37.5 L 62.5,37.5 L 75,37.5 L 87.5,37.5 L 100,37.5 L 112.5,37.5 L 112.5,25 L 112.5,12.5 L 100,12.5 L 87.5,12.5 L 87.5,25 L 75,25 L 62.5,25 L 50,25 L 37.5,25 L 25,25 L 12.5,25 L 0,25 L 0,25 L 0,25" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+3e" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="150" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,50 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 25,87.5 L 25,75 L 37.5,75 L 50,75 L 62.5,75 L 62.5,87.5 L 75,87.5 L 87.5,87.5 L 100,87.5 L 112.5,87.5 L 112.5,75 L 100,75 L 100,62.5 L 112.5,62.5 L 125,62.5 L 125,50 L 137.5,50 L 137.5,37.5 L 137.5,25 L 137.5,12.5 L 125,12.5 L 112.5,12.5 L 112.5,25 L 112.5,37.5 L 100,37.5 L 87.5,37.5 L 87.5,50 L 75,50 L 75,37.5 L 62.5,37.5 L 62.5,50 L 50,50 L 37.5,50 L 25,50 L 12.5,50 L 0,50 L 0,50 L 0,50" />
+			<path data="S 75,25 L 75,37.5 L 87.5,37.5 L 87.5,25 L 75,25 L 75,25 L 75,25" />
+			<path data="S 112.5,87.5 L 112.5,100 L 125,100 L 125,87.5 L 112.5,87.5 L 112.5,87.5 L 112.5,87.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+3f" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,100 L 0,112.5 L 0,125 L 12.5,125 L 25,125 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 75,125 L 87.5,125 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 25,112.5 L 25,100 L 12.5,100 L 0,100 L 0,100 L 0,100" />
+			<path data="S 25,0 L 25,12.5 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 62.5,12.5 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 25,0 L 25,0" />
+			<path data="S 37.5,37.5 L 37.5,50 L 37.5,62.5 L 50,62.5 L 50,50 L 50,37.5 L 37.5,37.5 L 37.5,37.5 L 37.5,37.5" />
+			<path data="S 50,62.5 L 50,75 L 62.5,75 L 62.5,62.5 L 50,62.5 L 50,62.5 L 50,62.5" />
+			<path data="S 62.5,75 L 62.5,87.5 L 75,87.5 L 75,75 L 62.5,75 L 62.5,75 L 62.5,75" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+40" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="125" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,12.5 L 0,25 L 0,37.5 L 0,50 L 0,62.5 L 0,75 L 0,87.5 L 0,100 L 0,112.5 L 12.5,112.5 L 12.5,125 L 25,125 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 87.5,125 L 100,125 L 100,112.5 L 112.5,112.5 L 112.5,100 L 112.5,87.5 L 112.5,75 L 112.5,62.5 L 112.5,50 L 112.5,37.5 L 112.5,25 L 112.5,12.5 L 100,12.5 L 100,0 L 87.5,0 L 75,0 L 75,12.5 L 75,25 L 87.5,25 L 87.5,37.5 L 87.5,50 L 87.5,62.5 L 87.5,75 L 87.5,87.5 L 87.5,100 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 37.5,100 L 25,100 L 25,87.5 L 25,75 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 12.5,12.5 L 0,12.5 L 0,12.5 L 0,12.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+41" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 25,75 L 25,87.5 L 25,100 L 37.5,100 L 37.5,87.5 L 37.5,75 L 37.5,62.5 L 50,62.5 L 62.5,62.5 L 62.5,75 L 62.5,87.5 L 62.5,100 L 75,100 L 75,87.5 L 75,75 L 87.5,75 L 100,75 L 100,62.5 L 87.5,62.5 L 75,62.5 L 75,50 L 62.5,50 L 50,50 L 37.5,50 L 25,50 L 25,62.5 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 12.5,112.5 L 12.5,125 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 87.5,125 L 87.5,112.5 L 75,112.5 L 62.5,112.5 L 62.5,100 L 50,100 L 37.5,100 L 37.5,112.5 L 25,112.5 L 12.5,112.5 L 12.5,112.5 L 12.5,112.5" />
+			<path data="S 62.5,0 L 62.5,12.5 L 62.5,25 L 75,25 L 75,37.5 L 75,50 L 87.5,50 L 87.5,37.5 L 87.5,25 L 100,25 L 100,12.5 L 100,0 L 87.5,0 L 75,0 L 62.5,0 L 62.5,0 L 62.5,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+42" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 25,25 L 25,37.5 L 25,50 L 25,62.5 L 12.5,62.5 L 12.5,75 L 25,75 L 25,87.5 L 25,100 L 25,112.5 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 87.5,125 L 87.5,112.5 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 37.5,100 L 37.5,87.5 L 37.5,75 L 50,75 L 62.5,75 L 75,75 L 87.5,75 L 87.5,62.5 L 87.5,50 L 75,50 L 75,62.5 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 37.5,50 L 37.5,37.5 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 87.5,25 L 87.5,37.5 L 87.5,50 L 100,50 L 100,37.5 L 100,25 L 100,12.5 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 87.5,75 L 87.5,87.5 L 87.5,100 L 87.5,112.5 L 100,112.5 L 100,100 L 100,87.5 L 100,75 L 87.5,75 L 87.5,75 L 87.5,75" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+43" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 25,112.5 L 25,125 L 37.5,125 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 87.5,125 L 100,125 L 100,112.5 L 100,100 L 87.5,100 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 37.5,100 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 37.5,37.5 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 75,37.5 L 87.5,37.5 L 100,37.5 L 100,25 L 100,12.5 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 37.5,12.5 L 25,12.5 L 25,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+44" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="125" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 25,25 L 25,37.5 L 25,50 L 25,62.5 L 12.5,62.5 L 12.5,75 L 25,75 L 25,87.5 L 25,100 L 25,112.5 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 87.5,125 L 100,125 L 100,112.5 L 100,100 L 100,87.5 L 100,75 L 112.5,75 L 112.5,62.5 L 100,62.5 L 100,50 L 100,37.5 L 100,25 L 100,12.5 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 37.5,37.5 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 87.5,25 L 87.5,37.5 L 87.5,50 L 87.5,62.5 L 87.5,75 L 87.5,87.5 L 87.5,100 L 87.5,112.5 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 37.5,100 L 37.5,87.5 L 37.5,75 L 50,75 L 50,62.5 L 37.5,62.5 L 37.5,50 L 37.5,37.5 L 37.5,37.5 L 37.5,37.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+45" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 25,25 L 25,37.5 L 25,50 L 25,62.5 L 12.5,62.5 L 12.5,75 L 25,75 L 25,87.5 L 25,100 L 25,112.5 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 100,100 L 87.5,100 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 37.5,100 L 37.5,87.5 L 37.5,75 L 50,75 L 62.5,75 L 62.5,87.5 L 75,87.5 L 75,75 L 75,62.5 L 75,50 L 62.5,50 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 37.5,50 L 37.5,37.5 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 75,37.5 L 87.5,37.5 L 100,37.5 L 100,25 L 100,12.5 L 100,0 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+46" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 100,100 L 87.5,100 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 37.5,100 L 37.5,87.5 L 37.5,75 L 50,75 L 62.5,75 L 62.5,87.5 L 75,87.5 L 75,75 L 75,62.5 L 75,50 L 62.5,50 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 37.5,50 L 37.5,37.5 L 37.5,25 L 50,25 L 50,12.5 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 12.5,12.5 L 12.5,25 L 25,25 L 25,37.5 L 25,50 L 25,62.5 L 12.5,62.5 L 12.5,75 L 25,75 L 25,87.5 L 25,100 L 25,112.5 L 12.5,112.5 L 0,112.5 L 0,112.5 L 0,112.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+47" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="125" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 25,112.5 L 25,125 L 37.5,125 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 87.5,125 L 100,125 L 100,112.5 L 100,100 L 87.5,100 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 37.5,100 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 37.5,37.5 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 75,37.5 L 87.5,37.5 L 87.5,50 L 75,50 L 75,62.5 L 62.5,62.5 L 62.5,75 L 75,75 L 87.5,75 L 100,75 L 112.5,75 L 112.5,62.5 L 100,62.5 L 100,50 L 100,37.5 L 100,25 L 100,12.5 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 37.5,12.5 L 25,12.5 L 25,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+48" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 50,75 L 62.5,75 L 75,75 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 62.5,125 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 87.5,75 L 100,75 L 100,62.5 L 87.5,62.5 L 87.5,50 L 87.5,37.5 L 87.5,25 L 100,25 L 100,12.5 L 100,0 L 87.5,0 L 75,0 L 62.5,0 L 62.5,12.5 L 62.5,25 L 75,25 L 75,37.5 L 75,50 L 75,62.5 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+49" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="50" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+4a" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,12.5 L 0,25 L 0,37.5 L 12.5,37.5 L 25,37.5 L 25,25 L 37.5,25 L 50,25 L 50,37.5 L 50,50 L 50,62.5 L 37.5,62.5 L 37.5,75 L 50,75 L 50,87.5 L 50,100 L 50,112.5 L 37.5,112.5 L 37.5,125 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 75,125 L 75,112.5 L 62.5,112.5 L 62.5,100 L 62.5,87.5 L 62.5,75 L 75,75 L 75,62.5 L 62.5,62.5 L 62.5,50 L 62.5,37.5 L 62.5,25 L 62.5,12.5 L 50,12.5 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 12.5,12.5 L 0,12.5 L 0,12.5 L 0,12.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+4b" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 50,75 L 62.5,75 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 62.5,112.5 L 62.5,125 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 62.5,112.5 L 62.5,112.5" />
+			<path data="S 62.5,75 L 62.5,87.5 L 75,87.5 L 75,75 L 62.5,75 L 62.5,75 L 62.5,75" />
+			<path data="S 62.5,50 L 62.5,62.5 L 75,62.5 L 75,50 L 62.5,50 L 62.5,50 L 62.5,50" />
+			<path data="S 62.5,0 L 62.5,12.5 L 62.5,25 L 75,25 L 75,37.5 L 75,50 L 87.5,50 L 87.5,37.5 L 87.5,25 L 100,25 L 100,12.5 L 100,0 L 87.5,0 L 75,0 L 62.5,0 L 62.5,0 L 62.5,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+4c" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 75,37.5 L 87.5,37.5 L 100,37.5 L 100,25 L 100,12.5 L 100,0 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+4d" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="125" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 37.5,100 L 25,100 L 25,87.5 L 25,75 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 37.5,75 L 37.5,87.5 L 37.5,100 L 50,100 L 50,87.5 L 50,75 L 37.5,75 L 37.5,75 L 37.5,75" />
+			<path data="S 50,37.5 L 50,50 L 50,62.5 L 50,75 L 62.5,75 L 62.5,62.5 L 62.5,50 L 62.5,37.5 L 50,37.5 L 50,37.5 L 50,37.5" />
+			<path data="S 62.5,75 L 62.5,87.5 L 62.5,100 L 75,100 L 75,87.5 L 75,75 L 62.5,75 L 62.5,75 L 62.5,75" />
+			<path data="S 75,0 L 75,12.5 L 75,25 L 75,37.5 L 87.5,37.5 L 87.5,50 L 87.5,62.5 L 87.5,75 L 87.5,87.5 L 87.5,100 L 75,100 L 75,112.5 L 75,125 L 75,137.5 L 87.5,137.5 L 100,137.5 L 112.5,137.5 L 112.5,125 L 112.5,112.5 L 100,112.5 L 100,100 L 100,87.5 L 100,75 L 112.5,75 L 112.5,62.5 L 100,62.5 L 100,50 L 100,37.5 L 100,25 L 112.5,25 L 112.5,12.5 L 112.5,0 L 100,0 L 87.5,0 L 75,0 L 75,0 L 75,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+4e" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 37.5,100 L 25,100 L 25,87.5 L 25,75 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 37.5,62.5 L 37.5,75 L 37.5,87.5 L 37.5,100 L 50,100 L 50,87.5 L 50,75 L 50,62.5 L 37.5,62.5 L 37.5,62.5 L 37.5,62.5" />
+			<path data="S 50,37.5 L 50,50 L 50,62.5 L 62.5,62.5 L 62.5,50 L 62.5,37.5 L 50,37.5 L 50,37.5 L 50,37.5" />
+			<path data="S 62.5,0 L 62.5,12.5 L 62.5,25 L 62.5,37.5 L 75,37.5 L 75,50 L 75,62.5 L 75,75 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 62.5,125 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 87.5,75 L 100,75 L 100,62.5 L 87.5,62.5 L 87.5,50 L 87.5,37.5 L 87.5,25 L 100,25 L 100,12.5 L 100,0 L 87.5,0 L 75,0 L 62.5,0 L 62.5,0 L 62.5,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+4f" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 12.5,125 L 25,125 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 75,125 L 87.5,125 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 87.5,75 L 100,75 L 100,62.5 L 87.5,62.5 L 87.5,50 L 87.5,37.5 L 87.5,25 L 87.5,12.5 L 75,12.5 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 25,12.5 L 12.5,12.5 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 25,50 L 25,37.5 L 37.5,37.5 L 37.5,25 L 50,25 L 62.5,25 L 62.5,37.5 L 75,37.5 L 75,50 L 75,62.5 L 62.5,62.5 L 62.5,75 L 75,75 L 75,87.5 L 75,100 L 62.5,100 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 37.5,100 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 25,50 L 25,50" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+50" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 75,125 L 87.5,125 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 87.5,75 L 75,75 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 50,75 L 62.5,75 L 75,75 L 75,62.5 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+51" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 12.5,125 L 25,125 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 75,125 L 87.5,125 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 87.5,75 L 100,75 L 100,62.5 L 87.5,62.5 L 87.5,50 L 87.5,37.5 L 87.5,25 L 87.5,12.5 L 75,12.5 L 75,0 L 87.5,0 L 87.5,-12.5 L 87.5,-25 L 75,-25 L 62.5,-25 L 62.5,-12.5 L 50,-12.5 L 50,0 L 37.5,0 L 25,0 L 25,12.5 L 12.5,12.5 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 25,50 L 25,37.5 L 37.5,37.5 L 37.5,25 L 50,25 L 62.5,25 L 62.5,37.5 L 75,37.5 L 75,50 L 75,62.5 L 62.5,62.5 L 62.5,75 L 75,75 L 75,87.5 L 75,100 L 62.5,100 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 37.5,100 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 25,50 L 25,50" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+52" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 75,125 L 87.5,125 L 87.5,112.5 L 87.5,100 L 100,100 L 100,87.5 L 87.5,87.5 L 87.5,75 L 75,75 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 50,75 L 62.5,75 L 75,75 L 75,62.5 L 75,50 L 62.5,50 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 75,0 L 75,12.5 L 75,25 L 75,37.5 L 75,50 L 87.5,50 L 87.5,37.5 L 87.5,25 L 100,25 L 100,12.5 L 100,0 L 87.5,0 L 75,0 L 75,0 L 75,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+53" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,87.5 L 0,100 L 12.5,100 L 12.5,112.5 L 12.5,125 L 25,125 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 62.5,125 L 75,125 L 75,137.5 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 100,100 L 87.5,100 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 12.5,75 L 12.5,87.5 L 0,87.5 L 0,87.5 L 0,87.5" />
+			<path data="S 0,0 L 0,12.5 L 0,25 L 0,37.5 L 12.5,37.5 L 25,37.5 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 75,37.5 L 75,50 L 87.5,50 L 87.5,37.5 L 100,37.5 L 100,25 L 87.5,25 L 87.5,12.5 L 75,12.5 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 37.5,12.5 L 25,12.5 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 25,62.5 L 25,75 L 37.5,75 L 37.5,87.5 L 50,87.5 L 50,75 L 62.5,75 L 62.5,62.5 L 50,62.5 L 50,50 L 37.5,50 L 37.5,62.5 L 25,62.5 L 25,62.5 L 25,62.5" />
+			<path data="S 62.5,50 L 62.5,62.5 L 75,62.5 L 75,50 L 62.5,50 L 62.5,50 L 62.5,50" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+54" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,100 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 87.5,125 L 87.5,112.5 L 87.5,100 L 75,100 L 62.5,100 L 62.5,112.5 L 50,112.5 L 50,100 L 50,87.5 L 50,75 L 62.5,75 L 62.5,62.5 L 50,62.5 L 50,50 L 50,37.5 L 50,25 L 62.5,25 L 62.5,12.5 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 25,12.5 L 25,25 L 37.5,25 L 37.5,37.5 L 37.5,50 L 37.5,62.5 L 25,62.5 L 25,75 L 37.5,75 L 37.5,87.5 L 37.5,100 L 37.5,112.5 L 25,112.5 L 25,100 L 12.5,100 L 0,100 L 0,100 L 0,100" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+55" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 37.5,37.5 L 37.5,25 L 50,25 L 62.5,25 L 62.5,37.5 L 75,37.5 L 75,50 L 75,62.5 L 62.5,62.5 L 62.5,75 L 75,75 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 62.5,125 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 87.5,75 L 100,75 L 100,62.5 L 87.5,62.5 L 87.5,50 L 87.5,37.5 L 87.5,25 L 87.5,12.5 L 75,12.5 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 25,12.5 L 12.5,12.5 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+56" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 37.5,62.5 L 37.5,50 L 37.5,37.5 L 25,37.5 L 25,50 L 25,62.5 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 25,0 L 25,12.5 L 25,25 L 37.5,25 L 37.5,37.5 L 50,37.5 L 62.5,37.5 L 62.5,25 L 75,25 L 75,12.5 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 25,0 L 25,0" />
+			<path data="S 62.5,37.5 L 62.5,50 L 62.5,62.5 L 62.5,75 L 75,75 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 62.5,125 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 87.5,75 L 100,75 L 100,62.5 L 87.5,62.5 L 75,62.5 L 75,50 L 75,37.5 L 62.5,37.5 L 62.5,37.5 L 62.5,37.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+57" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="175" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 37.5,62.5 L 37.5,50 L 37.5,37.5 L 25,37.5 L 25,50 L 25,62.5 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 25,0 L 25,12.5 L 25,25 L 37.5,25 L 37.5,37.5 L 50,37.5 L 50,25 L 62.5,25 L 62.5,12.5 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 25,0 L 25,0" />
+			<path data="S 50,37.5 L 50,50 L 62.5,50 L 62.5,37.5 L 50,37.5 L 50,37.5 L 50,37.5" />
+			<path data="S 62.5,112.5 L 62.5,125 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 87.5,75 L 75,75 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 62.5,112.5 L 62.5,112.5" />
+			<path data="S 62.5,50 L 62.5,62.5 L 62.5,75 L 75,75 L 75,62.5 L 75,50 L 62.5,50 L 62.5,50 L 62.5,50" />
+			<path data="S 87.5,50 L 87.5,62.5 L 87.5,75 L 100,75 L 100,62.5 L 100,50 L 87.5,50 L 87.5,50 L 87.5,50" />
+			<path data="S 100,37.5 L 100,50 L 112.5,50 L 112.5,37.5 L 100,37.5 L 100,37.5 L 100,37.5" />
+			<path data="S 100,0 L 100,12.5 L 100,25 L 112.5,25 L 112.5,37.5 L 125,37.5 L 125,25 L 137.5,25 L 137.5,12.5 L 137.5,0 L 125,0 L 112.5,0 L 100,0 L 100,0 L 100,0" />
+			<path data="S 125,37.5 L 125,50 L 125,62.5 L 125,75 L 137.5,75 L 137.5,87.5 L 137.5,100 L 137.5,112.5 L 125,112.5 L 125,125 L 125,137.5 L 137.5,137.5 L 150,137.5 L 162.5,137.5 L 162.5,125 L 162.5,112.5 L 150,112.5 L 150,100 L 150,87.5 L 150,75 L 162.5,75 L 162.5,62.5 L 150,62.5 L 137.5,62.5 L 137.5,50 L 137.5,37.5 L 125,37.5 L 125,37.5 L 125,37.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+58" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,112.5 L 0,112.5" />
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 25,75 L 25,87.5 L 37.5,87.5 L 37.5,75 L 25,75 L 25,75 L 25,75" />
+			<path data="S 25,50 L 25,62.5 L 37.5,62.5 L 37.5,50 L 25,50 L 25,50 L 25,50" />
+			<path data="S 37.5,62.5 L 37.5,75 L 50,75 L 62.5,75 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 37.5,62.5 L 37.5,62.5" />
+			<path data="S 62.5,112.5 L 62.5,125 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 87.5,112.5 L 87.5,100 L 87.5,87.5 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 62.5,112.5 L 62.5,112.5" />
+			<path data="S 62.5,75 L 62.5,87.5 L 75,87.5 L 75,75 L 62.5,75 L 62.5,75 L 62.5,75" />
+			<path data="S 62.5,50 L 62.5,62.5 L 75,62.5 L 75,50 L 62.5,50 L 62.5,50 L 62.5,50" />
+			<path data="S 62.5,0 L 62.5,12.5 L 62.5,25 L 75,25 L 75,37.5 L 75,50 L 87.5,50 L 87.5,37.5 L 87.5,25 L 100,25 L 100,12.5 L 100,0 L 87.5,0 L 75,0 L 62.5,0 L 62.5,0 L 62.5,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+59" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="125" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 25,112.5 L 25,100 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,112.5 L 0,112.5" />
+			<path data="S 25,87.5 L 25,100 L 37.5,100 L 37.5,87.5 L 25,87.5 L 25,87.5 L 25,87.5" />
+			<path data="S 37.5,75 L 37.5,87.5 L 50,87.5 L 50,75 L 37.5,75 L 37.5,75 L 37.5,75" />
+			<path data="S 37.5,0 L 37.5,12.5 L 37.5,25 L 50,25 L 50,37.5 L 50,50 L 37.5,50 L 37.5,62.5 L 50,62.5 L 50,75 L 62.5,75 L 62.5,62.5 L 75,62.5 L 75,50 L 62.5,50 L 62.5,37.5 L 62.5,25 L 75,25 L 75,12.5 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 37.5,0 L 37.5,0" />
+			<path data="S 62.5,75 L 62.5,87.5 L 75,87.5 L 75,75 L 62.5,75 L 62.5,75 L 62.5,75" />
+			<path data="S 75,112.5 L 75,125 L 75,137.5 L 87.5,137.5 L 100,137.5 L 112.5,137.5 L 112.5,125 L 112.5,112.5 L 100,112.5 L 100,100 L 87.5,100 L 87.5,112.5 L 75,112.5 L 75,112.5 L 75,112.5" />
+			<path data="S 75,87.5 L 75,100 L 87.5,100 L 87.5,87.5 L 75,87.5 L 75,87.5 L 75,87.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+5a" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,100 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 25,125 L 37.5,125 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 100,137.5 L 100,125 L 100,112.5 L 100,100 L 100,87.5 L 87.5,87.5 L 75,87.5 L 75,100 L 75,112.5 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 37.5,100 L 25,100 L 12.5,100 L 0,100 L 0,100 L 0,100" />
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 25,25 L 25,37.5 L 37.5,37.5 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 75,37.5 L 87.5,37.5 L 100,37.5 L 100,25 L 100,12.5 L 100,0 L 87.5,0 L 75,0 L 75,12.5 L 62.5,12.5 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 37.5,37.5 L 37.5,50 L 50,50 L 50,37.5 L 37.5,37.5 L 37.5,37.5 L 37.5,37.5" />
+			<path data="S 37.5,62.5 L 37.5,75 L 50,75 L 62.5,75 L 62.5,87.5 L 75,87.5 L 75,75 L 87.5,75 L 87.5,62.5 L 75,62.5 L 62.5,62.5 L 62.5,50 L 50,50 L 50,62.5 L 37.5,62.5 L 37.5,62.5 L 37.5,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+5b" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="200" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,25 L 0,37.5 L 0,50 L 12.5,50 L 25,50 L 25,37.5 L 37.5,37.5 L 50,37.5 L 50,50 L 50,62.5 L 62.5,62.5 L 62.5,75 L 62.5,87.5 L 75,87.5 L 75,100 L 87.5,100 L 87.5,87.5 L 87.5,75 L 100,75 L 100,87.5 L 100,100 L 112.5,100 L 112.5,87.5 L 125,87.5 L 125,75 L 125,62.5 L 137.5,62.5 L 137.5,50 L 137.5,37.5 L 150,37.5 L 162.5,37.5 L 162.5,50 L 175,50 L 187.5,50 L 187.5,37.5 L 187.5,25 L 175,25 L 175,12.5 L 162.5,12.5 L 150,12.5 L 150,0 L 137.5,0 L 125,0 L 112.5,0 L 100,0 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 37.5,12.5 L 25,12.5 L 12.5,12.5 L 12.5,25 L 0,25 L 0,25 L 0,25" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+5c" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 12.5,125 L 25,125 L 25,112.5 L 25,100 L 37.5,100 L 37.5,87.5 L 50,87.5 L 50,75 L 50,62.5 L 62.5,62.5 L 62.5,50 L 62.5,37.5 L 75,37.5 L 75,25 L 75,12.5 L 75,0 L 62.5,0 L 62.5,12.5 L 62.5,25 L 50,25 L 50,37.5 L 50,50 L 37.5,50 L 37.5,62.5 L 37.5,75 L 25,75 L 25,87.5 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,112.5 L 0,112.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+5d" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="162.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 25,37.5 L 37.5,37.5 L 37.5,50 L 50,50 L 50,62.5 L 62.5,62.5 L 62.5,75 L 62.5,87.5 L 62.5,100 L 62.5,112.5 L 62.5,125 L 62.5,137.5 L 75,137.5 L 87.5,137.5 L 100,137.5 L 112.5,137.5 L 112.5,125 L 112.5,112.5 L 112.5,100 L 112.5,87.5 L 112.5,75 L 112.5,62.5 L 112.5,50 L 112.5,37.5 L 125,37.5 L 125,25 L 112.5,25 L 112.5,12.5 L 112.5,0 L 100,0 L 87.5,0 L 75,0 L 75,12.5 L 62.5,12.5 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 125,37.5 L 125,50 L 137.5,50 L 137.5,37.5 L 125,37.5 L 125,37.5 L 125,37.5" />
+			<path data="S 125,12.5 L 125,25 L 137.5,25 L 137.5,12.5 L 125,12.5 L 125,12.5 L 125,12.5" />
+			<path data="S 137.5,25 L 137.5,37.5 L 150,37.5 L 150,25 L 137.5,25 L 137.5,25 L 137.5,25" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+5e" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,75 L 0,87.5 L 12.5,87.5 L 12.5,75 L 0,75 L 0,75 L 0,75" />
+			<path data="S 12.5,87.5 L 12.5,100 L 12.5,112.5 L 25,112.5 L 25,125 L 37.5,125 L 37.5,137.5 L 50,137.5 L 50,125 L 62.5,125 L 62.5,112.5 L 75,112.5 L 75,100 L 75,87.5 L 62.5,87.5 L 62.5,100 L 50,100 L 50,112.5 L 37.5,112.5 L 37.5,100 L 25,100 L 25,87.5 L 12.5,87.5 L 12.5,87.5 L 12.5,87.5" />
+			<path data="S 75,75 L 75,87.5 L 87.5,87.5 L 87.5,75 L 75,75 L 75,75 L 75,75" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+5f" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="125" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 25,25 L 25,12.5 L 37.5,12.5 L 50,12.5 L 62.5,12.5 L 75,12.5 L 87.5,12.5 L 100,12.5 L 112.5,12.5 L 112.5,0 L 112.5,-12.5 L 100,-12.5 L 87.5,-12.5 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+60" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="50" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 25,125 L 25,112.5 L 37.5,112.5 L 37.5,100 L 37.5,87.5 L 25,87.5 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,112.5 L 0,112.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+61" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,12.5 L 0,25 L 0,37.5 L 12.5,37.5 L 12.5,25 L 25,25 L 37.5,25 L 50,25 L 50,37.5 L 37.5,37.5 L 25,37.5 L 12.5,37.5 L 12.5,50 L 25,50 L 37.5,50 L 50,50 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 50,87.5 L 50,75 L 62.5,75 L 62.5,62.5 L 62.5,50 L 62.5,37.5 L 62.5,25 L 75,25 L 75,12.5 L 75,0 L 62.5,0 L 62.5,12.5 L 50,12.5 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 12.5,12.5 L 0,12.5 L 0,12.5 L 0,12.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+62" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 37.5,87.5 L 50,87.5 L 62.5,87.5 L 62.5,75 L 75,75 L 75,62.5 L 75,50 L 75,37.5 L 75,25 L 75,12.5 L 62.5,12.5 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 25,37.5 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 62.5,37.5 L 62.5,50 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,37.5 L 25,37.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+63" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,12.5 L 0,25 L 0,37.5 L 0,50 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 50,87.5 L 62.5,87.5 L 62.5,75 L 75,75 L 75,62.5 L 75,50 L 62.5,50 L 50,50 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 12.5,50 L 12.5,37.5 L 12.5,25 L 25,25 L 37.5,25 L 50,25 L 50,37.5 L 62.5,37.5 L 75,37.5 L 75,25 L 75,12.5 L 62.5,12.5 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 12.5,12.5 L 0,12.5 L 0,12.5 L 0,12.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+64" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,12.5 L 0,25 L 0,37.5 L 0,50 L 0,62.5 L 12.5,62.5 L 12.5,50 L 12.5,37.5 L 12.5,25 L 25,25 L 37.5,25 L 50,25 L 50,37.5 L 50,50 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 12.5,75 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 50,87.5 L 50,100 L 50,112.5 L 37.5,112.5 L 37.5,125 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 75,137.5 L 75,125 L 75,112.5 L 62.5,112.5 L 62.5,100 L 62.5,87.5 L 62.5,75 L 62.5,62.5 L 62.5,50 L 62.5,37.5 L 62.5,25 L 75,25 L 75,12.5 L 75,0 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 12.5,12.5 L 0,12.5 L 0,12.5 L 0,12.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+65" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,12.5 L 0,25 L 0,37.5 L 0,50 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 50,87.5 L 62.5,87.5 L 62.5,75 L 75,75 L 75,62.5 L 75,50 L 75,37.5 L 62.5,37.5 L 50,37.5 L 37.5,37.5 L 25,37.5 L 12.5,37.5 L 12.5,25 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 75,12.5 L 62.5,12.5 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 12.5,12.5 L 0,12.5 L 0,12.5 L 0,12.5" />
+			<path data="S 12.5,62.5 L 12.5,50 L 25,50 L 37.5,50 L 50,50 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 12.5,62.5 L 12.5,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+66" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="75" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 12.5,125 L 25,125 L 25,137.5 L 37.5,137.5 L 50,137.5 L 62.5,137.5 L 62.5,125 L 62.5,112.5 L 50,112.5 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 37.5,87.5 L 50,87.5 L 50,75 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+67" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,-12.5 L 0,0 L 12.5,0 L 25,0 L 37.5,0 L 50,0 L 50,12.5 L 37.5,12.5 L 25,12.5 L 12.5,12.5 L 12.5,25 L 0,25 L 0,37.5 L 0,50 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 50,87.5 L 62.5,87.5 L 75,87.5 L 75,75 L 75,62.5 L 62.5,62.5 L 62.5,50 L 62.5,37.5 L 50,37.5 L 50,50 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 12.5,50 L 12.5,37.5 L 25,37.5 L 37.5,37.5 L 50,37.5 L 50,25 L 62.5,25 L 62.5,12.5 L 62.5,0 L 62.5,-12.5 L 50,-12.5 L 50,-25 L 37.5,-25 L 25,-25 L 12.5,-25 L 12.5,-12.5 L 0,-12.5 L 0,-12.5 L 0,-12.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+68" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 37.5,87.5 L 50,87.5 L 62.5,87.5 L 62.5,75 L 75,75 L 75,62.5 L 75,50 L 75,37.5 L 75,25 L 87.5,25 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 50,12.5 L 50,25 L 62.5,25 L 62.5,37.5 L 62.5,50 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+69" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="50" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 25,125 L 25,112.5 L 12.5,112.5 L 0,112.5 L 0,112.5 L 0,112.5" />
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 25,87.5 L 25,75 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+6a" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="62.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,-12.5 L 0,0 L 0,12.5 L 12.5,12.5 L 12.5,0 L 25,0 L 37.5,0 L 37.5,12.5 L 37.5,25 L 37.5,37.5 L 37.5,50 L 37.5,62.5 L 25,62.5 L 25,75 L 25,87.5 L 37.5,87.5 L 50,87.5 L 50,75 L 50,62.5 L 50,50 L 50,37.5 L 50,25 L 50,12.5 L 50,0 L 50,-12.5 L 37.5,-12.5 L 37.5,-25 L 25,-25 L 12.5,-25 L 12.5,-12.5 L 0,-12.5 L 0,-12.5 L 0,-12.5" />
+			<path data="S 25,112.5 L 25,125 L 25,137.5 L 37.5,137.5 L 50,137.5 L 50,125 L 50,112.5 L 37.5,112.5 L 25,112.5 L 25,112.5 L 25,112.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+6b" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 37.5,137.5 L 37.5,125 L 37.5,112.5 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 25,62.5 L 37.5,62.5 L 50,62.5 L 50,50 L 37.5,50 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 50,62.5 L 50,75 L 50,87.5 L 50,100 L 62.5,100 L 75,100 L 87.5,100 L 87.5,87.5 L 87.5,75 L 75,75 L 62.5,75 L 62.5,62.5 L 50,62.5 L 50,62.5 L 50,62.5" />
+			<path data="S 50,37.5 L 50,50 L 62.5,50 L 62.5,37.5 L 50,37.5 L 50,37.5 L 50,37.5" />
+			<path data="S 50,0 L 50,12.5 L 50,25 L 62.5,25 L 62.5,37.5 L 75,37.5 L 75,25 L 87.5,25 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 50,0 L 50,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+6c" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="50" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 12.5,75 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 25,125 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+6d" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="150" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 50,87.5 L 62.5,87.5 L 62.5,75 L 75,75 L 75,87.5 L 87.5,87.5 L 100,87.5 L 112.5,87.5 L 112.5,75 L 125,75 L 125,62.5 L 125,50 L 125,37.5 L 125,25 L 137.5,25 L 137.5,12.5 L 137.5,0 L 125,0 L 112.5,0 L 100,0 L 100,12.5 L 100,25 L 112.5,25 L 112.5,37.5 L 112.5,50 L 112.5,62.5 L 100,62.5 L 87.5,62.5 L 75,62.5 L 75,50 L 75,37.5 L 75,25 L 87.5,25 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 50,12.5 L 50,25 L 62.5,25 L 62.5,37.5 L 62.5,50 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+6e" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 50,87.5 L 62.5,87.5 L 62.5,75 L 75,75 L 75,62.5 L 75,50 L 75,37.5 L 75,25 L 87.5,25 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 50,12.5 L 50,25 L 62.5,25 L 62.5,37.5 L 62.5,50 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+6f" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,12.5 L 0,25 L 0,37.5 L 0,50 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 50,87.5 L 62.5,87.5 L 62.5,75 L 75,75 L 75,62.5 L 75,50 L 75,37.5 L 75,25 L 75,12.5 L 62.5,12.5 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 12.5,12.5 L 0,12.5 L 0,12.5 L 0,12.5" />
+			<path data="S 12.5,37.5 L 12.5,25 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 62.5,37.5 L 62.5,50 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 12.5,50 L 12.5,37.5 L 12.5,37.5 L 12.5,37.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+70" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,-25 L 0,-12.5 L 0,0 L 12.5,0 L 12.5,12.5 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 50,87.5 L 62.5,87.5 L 62.5,75 L 75,75 L 75,62.5 L 75,50 L 75,37.5 L 75,25 L 62.5,25 L 62.5,12.5 L 50,12.5 L 37.5,12.5 L 25,12.5 L 25,0 L 37.5,0 L 37.5,-12.5 L 37.5,-25 L 25,-25 L 12.5,-25 L 0,-25 L 0,-25 L 0,-25" />
+			<path data="S 25,50 L 25,37.5 L 37.5,37.5 L 50,37.5 L 62.5,37.5 L 62.5,50 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 25,50 L 25,50" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+71" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,25 L 0,37.5 L 0,50 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 50,87.5 L 62.5,87.5 L 75,87.5 L 75,75 L 75,62.5 L 62.5,62.5 L 62.5,50 L 62.5,37.5 L 62.5,25 L 62.5,12.5 L 62.5,0 L 75,0 L 75,-12.5 L 75,-25 L 62.5,-25 L 50,-25 L 37.5,-25 L 37.5,-12.5 L 37.5,0 L 50,0 L 50,12.5 L 37.5,12.5 L 25,12.5 L 12.5,12.5 L 12.5,25 L 0,25 L 0,25 L 0,25" />
+			<path data="S 12.5,50 L 12.5,37.5 L 25,37.5 L 37.5,37.5 L 50,37.5 L 50,50 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 12.5,50 L 12.5,50 L 12.5,50" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+72" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 50,87.5 L 62.5,87.5 L 62.5,75 L 75,75 L 75,62.5 L 75,50 L 62.5,50 L 50,50 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+73" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,50 L 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 50,87.5 L 50,75 L 62.5,75 L 62.5,87.5 L 75,87.5 L 75,75 L 75,62.5 L 62.5,62.5 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 12.5,50 L 0,50 L 0,50 L 0,50" />
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 62.5,37.5 L 75,37.5 L 75,25 L 75,12.5 L 62.5,12.5 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 25,12.5 L 12.5,12.5 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 12.5,37.5 L 12.5,50 L 25,50 L 37.5,50 L 50,50 L 62.5,50 L 62.5,37.5 L 50,37.5 L 37.5,37.5 L 25,37.5 L 12.5,37.5 L 12.5,37.5 L 12.5,37.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+74" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="75" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 12.5,100 L 12.5,112.5 L 12.5,125 L 12.5,137.5 L 25,137.5 L 25,125 L 25,112.5 L 25,100 L 25,87.5 L 37.5,87.5 L 50,87.5 L 50,75 L 50,62.5 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 50,25 L 50,37.5 L 62.5,37.5 L 62.5,25 L 62.5,12.5 L 50,12.5 L 50,0 L 37.5,0 L 25,0 L 25,12.5 L 12.5,12.5 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+75" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 62.5,37.5 L 62.5,50 L 62.5,62.5 L 50,62.5 L 50,75 L 50,87.5 L 62.5,87.5 L 75,87.5 L 87.5,87.5 L 87.5,75 L 87.5,62.5 L 75,62.5 L 75,50 L 75,37.5 L 75,25 L 87.5,25 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 62.5,12.5 L 50,12.5 L 50,0 L 37.5,0 L 25,0 L 25,12.5 L 12.5,12.5 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+76" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 25,0 L 25,12.5 L 25,25 L 25,37.5 L 37.5,37.5 L 37.5,25 L 50,25 L 50,37.5 L 62.5,37.5 L 62.5,25 L 62.5,12.5 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 25,0 L 25,0" />
+			<path data="S 50,62.5 L 50,75 L 50,87.5 L 62.5,87.5 L 75,87.5 L 87.5,87.5 L 87.5,75 L 87.5,62.5 L 75,62.5 L 75,50 L 75,37.5 L 62.5,37.5 L 62.5,50 L 62.5,62.5 L 50,62.5 L 50,62.5 L 50,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+77" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="150" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 25,0 L 25,12.5 L 25,25 L 25,37.5 L 37.5,37.5 L 37.5,25 L 50,25 L 50,37.5 L 62.5,37.5 L 62.5,25 L 62.5,12.5 L 62.5,0 L 50,0 L 37.5,0 L 25,0 L 25,0 L 25,0" />
+			<path data="S 50,62.5 L 50,75 L 50,87.5 L 62.5,87.5 L 75,87.5 L 87.5,87.5 L 87.5,75 L 87.5,62.5 L 75,62.5 L 75,50 L 75,37.5 L 62.5,37.5 L 62.5,50 L 62.5,62.5 L 50,62.5 L 50,62.5 L 50,62.5" />
+			<path data="S 75,0 L 75,12.5 L 75,25 L 75,37.5 L 87.5,37.5 L 87.5,25 L 100,25 L 100,37.5 L 112.5,37.5 L 112.5,25 L 112.5,12.5 L 112.5,0 L 100,0 L 87.5,0 L 75,0 L 75,0 L 75,0" />
+			<path data="S 100,62.5 L 100,75 L 100,87.5 L 112.5,87.5 L 125,87.5 L 137.5,87.5 L 137.5,75 L 137.5,62.5 L 125,62.5 L 125,50 L 125,37.5 L 112.5,37.5 L 112.5,50 L 112.5,62.5 L 100,62.5 L 100,62.5 L 100,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+78" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 25,37.5 L 25,25 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 25,37.5 L 25,50 L 37.5,50 L 50,50 L 62.5,50 L 62.5,37.5 L 50,37.5 L 37.5,37.5 L 25,37.5 L 25,37.5 L 25,37.5" />
+			<path data="S 50,62.5 L 50,75 L 50,87.5 L 62.5,87.5 L 75,87.5 L 87.5,87.5 L 87.5,75 L 87.5,62.5 L 75,62.5 L 75,50 L 62.5,50 L 62.5,62.5 L 50,62.5 L 50,62.5 L 50,62.5" />
+			<path data="S 50,0 L 50,12.5 L 50,25 L 62.5,25 L 62.5,37.5 L 75,37.5 L 75,25 L 87.5,25 L 87.5,12.5 L 87.5,0 L 75,0 L 62.5,0 L 50,0 L 50,0 L 50,0" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+79" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="100" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 25,87.5 L 37.5,87.5 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 0,-25 L 0,-12.5 L 0,0 L 12.5,0 L 25,0 L 37.5,0 L 50,0 L 50,12.5 L 50,25 L 62.5,25 L 62.5,12.5 L 62.5,0 L 62.5,-12.5 L 50,-12.5 L 50,-25 L 37.5,-25 L 25,-25 L 12.5,-25 L 0,-25 L 0,-25 L 0,-25" />
+			<path data="S 25,37.5 L 25,50 L 37.5,50 L 37.5,37.5 L 25,37.5 L 25,37.5 L 25,37.5" />
+			<path data="S 37.5,25 L 37.5,37.5 L 50,37.5 L 50,25 L 37.5,25 L 37.5,25 L 37.5,25" />
+			<path data="S 50,62.5 L 50,75 L 50,87.5 L 62.5,87.5 L 75,87.5 L 87.5,87.5 L 87.5,75 L 87.5,62.5 L 75,62.5 L 75,50 L 75,37.5 L 75,25 L 62.5,25 L 62.5,37.5 L 62.5,50 L 62.5,62.5 L 50,62.5 L 50,62.5 L 50,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+7a" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="87.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 0,87.5 L 12.5,87.5 L 12.5,75 L 25,75 L 25,87.5 L 37.5,87.5 L 50,87.5 L 62.5,87.5 L 75,87.5 L 75,75 L 75,62.5 L 62.5,62.5 L 62.5,50 L 50,50 L 50,62.5 L 37.5,62.5 L 25,62.5 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+			<path data="S 0,0 L 0,12.5 L 0,25 L 12.5,25 L 12.5,37.5 L 25,37.5 L 25,25 L 37.5,25 L 50,25 L 62.5,25 L 75,25 L 75,12.5 L 75,0 L 62.5,0 L 62.5,12.5 L 50,12.5 L 50,0 L 37.5,0 L 25,0 L 12.5,0 L 0,0 L 0,0 L 0,0" />
+			<path data="S 25,37.5 L 25,50 L 37.5,50 L 50,50 L 50,37.5 L 37.5,37.5 L 25,37.5 L 25,37.5 L 25,37.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+7b" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="137.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 0,87.5 L 0,100 L 12.5,100 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 50,75 L 50,87.5 L 50,100 L 50,112.5 L 50,125 L 50,137.5 L 62.5,137.5 L 62.5,125 L 75,125 L 75,112.5 L 75,100 L 75,87.5 L 75,75 L 75,62.5 L 87.5,62.5 L 100,62.5 L 100,75 L 100,87.5 L 112.5,87.5 L 125,87.5 L 125,75 L 125,62.5 L 125,50 L 112.5,50 L 112.5,37.5 L 100,37.5 L 87.5,37.5 L 75,37.5 L 75,25 L 75,12.5 L 75,0 L 62.5,0 L 50,0 L 50,12.5 L 50,25 L 50,37.5 L 50,50 L 37.5,50 L 25,50 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+7c" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="50" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,62.5 L 0,75 L 12.5,75 L 12.5,87.5 L 12.5,100 L 0,100 L 0,112.5 L 0,125 L 0,137.5 L 12.5,137.5 L 25,137.5 L 25,125 L 25,112.5 L 25,100 L 25,87.5 L 25,75 L 37.5,75 L 37.5,62.5 L 25,62.5 L 25,50 L 25,37.5 L 37.5,37.5 L 37.5,25 L 37.5,12.5 L 37.5,0 L 25,0 L 12.5,0 L 12.5,12.5 L 12.5,25 L 12.5,37.5 L 12.5,50 L 12.5,62.5 L 0,62.5 L 0,62.5 L 0,62.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+7d" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="212.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,87.5 L 0,100 L 0,112.5 L 12.5,112.5 L 12.5,100 L 25,100 L 37.5,100 L 50,100 L 50,87.5 L 62.5,87.5 L 62.5,100 L 75,100 L 87.5,100 L 100,100 L 112.5,100 L 125,100 L 137.5,100 L 137.5,87.5 L 150,87.5 L 150,100 L 162.5,100 L 175,100 L 187.5,100 L 187.5,112.5 L 200,112.5 L 200,100 L 200,87.5 L 187.5,87.5 L 187.5,75 L 175,75 L 162.5,75 L 150,75 L 150,62.5 L 150,50 L 137.5,50 L 137.5,37.5 L 125,37.5 L 125,25 L 125,12.5 L 112.5,12.5 L 112.5,0 L 100,0 L 87.5,0 L 87.5,12.5 L 75,12.5 L 75,25 L 75,37.5 L 62.5,37.5 L 62.5,50 L 50,50 L 50,62.5 L 50,75 L 37.5,75 L 25,75 L 12.5,75 L 12.5,87.5 L 0,87.5 L 0,87.5 L 0,87.5" />
+			<path data="S 75,75 L 75,62.5 L 87.5,62.5 L 87.5,75 L 75,75 L 75,75 L 75,75" />
+			<path data="S 112.5,75 L 112.5,62.5 L 125,62.5 L 125,75 L 112.5,75 L 112.5,75 L 112.5,75" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+7e" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+		<layer name="Layer" visible="true">
+			<path data="S 0,87.5 L 0,100 L 0,112.5 L 12.5,112.5 L 25,112.5 L 25,125 L 37.5,125 L 50,125 L 50,112.5 L 62.5,112.5 L 75,112.5 L 75,125 L 87.5,125 L 100,125 L 100,112.5 L 100,100 L 87.5,100 L 75,100 L 75,87.5 L 62.5,87.5 L 50,87.5 L 50,100 L 37.5,100 L 25,100 L 25,87.5 L 12.5,87.5 L 0,87.5 L 0,87.5 L 0,87.5" />
+		</layer>
+	</glyph>
+</collection>
+
+<collection unicode="U+a0" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+a4" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+a6" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+a7" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+a8" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+a9" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+ab" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+ad" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+ae" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+b0" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+b1" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+b4" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+b5" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+b6" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+b7" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+b8" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+bb" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+c1" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+c2" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+c4" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+c7" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+c9" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+cb" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+cd" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+ce" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+d3" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+d4" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+d6" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+d7" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+da" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+dc" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+dd" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+df" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+e1" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+e2" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+e4" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+e7" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+e9" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+eb" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+ed" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+ee" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+f3" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+f4" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+f6" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+f7" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+fa" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+fc" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+fd" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0102" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0103" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0104" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0105" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0106" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0107" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+010c" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+010d" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+010e" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+010f" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0110" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0111" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0118" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0119" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+011a" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+011b" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0139" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+013a" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+013d" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+013e" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0141" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0142" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0143" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0144" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0147" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0148" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0150" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0151" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0154" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0155" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0158" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0159" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+015a" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+015b" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+015e" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+015f" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0160" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0161" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0162" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0163" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0164" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0165" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+016e" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+016f" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0170" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0171" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+0179" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+017a" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+017b" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+017c" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+017d" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+017e" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+02c7" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+02d8" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+02d9" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+02db" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+02dd" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+2013" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+2014" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+2018" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+2019" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+201a" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+201c" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+201d" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+201e" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+2020" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+2021" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+2022" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+2026" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+2030" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+2039" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+203a" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+20ac" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+2122" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+<collection unicode="U+7530" svg="false" colr="false" auto_generate="false" meta_name="">
+	<selected id="1"/>
+	<glyph id="1" left="0" right="112.5" zero_width="false">
+	</glyph>
+</collection>
+
+</font>

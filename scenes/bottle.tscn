@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/bottle.gd" id="1_morep"]
 [ext_resource type="Texture2D" uid="uid://be7ekkmd15n2t" path="res://assets/bottle.png" id="2_vv41a"]
-[ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="3_4nuuf"]
+[ext_resource type="FontFile" uid="uid://ct2oby4bg0xl5" path="res://assets/vertopal.com_Pixel-Western-Regular.ttf (1).ttf" id="3_517py"]
 [ext_resource type="Texture2D" uid="uid://dv648qr7ltv82" path="res://assets/beerbottle.png" id="4_xkudn"]
 [ext_resource type="Texture2D" uid="uid://d06hy8nkfpsvh" path="res://assets/darkbottle.png" id="5_ped48"]
 [ext_resource type="Texture2D" uid="uid://bw4gytskwjx4l" path="res://assets/goodbottle.png" id="6_raxdb"]
@@ -65,7 +65,7 @@ offset_left = -56.6667
 offset_top = -93.3333
 offset_right = 167.333
 offset_bottom = -5.33363
-theme_override_fonts/font = ExtResource("3_4nuuf")
+theme_override_fonts/font = ExtResource("3_517py")
 theme_override_font_sizes/font_size = 64
 text = "Test"
 vertical_alignment = 2

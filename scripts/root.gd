@@ -80,7 +80,7 @@ func spawn_bottles(count):
 		count += 1 
 	
 	if round_number % 3 == 0:
-		$TimerBar/Timer.wait_time -= 0.025
+		$TimerBar.time_decrease_constant *= 1.25 #increase time increase rate by 25% every 3 rounds
 	
 	var bonus = randi_range(0,4)
 	if round_number >= 5:

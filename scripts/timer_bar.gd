@@ -1,13 +1,16 @@
 extends Line2D
 class_name  TimeBar
 
-@export var miss_value := 100 #how much "time" we take off when player misses
-@export var default_decrease_time_value := 20 #how much "time" we take off by default 
+@export var miss_value := 1500
+@export var time_decrease_constant := 30
+var red_time_decrease_constant := time_decrease_constant * 0.75
 var min_time := points[0].x 
-var full_time := points[1].x #represents the amount for the timer to be full
+var full_time := points[1].x 
 var current_time := full_time
-var time_bottle_time_value := 150
+var time_bottle_time_value := 1500
+
 var time_bar_color = default_color
+
 signal game_over
 
 #NOTE: how this works is the the Timer node is just a count of how often we take "time" off the Time Bar.
@@ -19,36 +22,35 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	points[1].x = current_time
 	default_color = time_bar_color
+	
+	if current_time <= min_time:
+		emit_signal("game_over")
+			
 	#check if we are running out of time
 	if current_time < ((full_time-min_time) / 3): 
-		default_color = Color.BROWN
-		$Timer.wait_time = 0.8
+		default_color = Color.ORANGE_RED
+		current_time  -= _delta * red_time_decrease_constant 
+	else:
+		current_time -= _delta * time_decrease_constant
 		
-func _on_timer_timeout() -> void: #called every timer_wait_time seconds
-	if current_time > min_time:
-		if current_time - default_decrease_time_value > 0: #checking we won't go off limits
-			current_time -= default_decrease_time_value
-		else:
-			current_time = min_time
-	else: 
-		$Timer.stop() #stop timer so the TimeBar doesn't keep going down
-		emit_signal("game_over")
-
+	
 func decrease_missed_bottle_time() -> void:
-	if current_time - miss_value < 0:
+	var time_to_decrease = get_process_delta_time() * miss_value
+	
+	if current_time - time_to_decrease < 0:
 		current_time = min_time
-		$Timer.stop()
 		emit_signal("game_over")
 	else:
-		current_time -= miss_value
+		current_time -= time_to_decrease
 
-#gotcha!!
+
 func increase_time_time_bottle() -> void:
-	if current_time + time_bottle_time_value >= full_time:
+	var time_to_increase = get_process_delta_time() * time_bottle_time_value
+	if current_time + time_to_increase >= full_time:
 		current_time = full_time
-		$Timer.start()
 	else:
-		current_time += time_bottle_time_value
+		current_time += time_to_increase
 
 func restart_timer() -> void:
+	var red_time_decrease_constant := time_decrease_constant * 0.75 #have to recalculate bc time_decrease_constant changes in root.gd as rounds go up
 	current_time = full_time

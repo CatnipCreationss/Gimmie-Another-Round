@@ -1,0 +1,190 @@
+[gd_scene load_steps=11 format=3 uid="uid://qslnskn1nyvs"]
+
+[ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_etnpx"]
+[ext_resource type="Script" path="res://scripts/game_stats.gd" id="2_huoe6"]
+[ext_resource type="FontFile" uid="uid://c74mumolj3qai" path="res://assets/PressStart2P.ttf" id="3_kcrra"]
+[ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="4_v2elu"]
+[ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="5_1dh4f"]
+[ext_resource type="Script" path="res://scripts/start_play_button.gd" id="6_4ul27"]
+[ext_resource type="PackedScene" uid="uid://yo58anw51o4i" path="res://scenes/root.tscn" id="7_6o0g2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rrpje"]
+font = ExtResource("1_etnpx")
+font_size = 60
+outline_size = 20
+outline_color = Color(0.0352941, 0.0117647, 0.00392157, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tbc5m"]
+font = ExtResource("1_etnpx")
+font_size = 30
+font_color = Color(0, 0, 0, 1)
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(1, 1, 1, 1)
+shadow_offset = Vector2(0, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_g7g3s"]
+font = ExtResource("3_kcrra")
+
+[node name="GameStats" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_huoe6")
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -2
+
+[node name="ColorRect" type="ColorRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.454902)
+metadata/_edit_lock_ = true
+
+[node name="BackBoard" type="CanvasLayer" parent="."]
+layer = -2
+
+[node name="Border" type="ColorRect" parent="BackBoard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 237.0
+offset_top = 90.5
+offset_right = -237.0
+offset_bottom = -256.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="BackBoard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 248.5
+offset_top = 101.0
+offset_right = -248.5
+offset_bottom = -267.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.611765, 0.352941, 0.235294, 1)
+
+[node name="BackBoardText" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 251.0
+offset_top = 185.0
+offset_right = -250.0
+offset_bottom = -187.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Heading" type="Label" parent="BackBoardText"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.288
+anchor_top = -0.301
+anchor_right = 1.286
+anchor_bottom = 1.297
+offset_left = 386.321
+offset_top = 157.028
+offset_right = -384.597
+offset_bottom = -757.516
+grow_horizontal = 2
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_rrpje")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Stats" type="Control" parent="BackBoardText"]
+layout_mode = 1
+anchor_top = 0.277
+anchor_right = 1.022
+anchor_bottom = 1.0
+offset_left = 49.0
+offset_top = 20.044
+offset_right = -59.8541
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Statistics" type="RichTextLabel" parent="BackBoardText/Stats"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -54.0
+offset_bottom = -326.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 20
+theme_override_fonts/normal_font = ExtResource("3_kcrra")
+bbcode_enabled = true
+tab_size = 12
+
+[node name="BestStatistics" type="RichTextLabel" parent="BackBoardText/Stats"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 153.0
+offset_bottom = -82.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 20
+theme_override_fonts/normal_font = ExtResource("3_kcrra")
+bbcode_enabled = true
+tab_size = 12
+
+[node name="PlayButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 829.0
+offset_top = 777.0
+offset_right = 1119.0
+offset_bottom = 925.0
+texture_normal = ExtResource("4_v2elu")
+texture_pressed = ExtResource("5_1dh4f")
+texture_hover = ExtResource("5_1dh4f")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("6_4ul27")
+destination_scene = ExtResource("7_6o0g2")
+
+[node name="Gimme" type="Label" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_left = 836.0
+offset_top = 840.0
+offset_right = 1112.0
+offset_bottom = 868.0
+text = "GIMME!"
+label_settings = SubResource("LabelSettings_tbc5m")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Saying" type="Label" parent="."]
+layout_mode = 0
+offset_left = 242.0
+offset_top = 777.0
+offset_right = 809.0
+offset_bottom = 921.0
+text = "Mighty fine shooting, partner. 
+But, there's always more bottles... 
+
+How 'bout ANOTHER ROUND?"
+label_settings = SubResource("LabelSettings_g7g3s")
+vertical_alignment = 1
+
+[connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]

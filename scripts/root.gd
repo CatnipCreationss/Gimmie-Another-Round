@@ -4,6 +4,7 @@ var path := "user://game-stats.json"
 var bottlescene = preload("res://scenes/bottle.tscn")
 
 var scorescene = preload("res://scenes/score.tscn")
+var gameStatsScene = preload("res://scenes/gameStats.tscn")
 
 
 var bullet_hole_scene = preload("res://scenes/bullethole.tscn")
@@ -301,6 +302,9 @@ func _on_random_bottle_hit():
 	
 func _on_timer_bar_game_over() -> void:
 	save_to_file()
+	
+	get_tree().change_scene_to_packed(gameStatsScene)
+	
 	print("game_over")
 	print()
 

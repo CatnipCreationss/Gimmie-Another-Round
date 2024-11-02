@@ -308,11 +308,16 @@ func _on_random_bottle_hit():
 	
 func _on_timer_bar_game_over() -> void:
 	save_to_file()
+	print("game_over")
+	print()
+	
+	# Display Time's Up before transition to stats page
+	$TimeUpDisplay.visible = true
+	await get_tree().create_timer(3.0).timeout
 	
 	get_tree().change_scene_to_packed(gameStatsScene)
 	
-	print("game_over")
-	print()
+
 
 func _spawn_bullet_hole() -> void: 
 	var bullethole = bullet_hole_scene.instantiate()

@@ -116,7 +116,7 @@ func spawn_bottles(count):
 		label.text = str(i + 1)
 		bottle_instance.set("order", i + 1)
 		$Bottles.add_child(bottle_instance)
-		$Tweens.add_child(bottle_instance)
+		#$Tweens.add_child(bottle_instance)
 		curr_bottles += 1
 
 
@@ -144,6 +144,7 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 		bonusbottles.append(bottle_instance)
 	
 	return bottle_instance
+	
 
 func _on_bottle_bottle_hit() -> void:
 

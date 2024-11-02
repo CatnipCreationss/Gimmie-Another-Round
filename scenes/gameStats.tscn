@@ -1,9 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://qslnskn1nyvs"]
+[gd_scene load_steps=7 format=3 uid="uid://qslnskn1nyvs"]
 
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_etnpx"]
 [ext_resource type="Script" path="res://scripts/game_stats.gd" id="2_huoe6"]
 [ext_resource type="FontFile" uid="uid://c74mumolj3qai" path="res://assets/PressStart2P.ttf" id="3_kcrra"]
-[ext_resource type="PackedScene" uid="uid://bpo6qblc1u50d" path="res://scenes/play_button.tscn" id="4_hdopi"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_rrpje"]
 font = ExtResource("1_etnpx")
@@ -150,16 +149,9 @@ theme_override_fonts/normal_font = ExtResource("3_kcrra")
 bbcode_enabled = true
 tab_size = 12
 
-[node name="PlayButton" parent="." instance=ExtResource("4_hdopi")]
-layout_mode = 1
-anchors_preset = 15
-offset_left = 830.0
-offset_top = 777.0
-offset_right = -231.0
-offset_bottom = -74.0
-
-[node name="Label2" type="Label" parent="."]
+[node name="Gimme" type="Label" parent="."]
 texture_filter = 1
+layout_mode = 0
 offset_left = 840.0
 offset_top = 840.0
 offset_right = 1116.0
@@ -169,7 +161,7 @@ label_settings = SubResource("LabelSettings_tbc5m")
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="Label" type="Label" parent="."]
+[node name="Saying" type="Label" parent="."]
 layout_mode = 0
 offset_left = 249.0
 offset_top = 777.0

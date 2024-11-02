@@ -4,7 +4,7 @@ var path := "user://game-stats.json"
 var bottlescene = preload("res://scenes/bottle.tscn")
 
 var scorescene = preload("res://scenes/score.tscn")
-var gameStatsScene = preload("res://scenes/gameStats.tscn")
+var gameStatsScene : PackedScene
 
 #var bonusTimer = bonusTimer.new()
 
@@ -43,6 +43,9 @@ func _ready():
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
 	initialize_spawn_points()
 	spawn_bottles(num_bottles)
+	
+	# Must reload the scene in case it was previously unloaded (in which it would have no children)
+	gameStatsScene = load("res://scenes/gameStats.tscn")
 
 
 # Organize spawn points

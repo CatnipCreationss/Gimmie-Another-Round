@@ -1,6 +1,7 @@
 extends Control
 
-@onready var game_stats = $BackBoardText/Statistics
+@onready var game_stats = $BackBoardText/Stats/Statistics
+@onready var best_game_stats = $BackBoardText/Stats/BestStatistics
 var game_data := "user://game-stats.json"
 
 # Called when the node enters the scene tree for the first time.
@@ -14,28 +15,35 @@ func _process(delta: float) -> void:
 	
 	
 func _display_stats() -> void:
-		# Read stored data from JSON file
+	# Read stored data from JSON file
 	var file_string = FileAccess.get_file_as_string(game_data)
 	var data_dict = JSON.parse_string(file_string)
 	
-	# Get variables of interest
-	var accuracy = data_dict["Last Game"]["Accuracy %"]
-	accuracy = round(accuracy * pow(10, 2) / pow(10, 2)) # '2' here is the number of decimal places
+	# Output last game stats
+	var game_stat_str = _construct_dict_string(data_dict["Last Game"])
+	game_stats.append_text("YOUR GAME STATS: \n" + game_stat_str)
 	
-	var streak = data_dict["Last Game"]["Highest Streak"]
-	var score = data_dict["Last Game"]["Score"]
-	var clicks = data_dict["Last Game"]["Total Clicks"]
-	var misses = data_dict["Last Game"]["Total Misses"]
-	var rounds = data_dict["Last Game"]["Total Rounds"]
+	# Output best game stats
+	var best_game_stat_str = _construct_dict_string(data_dict["Best Game"])
+	best_game_stats.append_text("HIGHEST SCORED GAME: \n" + best_game_stat_str)
+	
+# Formats the text given either the "Best Game" or "Last Game" dictionaries	
+func _construct_dict_string(data_dict : Dictionary) -> String:
+	var accuracy = data_dict["Accuracy %"]
+	accuracy = round((accuracy * 100 * pow(10, 2))) / pow(10, 2) # '2' here is the number of decimal places
+	
+	var streak = data_dict["Highest Streak"]
+	var score = data_dict["Score"]
+	var clicks = data_dict["Total Clicks"]
+	var misses = data_dict["Total Misses"]
+	var rounds = data_dict["Total Rounds"]
 	
 	# Create string to be displayed
-	var r_txt = "Rounds Completed: " + str(rounds) + "\n"
-	var s_txt = "Your Score: " + str(score) + "\n"
+	var r_txt = "Round Reached: " + str(rounds) + "\n"
+	var s_txt = "Your Score: " + str(score) + "\t"
 	var a_txt = "Accuracy: " + str(accuracy) + "%" + "\n"
-	var m_txt = "Total Misses: " + str(misses) + "\n"
+	var m_txt = "Total Misses: " + str(misses) + "\t"
 	var c_txt = "Total Clicks: " + str(clicks)
 	
-	var text = r_txt + s_txt + a_txt + m_txt + c_txt
-	
-	game_stats.append_text(text)
+	return "[color=black]" + r_txt + s_txt + a_txt + m_txt + c_txt + "[/color]"
 	

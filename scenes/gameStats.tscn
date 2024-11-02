@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://qslnskn1nyvs"]
+[gd_scene load_steps=5 format=3 uid="uid://qslnskn1nyvs"]
 
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_etnpx"]
 [ext_resource type="Script" path="res://scripts/game_stats.gd" id="2_huoe6"]
+[ext_resource type="FontFile" uid="uid://c74mumolj3qai" path="res://assets/PressStart2P.ttf" id="3_kcrra"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_rrpje"]
 font = ExtResource("1_etnpx")
@@ -61,9 +62,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 249.0
+offset_left = 251.0
 offset_top = 185.0
-offset_right = -247.0
+offset_right = -250.0
 offset_bottom = -187.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -86,12 +87,42 @@ label_settings = SubResource("LabelSettings_rrpje")
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="Statistics" type="RichTextLabel" parent="BackBoardText"]
+[node name="Stats" type="Control" parent="BackBoardText"]
+layout_mode = 1
+anchor_top = 0.277
+anchor_right = 1.022
+anchor_bottom = 1.0
+offset_left = 49.0
+offset_top = 20.044
+offset_right = -59.8541
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Statistics" type="RichTextLabel" parent="BackBoardText/Stats"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 179.0
+offset_top = 29.0
+offset_bottom = -243.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 20
+theme_override_fonts/normal_font = ExtResource("3_kcrra")
+bbcode_enabled = true
+
+[node name="BestStatistics" type="RichTextLabel" parent="BackBoardText/Stats"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 236.0
+offset_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_constants/line_separation = 20
+theme_override_fonts/normal_font = ExtResource("3_kcrra")
 bbcode_enabled = true

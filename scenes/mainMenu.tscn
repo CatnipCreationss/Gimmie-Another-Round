@@ -59,9 +59,9 @@ offset_bottom = 1000.0
 
 [node name="PlayButton" type="TextureButton" parent="UI"]
 layout_mode = 0
-offset_left = 515.0
-offset_top = 595.0
-offset_right = 828.0
+offset_left = 517.0
+offset_top = 599.0
+offset_right = 820.0
 offset_bottom = 752.0
 texture_normal = ExtResource("2_h7qca")
 texture_pressed = ExtResource("3_eppf4")
@@ -74,9 +74,9 @@ destination_scene = ExtResource("3_nykkn")
 [node name="Label" type="Label" parent="UI"]
 texture_filter = 1
 layout_mode = 0
-offset_left = 529.0
+offset_left = 524.0
 offset_top = 664.0
-offset_right = 817.0
+offset_right = 815.0
 offset_bottom = 692.0
 text = "PLAY"
 label_settings = SubResource("LabelSettings_s2htw")

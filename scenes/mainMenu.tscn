@@ -1,11 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://beo4gq4uc8wje"]
+[gd_scene load_steps=7 format=3 uid="uid://beo4gq4uc8wje"]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_2ahu4"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_l73e8"]
-[ext_resource type="Script" path="res://scripts/start_play_button.gd" id="2_gwqs7"]
-[ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="2_h7qca"]
-[ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="3_eppf4"]
-[ext_resource type="PackedScene" uid="uid://yo58anw51o4i" path="res://scenes/root.tscn" id="3_nykkn"]
+[ext_resource type="PackedScene" uid="uid://bpo6qblc1u50d" path="res://scenes/play_button.tscn" id="3_s8om5"]
 [ext_resource type="AudioStream" uid="uid://yv34kmj7rogi" path="res://assets/mainmenu.wav" id="7_1nkk2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_obhl3"]
@@ -57,32 +54,17 @@ anchors_preset = 0
 offset_right = 1359.0
 offset_bottom = 1000.0
 
-[node name="PlayButton" type="TextureButton" parent="UI"]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 524.0
-offset_top = 600.0
-offset_right = -524.0
-offset_bottom = -251.0
-grow_horizontal = 2
-grow_vertical = 2
-texture_normal = ExtResource("2_h7qca")
-texture_pressed = ExtResource("3_eppf4")
-texture_hover = ExtResource("3_eppf4")
-ignore_texture_size = true
-stretch_mode = 4
-script = ExtResource("2_gwqs7")
-destination_scene = ExtResource("3_nykkn")
+[node name="PlayButton" parent="UI" instance=ExtResource("3_s8om5")]
+layout_mode = 0
+anchors_preset = 0
 
-[node name="Label" type="Label" parent="UI/PlayButton"]
+[node name="Label" type="Label" parent="UI"]
 texture_filter = 1
 layout_mode = 0
-offset_left = 5.0
-offset_top = 64.0
-offset_right = 293.0
-offset_bottom = 92.0
+offset_left = 529.0
+offset_top = 664.0
+offset_right = 817.0
+offset_bottom = 692.0
 text = "PLAY"
 label_settings = SubResource("LabelSettings_s2htw")
 horizontal_alignment = 1
@@ -92,5 +74,3 @@ vertical_alignment = 2
 stream = ExtResource("7_1nkk2")
 volume_db = -14.066
 autoplay = true
-
-[connection signal="pressed" from="UI/PlayButton" to="UI/PlayButton" method="_on_pressed"]

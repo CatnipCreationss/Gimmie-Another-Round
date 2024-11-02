@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://bpo6qblc1u50d"]
+
+[ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="1_c3yma"]
+[ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="2_ovknw"]
+[ext_resource type="Script" path="res://scripts/start_play_button.gd" id="3_m7guu"]
+[ext_resource type="PackedScene" uid="uid://yo58anw51o4i" path="res://scenes/root.tscn" id="4_gbjln"]
+
+[node name="PlayButton" type="TextureButton"]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 524.0
+offset_top = 600.0
+offset_right = -537.0
+offset_bottom = -251.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("1_c3yma")
+texture_pressed = ExtResource("2_ovknw")
+texture_hover = ExtResource("2_ovknw")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("3_m7guu")
+destination_scene = ExtResource("4_gbjln")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

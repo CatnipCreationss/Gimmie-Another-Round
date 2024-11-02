@@ -39,7 +39,7 @@ func _construct_dict_string(data_dict : Dictionary) -> String:
 	var rounds = data_dict["Total Rounds"]
 	
 	# Create string to be displayed
-	var r_txt = "Round Reached: " + str(rounds) + "\n"
+	var r_txt = "FINAL ROUND NUMBER REACHED: " + str(rounds) + "\n"
 	var s_txt = "Your Score: " + str(score) + "\t"
 	var a_txt = "Accuracy: " + str(accuracy) + "%" + "\n"
 	var m_txt = "Total Misses: " + str(misses) + "\t"

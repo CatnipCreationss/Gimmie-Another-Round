@@ -5,7 +5,7 @@ var bottlescene = preload("res://scenes/bottle.tscn")
 
 var scorescene = preload("res://scenes/score.tscn")
 
-var bonusTimer = bonusTimer.new()
+#var bonusTimer = bonusTimer.new()
 
 var bullet_hole_scene = preload("res://scenes/bullethole.tscn")
 @onready var sound_controller = $SoundEffects
@@ -316,3 +316,7 @@ func _clear_bullet_holes() -> void:
 func _update_streak_on_screen() -> void:
 	$Streak/Label.text = "x"+str(hit_streak)
 	
+
+
+func _on_bonus_timer_timeout() -> void:
+	bonus_combo = 1 # Replace with function body.

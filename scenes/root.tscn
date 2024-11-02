@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=11 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
 [ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://scripts/score.gd" id="4_x5eu8"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="5_nmldb"]
 [ext_resource type="Script" path="res://scripts/timer_bar.gd" id="6_m68t7"]
-[ext_resource type="Script" path="res://scripts/bonus_timer.gd" id="7_bwam1"]
 [ext_resource type="Script" path="res://scripts/sound_effects.gd" id="7_tla1y"]
 [ext_resource type="PackedScene" uid="uid://cowloxckdpha7" path="res://scenes/bottle_wall.tscn" id="8_xgmky"]
 
@@ -194,7 +193,6 @@ color = Color(0.462745, 0.32549, 0.223529, 1)
 
 [node name="BonusTimer" type="Timer" parent="."]
 wait_time = 2.0
-script = ExtResource("7_bwam1")
 
 [node name="Area2D" type="Area2D" parent="."]
 
@@ -290,5 +288,6 @@ position = Vector2(625, 114)
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
 [connection signal="game_over" from="TimerBar" to="." method="_on_timer_bar_game_over"]
 [connection signal="timeout" from="TimerBar/Timer" to="TimerBar" method="_on_timer_timeout"]
+[connection signal="timeout" from="BonusTimer" to="." method="_on_bonus_timer_timeout"]
 [connection signal="timeout" from="BonusTimer" to="BonusTimer" method="_on_timeout"]
 [connection signal="input_event" from="Area2D" to="." method="miss_bottle"]

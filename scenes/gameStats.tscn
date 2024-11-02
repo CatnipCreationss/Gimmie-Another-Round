@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://qslnskn1nyvs"]
+[gd_scene load_steps=10 format=3 uid="uid://qslnskn1nyvs"]
 
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_etnpx"]
 [ext_resource type="Script" path="res://scripts/game_stats.gd" id="2_huoe6"]
@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="4_v2elu"]
 [ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="5_1dh4f"]
 [ext_resource type="Script" path="res://scripts/start_play_button.gd" id="6_4ul27"]
-[ext_resource type="PackedScene" uid="uid://yo58anw51o4i" path="res://scenes/root.tscn" id="7_6o0g2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_rrpje"]
 font = ExtResource("1_etnpx")
@@ -160,7 +159,6 @@ texture_hover = ExtResource("5_1dh4f")
 ignore_texture_size = true
 stretch_mode = 4
 script = ExtResource("6_4ul27")
-destination_scene = ExtResource("7_6o0g2")
 
 [node name="Gimme" type="Label" parent="."]
 texture_filter = 1

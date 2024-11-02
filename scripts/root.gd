@@ -329,4 +329,3 @@ func _update_streak_on_screen() -> void:
 func _on_bonus_timer_timeout() -> void:
 	bonus_combo = 1 # Replace with function body.
 	$Score/Label.set("theme_override_colors/font_color", Color.WHITE_SMOKE)
-

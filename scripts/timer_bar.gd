@@ -51,8 +51,7 @@ func increase_time_time_bottle() -> void:
 	if current_time + time_to_increase >= full_time:
 		current_time = full_time
 	else:
-		current_time += time_to_increase
-
+		current_time += time_to_increase 
 func restart_timer() -> void:
 	var game_on = true
 	var red_time_decrease_constant := time_decrease_constant * 0.75 #have to recalculate bc time_decrease_constant changes in root.gd as rounds go up

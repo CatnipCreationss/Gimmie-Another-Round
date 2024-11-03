@@ -1,7 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://bmo4oq1gw6l1l"]
-
-[ext_resource type="AudioStream" uid="uid://c65d2njranjrq" path="res://assets/lassolady.ogg" id="1_bvdl0"]
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D"]
-stream = ExtResource("1_bvdl0")
-autoplay = true

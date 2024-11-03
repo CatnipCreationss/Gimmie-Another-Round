@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://qslnskn1nyvs"]
+[gd_scene load_steps=11 format=3 uid="uid://qslnskn1nyvs"]
 
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_etnpx"]
 [ext_resource type="Script" path="res://scripts/game_stats.gd" id="2_huoe6"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="4_v2elu"]
 [ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="5_1dh4f"]
 [ext_resource type="Script" path="res://scripts/start_play_button.gd" id="6_4ul27"]
+[ext_resource type="AudioStream" uid="uid://dmqwcld73iprl" path="res://assets/endmusic.wav" id="7_5uxte"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_rrpje"]
 font = ExtResource("1_etnpx")
@@ -184,5 +185,10 @@ But, there's always more bottles...
 How 'bout ANOTHER ROUND?"
 label_settings = SubResource("LabelSettings_g7g3s")
 vertical_alignment = 1
+
+[node name="BGMusicEND" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_5uxte")
+volume_db = -4.0
+autoplay = true
 
 [connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]

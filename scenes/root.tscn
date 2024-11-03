@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://scripts/timer_bar.gd" id="6_m68t7"]
 [ext_resource type="Script" path="res://scripts/sound_effects.gd" id="7_tla1y"]
 [ext_resource type="PackedScene" uid="uid://cowloxckdpha7" path="res://scenes/bottle_wall.tscn" id="8_xgmky"]
-[ext_resource type="AudioStream" uid="uid://c65d2njranjrq" path="res://assets/lassolady.ogg" id="9_wm7dq"]
+[ext_resource type="AudioStream" uid="uid://c65d2njranjrq" path="res://assets/gamemusic.ogg" id="9_wm7dq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
 size = Vector2(1368, 1003)

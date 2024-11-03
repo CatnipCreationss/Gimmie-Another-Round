@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=13 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
 [ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/timer_bar.gd" id="6_m68t7"]
 [ext_resource type="Script" path="res://scripts/sound_effects.gd" id="7_tla1y"]
 [ext_resource type="PackedScene" uid="uid://cowloxckdpha7" path="res://scenes/bottle_wall.tscn" id="8_xgmky"]
+[ext_resource type="AudioStream" uid="uid://c65d2njranjrq" path="res://assets/lassolady.ogg" id="9_wm7dq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
 size = Vector2(1368, 1003)
@@ -313,6 +314,10 @@ grow_vertical = 2
 text = "TIME'S UP!"
 label_settings = SubResource("LabelSettings_icqu7")
 vertical_alignment = 2
+
+[node name="BGMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_wm7dq")
+autoplay = true
 
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]

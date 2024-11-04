@@ -162,7 +162,7 @@ func _on_bottle_bottle_hit() -> void:
 	# Handle bottle state updates
 	curr_bottles -= 1
 	clicks += 1
-	hit_streak += 100
+	hit_streak += 1
 	alivebottles.remove_at(0)
 	
 	

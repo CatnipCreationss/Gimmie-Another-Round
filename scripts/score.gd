@@ -16,5 +16,5 @@ func update_score(streak) -> int:
 	var score_to_add = score_value
 	if streak >= 10: # This conditional is kinda useless rn, but later on I assume we will want to control the streak point combination further
 		score_to_add = score_value*(floor(streak/bottle_amount))
-	current_score += score_value
+	current_score += score_to_add
 	return score_to_add

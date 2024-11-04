@@ -157,19 +157,12 @@ func _on_bottle_bottle_hit() -> void:
 	
 	sound_controller.play_sound("break_bottle")
 	score_current_time_on_screen = 0
-	#on_click_score.text = "+" + str(score_to_add)
-	
-		# Set initial position of the score indicator
-	#score_instance.position = get_global_mouse_position()
 	score_instance.text = "+" + str(score_to_add)
-	
-	
-	#score_instance.tween_property(self, "position", position+Vector2.UP*1, 2)
 	
 	# Handle bottle state updates
 	curr_bottles -= 1
 	clicks += 1
-	hit_streak += 1
+	hit_streak += 100
 	alivebottles.remove_at(0)
 	
 	
@@ -321,7 +314,7 @@ func _clear_bullet_holes() -> void:
 		bullethole.queue_free()
 
 func _update_streak_on_screen() -> void:
-	$Streak/Label.text = "x"+str(hit_streak)
+	$Streak/Label.text = "Streak: "+str(hit_streak)
 	
 
 
@@ -329,4 +322,3 @@ func _update_streak_on_screen() -> void:
 func _on_bonus_timer_timeout() -> void:
 	bonus_combo = 1 # Replace with function body.
 	$Score/Label.set("theme_override_colors/font_color", Color.WHITE_SMOKE)
-

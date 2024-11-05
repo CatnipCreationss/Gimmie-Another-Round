@@ -211,25 +211,23 @@ func _on_bottle_bottle_miss() -> void:
 var stop_pos := 0.0
 func _spawn_new_round() -> void:
 	
+	#Round Transition!!
 	stop_pos = $BGMusic.get_playback_position()
-	$BGMusic.stop()
 	$GimmeAnotherRoundDisplay/RoundFX.play() 
 	$GimmeAnotherRoundDisplay.visible = true
+	$TimerBar.stop_timer()
+	await get_tree().create_timer(2.0).timeout
+	$GimmeAnotherRoundDisplay.visible = false
 	
 	round_number += 1 # This being before makes the variables make more sense
 	# Reset round variables
 	next_bottle_to_shoot = 1
 	#round_number += 1
-	# Restart timer
-	$TimerBar.stop_timer()
-	_clear_bullet_holes()
-
-func _on_round_fx_finished() -> void:
-	$BGMusic.play(stop_pos)
-	$GimmeAnotherRoundDisplay.visible = false
 	$Round/Label.text = "Round " + str(round_number)
 	spawn_bottles(num_bottles)
 	$TimerBar.restart_timer()
+	# Restart timer
+	_clear_bullet_holes()
 
 func miss_bottle(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:

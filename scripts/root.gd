@@ -225,7 +225,7 @@ func _spawn_new_round() -> void:
 	_clear_bullet_holes()
 
 func _on_round_fx_finished() -> void:
-	$BGMusic.play()
+	$BGMusic.play(stop_pos)
 	$GimmeAnotherRoundDisplay.visible = false
 	$Round/Label.text = "Round " + str(round_number)
 	spawn_bottles(num_bottles)

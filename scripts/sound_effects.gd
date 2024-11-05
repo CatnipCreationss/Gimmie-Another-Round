@@ -1,6 +1,6 @@
 extends AudioStreamPlayer2D
 
-var bottle_break_sound = preload("res://assets/bottlebreak.wav")
+var bottle_break_sound = preload("res://assets/bottlepop.wav")
 var gunshot_sound = preload("res://assets/gunshot.mp3")
 
 # Called when the node enters the scene tree for the first time.

@@ -26,6 +26,7 @@ var score_time_on_screen = 15
 var score_current_time_on_screen = score_time_on_screen
 var num_bottles = 5 # How many bottles to spawn
 var curr_bottles = 0 #How many bottles currently in the scene
+var round_transition = false
 
 # For stats and streaks
 var clicks = float()
@@ -74,6 +75,7 @@ func _process(_delta: float) -> void:
 		on_click_score.visible = false
 		
 	_update_streak_on_screen()
+	
 	#print(clicks)
 	#print(max_streak)
 	#print(hit_streak)
@@ -206,19 +208,28 @@ func _on_bottle_bottle_miss() -> void:
 	_spawn_bullet_hole()
 	sound_controller.play_sound("gunshot")
 	
+var stop_pos := 0.0
 func _spawn_new_round() -> void:
-	round_number += 1 # This being before makes the variables make more sense
-	$Round/Label.text = "Round " + str(round_number)
-	spawn_bottles(num_bottles)
 	
+	stop_pos = $BGMusic.get_playback_position()
+	$BGMusic.stop()
+	$GimmeAnotherRoundDisplay/RoundFX.play() 
+	$GimmeAnotherRoundDisplay.visible = true
+	
+	round_number += 1 # This being before makes the variables make more sense
 	# Reset round variables
 	next_bottle_to_shoot = 1
 	#round_number += 1
-	
 	# Restart timer
-	$TimerBar.restart_timer()
+	$TimerBar.stop_timer()
 	_clear_bullet_holes()
 
+func _on_round_fx_finished() -> void:
+	$BGMusic.play()
+	$GimmeAnotherRoundDisplay.visible = false
+	$Round/Label.text = "Round " + str(round_number)
+	spawn_bottles(num_bottles)
+	$TimerBar.restart_timer()
 
 func miss_bottle(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
@@ -286,7 +297,6 @@ func _on_combo_bottle_hit():
 	bonusbottles.remove_at(0)
 	_on_bottle_bottle_hit()
 	
-
 func _combo_over():
 	bonus_combo = 1
 

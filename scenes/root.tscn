@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=14 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
 [ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/timer_bar.gd" id="6_m68t7"]
 [ext_resource type="Script" path="res://scripts/sound_effects.gd" id="7_tla1y"]
 [ext_resource type="PackedScene" uid="uid://cowloxckdpha7" path="res://scenes/bottle_wall.tscn" id="8_xgmky"]
+[ext_resource type="AudioStream" uid="uid://dqtihgdgqcio" path="res://assets/round.mp3" id="9_afep5"]
 [ext_resource type="AudioStream" uid="uid://c65d2njranjrq" path="res://assets/gamemusic.ogg" id="9_wm7dq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
@@ -316,6 +317,36 @@ text = "TIME'S UP!"
 label_settings = SubResource("LabelSettings_icqu7")
 vertical_alignment = 2
 
+[node name="GimmeAnotherRoundDisplay" type="Control" parent="."]
+visible = false
+z_index = 2
+layout_mode = 3
+anchors_preset = 0
+offset_top = -3.0
+offset_right = 1360.0
+offset_bottom = 998.0
+
+[node name="Label" type="Label" parent="GimmeAnotherRoundDisplay"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -249.5
+offset_top = -32.0
+offset_right = 249.5
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "GIMME ANOTHER ROUND!"
+label_settings = SubResource("LabelSettings_icqu7")
+vertical_alignment = 2
+
+[node name="RoundFX" type="AudioStreamPlayer2D" parent="GimmeAnotherRoundDisplay"]
+stream = ExtResource("9_afep5")
+
 [node name="BGMusic" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("9_wm7dq")
 autoplay = true
@@ -326,3 +357,4 @@ autoplay = true
 [connection signal="timeout" from="BonusTimer" to="." method="_on_bonus_timer_timeout"]
 [connection signal="timeout" from="BonusTimer" to="BonusTimer" method="_on_timeout"]
 [connection signal="input_event" from="Area2D" to="." method="miss_bottle"]
+[connection signal="finished" from="GimmeAnotherRoundDisplay/RoundFX" to="." method="_on_round_fx_finished"]

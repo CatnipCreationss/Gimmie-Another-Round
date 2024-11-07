@@ -10,6 +10,7 @@ var current_time := full_time
 var time_bottle_time_value := 2000
 var game_on = true
 var time_bar_color = default_color
+var stop_time := false
 
 signal game_over
 
@@ -24,7 +25,9 @@ func _process(_delta: float) -> void:
 	default_color = time_bar_color
 	
 	if game_on:
-		if current_time <= min_time:
+		if stop_time:
+			current_time = current_time
+		elif current_time <= min_time:
 			game_on = false
 			emit_signal("game_over")
 		else:		
@@ -51,9 +54,13 @@ func increase_time_time_bottle() -> void:
 	if current_time + time_to_increase >= full_time:
 		current_time = full_time
 	else:
-		current_time += time_to_increase
-
+		current_time += time_to_increase 
+		
+func stop_timer() -> void:
+	stop_time = true
+	
 func restart_timer() -> void:
+	stop_time = false
 	var game_on = true
 	var red_time_decrease_constant := time_decrease_constant * 0.75 #have to recalculate bc time_decrease_constant changes in root.gd as rounds go up
 	current_time = full_time

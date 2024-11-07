@@ -4,7 +4,7 @@ var path := "user://game-stats.json"
 var bottlescene = preload("res://scenes/bottle.tscn")
 
 var scorescene = preload("res://scenes/score.tscn")
-var gameStatsScene = preload("res://scenes/gameStats.tscn")
+var gameStatsScene : PackedScene
 
 #var bonusTimer = bonusTimer.new()
 
@@ -26,6 +26,7 @@ var score_time_on_screen = 15
 var score_current_time_on_screen = score_time_on_screen
 var num_bottles = 5 # How many bottles to spawn
 var curr_bottles = 0 #How many bottles currently in the scene
+var round_transition = false
 
 # For stats and streaks
 var clicks = float()
@@ -43,6 +44,9 @@ func _ready():
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
 	initialize_spawn_points()
 	spawn_bottles(num_bottles)
+	
+	# Must reload the scene in case it was previously unloaded (in which it would have no children)
+	gameStatsScene = load("res://scenes/gameStats.tscn")
 
 
 # Organize spawn points
@@ -71,6 +75,7 @@ func _process(_delta: float) -> void:
 		on_click_score.visible = false
 		
 	_update_streak_on_screen()
+	
 	#print(clicks)
 	#print(max_streak)
 	#print(hit_streak)
@@ -196,19 +201,26 @@ func _on_bottle_bottle_miss() -> void:
 	_spawn_bullet_hole()
 	sound_controller.play_sound("gunshot")
 	
+var stop_pos := 0.0
 func _spawn_new_round() -> void:
-	round_number += 1 # This being before makes the variables make more sense
-	$Round/Label.text = "Round " + str(round_number)
-	spawn_bottles(num_bottles)
 	
+	#Round Transition!!
+	stop_pos = $BGMusic.get_playback_position()
+	$GimmeAnotherRoundDisplay/RoundFX.play() 
+	$GimmeAnotherRoundDisplay.visible = true
+	$TimerBar.stop_timer()
+	await get_tree().create_timer(2.0).timeout
+	$GimmeAnotherRoundDisplay.visible = false
+	
+	round_number += 1 # This being before makes the variables make more sense
 	# Reset round variables
 	next_bottle_to_shoot = 1
 	#round_number += 1
-	
-	# Restart timer
+	$Round/Label.text = "Round " + str(round_number)
+	spawn_bottles(num_bottles)
 	$TimerBar.restart_timer()
+	# Restart timer
 	_clear_bullet_holes()
-
 
 func miss_bottle(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
@@ -276,7 +288,6 @@ func _on_combo_bottle_hit():
 	bonusbottles.remove_at(0)
 	_on_bottle_bottle_hit()
 	
-
 func _combo_over():
 	bonus_combo = 1
 
@@ -298,11 +309,16 @@ func _on_random_bottle_hit():
 	
 func _on_timer_bar_game_over() -> void:
 	save_to_file()
+	print("game_over")
+	print()
+	
+	# Display Time's Up before transition to stats page
+	$TimeUpDisplay.visible = true
+	await get_tree().create_timer(3.0).timeout
 	
 	get_tree().change_scene_to_packed(gameStatsScene)
 	
-	print("game_over")
-	print()
+
 
 func _spawn_bullet_hole() -> void: 
 	var bullethole = bullet_hole_scene.instantiate()

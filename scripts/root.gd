@@ -4,7 +4,7 @@ var path := "user://game-stats.json"
 var bottlescene = preload("res://scenes/bottle.tscn")
 
 var scorescene = preload("res://scenes/score.tscn")
-var gameStatsScene : PackedScene
+@export var gameStatsScene : PackedScene
 
 #var bonusTimer = bonusTimer.new()
 
@@ -325,7 +325,6 @@ func _on_timer_bar_game_over() -> void:
 	
 	get_tree().change_scene_to_packed(gameStatsScene)
 	
-
 
 func _spawn_bullet_hole() -> void: 
 	var bullethole = bullet_hole_scene.instantiate()

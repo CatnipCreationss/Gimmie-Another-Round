@@ -188,7 +188,7 @@ vertical_alignment = 1
 
 [node name="BGMusicEND" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("7_5uxte")
-volume_db = -4.0
+volume_db = -10.559
 autoplay = true
 
 [connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]

@@ -5,7 +5,7 @@
 [ext_resource type="Script" path="res://scripts/start_play_button.gd" id="2_gwqs7"]
 [ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="2_h7qca"]
 [ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="3_eppf4"]
-[ext_resource type="AudioStream" uid="uid://yv34kmj7rogi" path="res://assets/mainmenu.wav" id="7_1nkk2"]
+[ext_resource type="AudioStream" uid="uid://dmw2ey6m3iilk" path="res://assets/mainmenu2.mp3" id="6_n00an"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_obhl3"]
 font = ExtResource("1_l73e8")
@@ -82,8 +82,8 @@ horizontal_alignment = 1
 vertical_alignment = 2
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("7_1nkk2")
-volume_db = -14.066
+stream = ExtResource("6_n00an")
+volume_db = 2.799
 autoplay = true
 
 [connection signal="pressed" from="UI/PlayButton" to="UI/PlayButton" method="_on_pressed"]

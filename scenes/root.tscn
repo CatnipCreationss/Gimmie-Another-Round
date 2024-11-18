@@ -296,7 +296,7 @@ position = Vector2(625, 114)
 
 [node name="TimeUpDisplay" type="Control" parent="."]
 visible = false
-z_index = 2
+z_index = 4
 layout_mode = 3
 anchors_preset = 0
 offset_top = -3.0
@@ -323,7 +323,7 @@ vertical_alignment = 2
 
 [node name="GimmeAnotherRoundDisplay" type="Control" parent="."]
 visible = false
-z_index = 2
+z_index = 4
 layout_mode = 3
 anchors_preset = 0
 offset_top = -3.0

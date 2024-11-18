@@ -84,10 +84,10 @@ position = Vector2(245, 616)
 [node name="right" type="Node" parent="spawnpoints"]
 
 [node name="markerR11" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(688, 458)
+position = Vector2(699, 458)
 
 [node name="markerR12" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(771, 458)
+position = Vector2(780, 458)
 
 [node name="markerR13" type="Marker2D" parent="spawnpoints/right"]
 position = Vector2(865, 458)
@@ -113,10 +113,10 @@ position = Vector2(867, 616)
 [node name="centre" type="Node" parent="spawnpoints"]
 
 [node name="markerC11" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(326, 458)
+position = Vector2(345, 458)
 
 [node name="markerC12" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(409, 458)
+position = Vector2(425, 458)
 
 [node name="markerC13" type="Marker2D" parent="spawnpoints/centre"]
 position = Vector2(503, 458)

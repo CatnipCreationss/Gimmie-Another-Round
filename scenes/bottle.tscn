@@ -58,22 +58,25 @@ texture = ExtResource("2_vv41a")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_g665s")
+metadata/_edit_lock_ = true
 
 [node name="Label" type="Label" parent="."]
 z_index = 1
-offset_left = -56.6667
-offset_top = -93.3333
-offset_right = 167.333
-offset_bottom = -5.33363
+offset_left = -190.0
+offset_top = -120.0
+offset_right = 34.0
+offset_bottom = -32.0003
 theme_override_fonts/font = ExtResource("3_517py")
 theme_override_font_sizes/font_size = 64
 text = "Test"
+horizontal_alignment = 1
 vertical_alignment = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_sao3g")
 animation = &"random"
+metadata/_edit_lock_ = true
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="input_event" from="." to="." method="_on_input_event"]

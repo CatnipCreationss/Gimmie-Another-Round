@@ -91,22 +91,25 @@ func spawn_bottles(count):
 	
 	var bonus = randi_range(0,4)
 	if round_number >= 5:
-		if bonus == 1:
+		if bonus == 1: # SPAWN RANDOM BOTTLES
 			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.random)
 			$Bottles.add_child(bottle_instance)
 			
 			var label = bottle_instance.get_node("Label")
-			label.text = str("Random")
-		elif bonus == 2:
+			#label.text = str("Random")
+			label.text = str("?")
+		elif bonus == 2: # SPAWN TIME BOTTLE
 			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.time_inc)
 			$Bottles.add_child(bottle_instance)
 			var label = bottle_instance.get_node("Label")
-			label.text = str("Time")
-		elif bonus == 3:
+			#label.text = str("Time")
+			label.text = str("?")
+		elif bonus == 3: # SPAWN COMBO BOTTLE
 			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.combo)
 			$Bottles.add_child(bottle_instance)
 			var label = bottle_instance.get_node("Label")
-			label.text = str("combo")
+			#label.text = str("combo")
+			label.text = str("?")
 	
 	for i in range(count):
 		if totalspawn.size() == 0:

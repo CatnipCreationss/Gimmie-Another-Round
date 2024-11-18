@@ -1,6 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://qslnskn1nyvs"]
+[gd_scene load_steps=12 format=3 uid="uid://qslnskn1nyvs"]
 
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_etnpx"]
+[ext_resource type="Texture2D" uid="uid://cd58qnwtksuob" path="res://assets/board-background.png" id="2_a0dbt"]
 [ext_resource type="Script" path="res://scripts/game_stats.gd" id="2_huoe6"]
 [ext_resource type="FontFile" uid="uid://c74mumolj3qai" path="res://assets/PressStart2P.ttf" id="3_kcrra"]
 [ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="4_v2elu"]
@@ -40,13 +41,22 @@ script = ExtResource("2_huoe6")
 layer = -2
 
 [node name="ColorRect" type="ColorRect" parent="Background"]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.454902)
-metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Background"]
+offset_left = -183.0
+offset_top = -21.0
+offset_right = 1558.0
+offset_bottom = 1028.0
+texture = ExtResource("2_a0dbt")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="BackBoard" type="CanvasLayer" parent="."]
 layer = -2

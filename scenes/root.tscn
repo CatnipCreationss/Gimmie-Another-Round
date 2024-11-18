@@ -13,7 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://c65d2njranjrq" path="res://assets/gamemusic.ogg" id="9_wm7dq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
-size = Vector2(1368, 1003)
+size = Vector2(1358, 1001)
 
 [sub_resource type="AudioStream" id="AudioStream_3tmw0"]
 
@@ -174,8 +174,9 @@ wait_time = 2.0
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(674, 491.5)
+position = Vector2(679, 498.5)
 shape = SubResource("RectangleShape2D_gtfxt")
+metadata/_edit_lock_ = true
 
 [node name="bottle" parent="." instance=ExtResource("2_40jd2")]
 visible = false

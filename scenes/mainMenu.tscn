@@ -1,16 +1,17 @@
-[gd_scene load_steps=9 format=3 uid="uid://l0grraw0kyyy"]
+[gd_scene load_steps=10 format=3 uid="uid://l0grraw0kyyy"]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_2ahu4"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_l73e8"]
 [ext_resource type="Script" path="res://scripts/start_play_button.gd" id="2_gwqs7"]
 [ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="2_h7qca"]
+[ext_resource type="Texture2D" uid="uid://cd58qnwtksuob" path="res://assets/board-background.png" id="2_r4rlf"]
 [ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="3_eppf4"]
 [ext_resource type="AudioStream" uid="uid://dmw2ey6m3iilk" path="res://assets/mainmenu2.mp3" id="6_n00an"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_obhl3"]
 font = ExtResource("1_l73e8")
-font_size = 60
-outline_size = 20
+font_size = 75
+outline_size = 25
 outline_color = Color(0.0346994, 0.0130567, 0.00477797, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_s2htw"]
@@ -30,6 +31,7 @@ script = ExtResource("1_2ahu4")
 layer = -1
 
 [node name="ColorRect" type="ColorRect" parent="Background"]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -38,14 +40,30 @@ grow_vertical = 2
 color = Color(0.239216, 0.141176, 0.0745098, 1)
 metadata/_edit_use_anchors_ = true
 
+[node name="TextureRect" type="TextureRect" parent="Background"]
+offset_left = -183.0
+offset_top = -21.0
+offset_right = 1558.0
+offset_bottom = 1028.0
+texture = ExtResource("2_r4rlf")
+expand_mode = 1
+stretch_mode = 4
+
 [node name="Graphics" type="Node2D" parent="."]
 
 [node name="Label" type="Label" parent="Graphics"]
 texture_filter = 1
 offset_left = -1.0
 offset_right = 1357.0
-offset_bottom = 998.0
-text = "GIMME ANOTHER ROUND!"
+offset_bottom = 850.0
+text = "<   GIMME   > 
+
+
+
+
+
+
+ANOTHER ROUND!"
 label_settings = SubResource("LabelSettings_obhl3")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -55,6 +73,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 1359.0
 offset_bottom = 1000.0
+metadata/_edit_lock_ = true
 
 [node name="PlayButton" type="TextureButton" parent="UI"]
 layout_mode = 0

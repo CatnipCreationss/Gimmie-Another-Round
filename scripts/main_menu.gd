@@ -24,10 +24,9 @@ func _on_credits_button_pressed() -> void:
 	get_tree().current_scene.get_node("Credits").show()
 	get_tree().current_scene.get_node("BackBoard").show()
 	
-
+	# Fill the rich text label for the credits
 	_write_credits_text()
 	
-
 
 func _on_credits_button_mouse_entered() -> void:
 	_enter_label($UI/CreditsButton/Label)
@@ -55,19 +54,17 @@ func _on_main_menu_return_mouse_entered() -> void:
 func _on_main_menu_return_mouse_exited() -> void:
 	_exit_label($Credits/MainMenuReturn/Label)
 
-
+# On mouse hover style for label buttons
 func _enter_label(lb: Label) -> void:
 	lb.label_settings.font_color = Color("FFA000")
 	
-	
+# On mouse exit style for label buttons
 func _exit_label(lb: Label) -> void:
 	lb.label_settings.font_color = Color.WHITE
 	
 	
 func _write_credits_text() -> void:
-	
 	var credit_text_dest = $Credits/CreditsText/RichTextLabel
-	
 	var credit_text = ""
 	
 	# Build up the string
@@ -77,8 +74,4 @@ func _write_credits_text() -> void:
 	credit_text += "[font_size=12][color=black]Created as part of CMPT 306 at the University of Saskatchewan.[/color][/font_size]"
 	
 	credit_text = "[center]" + credit_text + "[/center]"
-	
 	credit_text_dest.parse_bbcode(credit_text)
-	
-	
-	

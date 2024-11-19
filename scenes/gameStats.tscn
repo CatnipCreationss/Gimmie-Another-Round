@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://qslnskn1nyvs"]
+[gd_scene load_steps=15 format=3 uid="uid://qslnskn1nyvs"]
 
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_etnpx"]
 [ext_resource type="Texture2D" uid="uid://cd58qnwtksuob" path="res://assets/board-background.png" id="2_a0dbt"]
@@ -8,6 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="5_1dh4f"]
 [ext_resource type="Script" path="res://scripts/start_play_button.gd" id="6_4ul27"]
 [ext_resource type="AudioStream" uid="uid://dmqwcld73iprl" path="res://assets/endmusic.wav" id="7_5uxte"]
+[ext_resource type="Script" path="res://scripts/label_text_button.gd" id="9_3kgf2"]
+[ext_resource type="PackedScene" uid="uid://l0grraw0kyyy" path="res://scenes/mainMenu.tscn" id="10_4witt"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_rrpje"]
 font = ExtResource("1_etnpx")
@@ -27,6 +29,10 @@ shadow_offset = Vector2(0, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_g7g3s"]
 font = ExtResource("3_kcrra")
+
+[sub_resource type="LabelSettings" id="LabelSettings_s3bej"]
+font = ExtResource("1_etnpx")
+font_size = 20
 
 [node name="GameStats" type="Control"]
 layout_mode = 3
@@ -201,4 +207,24 @@ stream = ExtResource("7_5uxte")
 volume_db = -10.559
 autoplay = true
 
+[node name="MainMenuReturn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 946.0
+offset_right = 223.0
+offset_bottom = 976.0
+script = ExtResource("9_3kgf2")
+dest_scene = ExtResource("10_4witt")
+
+[node name="Label" type="Label" parent="MainMenuReturn"]
+layout_mode = 0
+offset_top = 22.0
+offset_right = 130.0
+offset_bottom = 45.0
+text = "< Main Menu"
+label_settings = SubResource("LabelSettings_s3bej")
+
 [connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]
+[connection signal="mouse_entered" from="MainMenuReturn" to="MainMenuReturn" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="MainMenuReturn" to="MainMenuReturn" method="_on_mouse_exited"]
+[connection signal="pressed" from="MainMenuReturn" to="MainMenuReturn" method="_on_pressed"]

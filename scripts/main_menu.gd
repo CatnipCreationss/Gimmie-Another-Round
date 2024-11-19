@@ -13,3 +13,49 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	pass
+
+# Go to credits
+func _on_credits_button_pressed() -> void:
+	# Hide mainscreen elements
+	get_tree().current_scene.get_node("Graphics").hide()
+	get_tree().current_scene.get_node("UI").hide()
+	
+	# Show credits elements
+	get_tree().current_scene.get_node("Credits").show()
+	get_tree().current_scene.get_node("BackBoard").show()
+	
+
+
+func _on_credits_button_mouse_entered() -> void:
+	_enter_label($UI/CreditsButton/Label)
+
+
+func _on_credits_button_mouse_exited() -> void:
+	_exit_label($UI/CreditsButton/Label)
+	
+	
+# Go to main menu	
+func _on_main_menu_return_pressed() -> void:
+	# Show mainscreen elements
+	get_tree().current_scene.get_node("Graphics").show()
+	get_tree().current_scene.get_node("UI").show()
+	
+	# Hide credits elements
+	get_tree().current_scene.get_node("Credits").hide()
+	get_tree().current_scene.get_node("BackBoard").hide()
+	
+	
+func _on_main_menu_return_mouse_entered() -> void:
+	_enter_label($Credits/MainMenuReturn/Label)
+
+
+func _on_main_menu_return_mouse_exited() -> void:
+	_exit_label($Credits/MainMenuReturn/Label)
+
+
+func _enter_label(lb: Label) -> void:
+	lb.label_settings.font_color = Color("FFA000")
+	
+	
+func _exit_label(lb: Label) -> void:
+	lb.label_settings.font_color = Color.WHITE

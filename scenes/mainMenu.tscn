@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://l0grraw0kyyy"]
+[gd_scene load_steps=12 format=3 uid="uid://l0grraw0kyyy"]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_2ahu4"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_l73e8"]
@@ -23,6 +23,16 @@ outline_color = Color(0, 0, 0, 1)
 shadow_size = 0
 shadow_color = Color(1, 1, 1, 1)
 shadow_offset = Vector2(0, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_r6fga"]
+font = ExtResource("1_l73e8")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_125sm"]
+font = ExtResource("1_l73e8")
+font_size = 60
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
 
 [node name="MainMenu" type="Node2D"]
 script = ExtResource("1_2ahu4")
@@ -100,9 +110,118 @@ label_settings = SubResource("LabelSettings_s2htw")
 horizontal_alignment = 1
 vertical_alignment = 2
 
+[node name="CreditsButton" type="TextureButton" parent="UI"]
+offset_left = 24.0
+offset_top = 946.0
+offset_right = 223.0
+offset_bottom = 976.0
+
+[node name="Label" type="Label" parent="UI/CreditsButton"]
+layout_mode = 0
+offset_top = 22.0
+offset_right = 130.0
+offset_bottom = 45.0
+text = "< Credits
+"
+label_settings = SubResource("LabelSettings_r6fga")
+
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_n00an")
 volume_db = -9.381
 autoplay = true
 
+[node name="BackBoard" type="CanvasLayer" parent="."]
+layer = -1
+visible = false
+
+[node name="Border" type="ColorRect" parent="BackBoard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 237.0
+offset_top = 169.5
+offset_right = -237.0
+offset_bottom = -177.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="BackBoard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 248.5
+offset_top = 180.0
+offset_right = -248.5
+offset_bottom = -188.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.611765, 0.352941, 0.235294, 1)
+
+[node name="Credits" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1360.0
+offset_bottom = 1002.0
+
+[node name="CreditsText" type="Control" parent="Credits"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Credits/CreditsText"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -217.0
+offset_top = 240.0
+offset_right = 218.0
+offset_bottom = 326.0
+grow_horizontal = 2
+text = "CREDITS"
+label_settings = SubResource("LabelSettings_125sm")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Credits/CreditsText"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -383.0
+offset_top = -125.0
+offset_right = 383.0
+offset_bottom = 259.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenuReturn" type="TextureButton" parent="Credits"]
+offset_left = 24.0
+offset_top = 946.0
+offset_right = 347.0
+offset_bottom = 976.0
+
+[node name="Label" type="Label" parent="Credits/MainMenuReturn"]
+layout_mode = 0
+offset_top = 22.0
+offset_right = 130.0
+offset_bottom = 45.0
+text = "< Back to Main Menu
+"
+label_settings = SubResource("LabelSettings_r6fga")
+
 [connection signal="pressed" from="UI/PlayButton" to="UI/PlayButton" method="_on_pressed"]
+[connection signal="mouse_entered" from="UI/CreditsButton" to="." method="_on_credits_button_mouse_entered"]
+[connection signal="mouse_exited" from="UI/CreditsButton" to="." method="_on_credits_button_mouse_exited"]
+[connection signal="pressed" from="UI/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="mouse_entered" from="Credits/MainMenuReturn" to="." method="_on_main_menu_return_mouse_entered"]
+[connection signal="mouse_exited" from="Credits/MainMenuReturn" to="." method="_on_main_menu_return_mouse_exited"]
+[connection signal="pressed" from="Credits/MainMenuReturn" to="." method="_on_main_menu_return_pressed"]

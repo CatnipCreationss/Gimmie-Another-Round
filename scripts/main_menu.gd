@@ -25,6 +25,9 @@ func _on_credits_button_pressed() -> void:
 	get_tree().current_scene.get_node("BackBoard").show()
 	
 
+	_write_credits_text()
+	
+
 
 func _on_credits_button_mouse_entered() -> void:
 	_enter_label($UI/CreditsButton/Label)
@@ -59,3 +62,23 @@ func _enter_label(lb: Label) -> void:
 	
 func _exit_label(lb: Label) -> void:
 	lb.label_settings.font_color = Color.WHITE
+	
+	
+func _write_credits_text() -> void:
+	
+	var credit_text_dest = $Credits/CreditsText/RichTextLabel
+	
+	var credit_text = ""
+	
+	# Build up the string
+	credit_text += "This game is proudly created and brought to you by:\n\n"
+	credit_text += "[font_size=39][color=black]CATNIP CREATIONS[/color][/font_size]\n"
+	credit_text += "[font_size=18][color=black]Dawson Epp\nMariana Hans\nElaine Nguyen\nKate Wright\n\n[/color][/font_size]"
+	credit_text += "[font_size=12][color=black]Created as part of CMPT 306 at the University of Saskatchewan.[/color][/font_size]"
+	
+	credit_text = "[center]" + credit_text + "[/center]"
+	
+	credit_text_dest.parse_bbcode(credit_text)
+	
+	
+	

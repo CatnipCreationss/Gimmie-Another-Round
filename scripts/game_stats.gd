@@ -2,6 +2,7 @@ extends Control
 
 @onready var game_stats = $BackBoardText/Stats/Statistics
 @onready var best_game_stats = $BackBoardText/Stats/BestStatistics
+@onready var button_sound_player = $ButtonSound
 var game_data := "user://game-stats.json"
 
 # Called when the node enters the scene tree for the first time.
@@ -47,3 +48,6 @@ func _construct_dict_string(data_dict : Dictionary) -> String:
 	
 	return "[color=black]" + r_txt + s_txt + a_txt + m_txt + c_txt + "[/color]"
 	
+# Executes when any button on this page is pressed
+func _on_button_pressed() -> void:
+	button_sound_player.play()

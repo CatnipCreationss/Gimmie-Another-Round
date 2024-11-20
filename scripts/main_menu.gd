@@ -1,6 +1,8 @@
 extends Node2D
 class_name MainMenu
 
+@onready var button_sound_player = $ButtonSound
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
@@ -27,6 +29,8 @@ func _on_credits_button_pressed() -> void:
 	# Fill the rich text label for the credits
 	_write_credits_text()
 	
+	button_sound_player.play()
+	
 
 func _on_credits_button_mouse_entered() -> void:
 	_enter_label($UI/CreditsButton/Label)
@@ -48,6 +52,8 @@ func _on_main_menu_return_pressed() -> void:
 	get_tree().current_scene.get_node("Instructions").hide()
 	get_tree().current_scene.get_node("BackBoard").hide()
 	
+	button_sound_player.play()
+	
 	
 func _on_main_menu_return_mouse_entered() -> void:
 	_enter_label($Credits/MainMenuReturn/Label)
@@ -68,6 +74,8 @@ func _on_instructions_button_pressed() -> void:
 	
 	# Fill the rich text label for the instructions
 	_write_instructions_text()
+	
+	button_sound_player.play()
 	
 	
 func _on_instructions_button_mouse_entered() -> void:
@@ -114,3 +122,7 @@ func _write_instructions_text() -> void:
 	credit_text += "[font_size=12][color=black]The difficuty gets harder the further you go. Oh, and be on the look out for special bottles![/color][/font_size]\n\n\n"
 	
 	credit_text_dest.parse_bbcode(credit_text)
+
+
+func _on_play_button_pressed() -> void:
+	button_sound_player.play()

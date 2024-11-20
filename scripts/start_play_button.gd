@@ -8,6 +8,7 @@ func _ready() -> void:
 		destination_scene = load("res://scenes/root.tscn")
 
 # Load main game scene on press
-func _on_pressed() -> void:
-	
+func _on_pressed() -> void:	
+	# Wait so the button sound can finish playing before switching to a new scene!
+	await get_tree().create_timer(0.3).timeout
 	get_tree().change_scene_to_packed(destination_scene)

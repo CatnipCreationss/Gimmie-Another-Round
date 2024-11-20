@@ -106,11 +106,11 @@ func _write_instructions_text() -> void:
 	var credit_text = ""
 	
 	# Build up the string
-	credit_text += "[font_size=15]STEP 1: Shoot bottles onscreen in INCREASING numerical order.[/font_size]\n"
+	credit_text += "[font_size=15][color=#ffa000]STEP 1:[/color] Shoot bottles onscreen in INCREASING numerical order.[/font_size]\n"
 	credit_text += "[font_size=12][color=black]Drag and click the mouse to aim and shoot. Each bottle is labeled with a number.[/color][/font_size]\n\n\n"
-	credit_text += "[font_size=15]STEP 2: Shoot ALL the numbered bottles on screen to complete a round.[/font_size]\n"
+	credit_text += "[font_size=15][color=#ffa000]STEP 2:[/color] Shoot ALL the numbered bottles on screen to complete a round.[/font_size]\n"
 	credit_text += "[font_size=12][color=black]You have unlimited ammo, but be careful - you're running on the clock and missed shots deduct from your remaining time![/color][/font_size]\n\n\n"
-	credit_text += "[font_size=15]STEP 3: Complete as many rounds as possible to rack up the highest score![/font_size]\n"
+	credit_text += "[font_size=15][color=#ffa000]STEP 3:[/color] Complete as many rounds as possible to rack up the highest score![/font_size]\n"
 	credit_text += "[font_size=12][color=black]The difficuty gets harder the further you go. Oh, and be on the look out for special bottles![/color][/font_size]\n\n\n"
 	
 	credit_text_dest.parse_bbcode(credit_text)

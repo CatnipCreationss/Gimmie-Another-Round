@@ -25,7 +25,7 @@ func _display_stats() -> void:
 	
 	# Output best game stats
 	var best_game_stat_str = _construct_dict_string(data_dict["Best Game"])
-	best_game_stats.append_text("HIGHEST SCORED GAME: \n" + best_game_stat_str)
+	best_game_stats.append_text("[color=#ffa000]HIGHEST SCORED GAME:[/color] \n" + best_game_stat_str)
 	
 # Formats the text given either the "Best Game" or "Last Game" dictionaries	
 func _construct_dict_string(data_dict : Dictionary) -> String:

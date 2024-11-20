@@ -9,7 +9,7 @@ var full_time := points[1].x
 var current_time := full_time
 var time_bottle_time_value := 10000
 var game_on = true
-var time_bar_color = default_color
+var time_bar_color = Color("#ffa000")
 var stop_time := false
 
 signal game_over

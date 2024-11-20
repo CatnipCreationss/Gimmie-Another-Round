@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://l0grraw0kyyy"]
+[gd_scene load_steps=14 format=3 uid="uid://l0grraw0kyyy"]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_2ahu4"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_l73e8"]
@@ -7,7 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://cd58qnwtksuob" path="res://assets/board-background.png" id="2_r4rlf"]
 [ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="3_eppf4"]
 [ext_resource type="AudioStream" uid="uid://dmw2ey6m3iilk" path="res://assets/mainmenu2.mp3" id="6_n00an"]
+[ext_resource type="LabelSettings" uid="uid://rjdnaduckheq" path="res://assets/button_label.tres" id="7_8f6dl"]
 [ext_resource type="FontFile" uid="uid://c74mumolj3qai" path="res://assets/PressStart2P.ttf" id="8_dytvi"]
+[ext_resource type="LabelSettings" uid="uid://cgefk3043q2w3" path="res://assets/title_label.tres" id="8_i52f4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_obhl3"]
 font = ExtResource("1_l73e8")
@@ -25,15 +27,9 @@ shadow_size = 0
 shadow_color = Color(1, 1, 1, 1)
 shadow_offset = Vector2(0, 0)
 
-[sub_resource type="LabelSettings" id="LabelSettings_r6fga"]
+[sub_resource type="LabelSettings" id="LabelSettings_iprid"]
 font = ExtResource("1_l73e8")
 font_size = 20
-
-[sub_resource type="LabelSettings" id="LabelSettings_125sm"]
-font = ExtResource("1_l73e8")
-font_size = 60
-outline_size = 20
-outline_color = Color(0, 0, 0, 1)
 
 [node name="MainMenu" type="Node2D"]
 script = ExtResource("1_2ahu4")
@@ -42,7 +38,6 @@ script = ExtResource("1_2ahu4")
 layer = -1
 
 [node name="ColorRect" type="ColorRect" parent="Background"]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -112,19 +107,44 @@ horizontal_alignment = 1
 vertical_alignment = 2
 
 [node name="CreditsButton" type="TextureButton" parent="UI"]
+layout_mode = 0
 offset_left = 24.0
 offset_top = 946.0
 offset_right = 223.0
 offset_bottom = 976.0
 
 [node name="Label" type="Label" parent="UI/CreditsButton"]
+texture_filter = 1
 layout_mode = 0
 offset_top = 22.0
 offset_right = 130.0
 offset_bottom = 45.0
 text = "< Credits
 "
-label_settings = SubResource("LabelSettings_r6fga")
+label_settings = ExtResource("7_8f6dl")
+
+[node name="InstructionsButton" type="TextureButton" parent="UI"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -253.0
+offset_top = -58.0
+offset_right = -33.0
+offset_bottom = -29.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="UI/InstructionsButton"]
+texture_filter = 1
+layout_mode = 0
+offset_top = 24.0
+offset_right = 223.0
+offset_bottom = 29.0
+text = "< How to Play"
+label_settings = SubResource("LabelSettings_iprid")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("6_n00an")
@@ -186,7 +206,7 @@ offset_right = 218.0
 offset_bottom = 326.0
 grow_horizontal = 2
 text = "CREDITS"
-label_settings = SubResource("LabelSettings_125sm")
+label_settings = ExtResource("8_i52f4")
 horizontal_alignment = 1
 vertical_alignment = 2
 
@@ -208,6 +228,8 @@ theme_override_fonts/normal_font = ExtResource("8_dytvi")
 bbcode_enabled = true
 
 [node name="MainMenuReturn" type="TextureButton" parent="Credits"]
+texture_filter = 1
+layout_mode = 0
 offset_left = 24.0
 offset_top = 946.0
 offset_right = 347.0
@@ -220,12 +242,68 @@ offset_right = 130.0
 offset_bottom = 45.0
 text = "< Back to Main Menu
 "
-label_settings = SubResource("LabelSettings_r6fga")
+label_settings = ExtResource("7_8f6dl")
+
+[node name="Instructions" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1359.0
+offset_bottom = 1002.0
+
+[node name="InstructionText" type="Control" parent="Instructions"]
+anchors_preset = 0
+offset_right = 1362.0
+offset_bottom = 998.0
+
+[node name="Label" type="Label" parent="Instructions/InstructionText"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -341.5
+offset_top = -244.0
+offset_right = 341.5
+offset_bottom = -174.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "HOW TO PLAY"
+label_settings = ExtResource("8_i52f4")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Instructions/InstructionText"]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="MainMenuReturn" type="TextureButton" parent="Instructions"]
+texture_filter = 1
+offset_left = 24.0
+offset_top = 946.0
+offset_right = 347.0
+offset_bottom = 976.0
+
+[node name="Label" type="Label" parent="Instructions/MainMenuReturn"]
+layout_mode = 0
+offset_top = 22.0
+offset_right = 130.0
+offset_bottom = 45.0
+text = "< Back to Main Menu
+"
+label_settings = ExtResource("7_8f6dl")
 
 [connection signal="pressed" from="UI/PlayButton" to="UI/PlayButton" method="_on_pressed"]
 [connection signal="mouse_entered" from="UI/CreditsButton" to="." method="_on_credits_button_mouse_entered"]
 [connection signal="mouse_exited" from="UI/CreditsButton" to="." method="_on_credits_button_mouse_exited"]
 [connection signal="pressed" from="UI/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="mouse_entered" from="UI/InstructionsButton" to="." method="_on_instructions_button_mouse_entered"]
+[connection signal="mouse_exited" from="UI/InstructionsButton" to="." method="_on_instructions_button_mouse_exited"]
+[connection signal="pressed" from="UI/InstructionsButton" to="." method="_on_instructions_button_pressed"]
 [connection signal="mouse_entered" from="Credits/MainMenuReturn" to="." method="_on_main_menu_return_mouse_entered"]
 [connection signal="mouse_exited" from="Credits/MainMenuReturn" to="." method="_on_main_menu_return_mouse_exited"]
 [connection signal="pressed" from="Credits/MainMenuReturn" to="." method="_on_main_menu_return_pressed"]
+[connection signal="mouse_entered" from="Instructions/MainMenuReturn" to="." method="_on_main_menu_return_mouse_entered"]
+[connection signal="mouse_exited" from="Instructions/MainMenuReturn" to="." method="_on_main_menu_return_mouse_exited"]
+[connection signal="pressed" from="Instructions/MainMenuReturn" to="." method="_on_main_menu_return_pressed"]

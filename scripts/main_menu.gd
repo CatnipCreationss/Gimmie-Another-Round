@@ -42,8 +42,10 @@ func _on_main_menu_return_pressed() -> void:
 	get_tree().current_scene.get_node("Graphics").show()
 	get_tree().current_scene.get_node("UI").show()
 	
-	# Hide credits elements
+	# Hide credits elements (or instructions)
 	get_tree().current_scene.get_node("Credits").hide()
+	get_tree().current_scene.get_node("BackBoard").hide()
+	get_tree().current_scene.get_node("Instructions").hide()
 	get_tree().current_scene.get_node("BackBoard").hide()
 	
 	
@@ -53,6 +55,25 @@ func _on_main_menu_return_mouse_entered() -> void:
 
 func _on_main_menu_return_mouse_exited() -> void:
 	_exit_label($Credits/MainMenuReturn/Label)
+	
+	
+func _on_instructions_button_pressed() -> void:
+	# Hide mainscreen elements
+	get_tree().current_scene.get_node("Graphics").hide()
+	get_tree().current_scene.get_node("UI").hide()
+	
+	# Show instruction elements
+	get_tree().current_scene.get_node("Instructions").show()
+	get_tree().current_scene.get_node("BackBoard").show()
+	
+	
+func _on_instructions_button_mouse_entered() -> void:
+	_enter_label($UI/InstructionsButton/Label)
+
+
+func _on_instructions_button_mouse_exited() -> void:
+	_exit_label($UI/InstructionsButton/Label)
+
 
 # On mouse hover style for label buttons
 func _enter_label(lb: Label) -> void:

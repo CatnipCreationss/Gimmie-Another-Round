@@ -66,6 +66,9 @@ func _on_instructions_button_pressed() -> void:
 	get_tree().current_scene.get_node("Instructions").show()
 	get_tree().current_scene.get_node("BackBoard").show()
 	
+	# Fill the rich text label for the instructions
+	_write_instructions_text()
+	
 	
 func _on_instructions_button_mouse_entered() -> void:
 	_enter_label($UI/InstructionsButton/Label)
@@ -95,4 +98,19 @@ func _write_credits_text() -> void:
 	credit_text += "[font_size=12][color=black]Created as part of CMPT 306 at the University of Saskatchewan.[/color][/font_size]"
 	
 	credit_text = "[center]" + credit_text + "[/center]"
+	credit_text_dest.parse_bbcode(credit_text)
+
+
+func _write_instructions_text() -> void:
+	var credit_text_dest = $Instructions/InstructionText/RichTextLabel
+	var credit_text = ""
+	
+	# Build up the string
+	credit_text += "[font_size=15]STEP 1: Shoot bottles onscreen in INCREASING numerical order.[/font_size]\n"
+	credit_text += "[font_size=12][color=black]Drag and click the mouse to aim and shoot. Each bottle is labeled with a number.[/color][/font_size]\n\n\n"
+	credit_text += "[font_size=15]STEP 2: Shoot ALL the numbered bottles on screen to complete a round.[/font_size]\n"
+	credit_text += "[font_size=12][color=black]You have unlimited ammo, but be careful - you're running on the clock and missed shots deduct from your remaining time![/color][/font_size]\n\n\n"
+	credit_text += "[font_size=15]STEP 3: Complete as many rounds as possible to rack up the highest score![/font_size]\n"
+	credit_text += "[font_size=12][color=black]The difficuty gets harder the further you go. Oh, and be on the look out for special bottles![/color][/font_size]\n\n\n"
+	
 	credit_text_dest.parse_bbcode(credit_text)

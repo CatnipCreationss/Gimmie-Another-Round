@@ -7,8 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="4_v2elu"]
 [ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="5_1dh4f"]
 [ext_resource type="Script" path="res://scripts/start_play_button.gd" id="6_4ul27"]
-[ext_resource type="AudioStream" uid="uid://dmqwcld73iprl" path="res://assets/endmusic.wav" id="7_5uxte"]
 [ext_resource type="Script" path="res://scripts/label_text_button.gd" id="9_3kgf2"]
+[ext_resource type="AudioStream" uid="uid://dmw2ey6m3iilk" path="res://assets/mainmenu2.mp3" id="10_4jql0"]
 [ext_resource type="PackedScene" uid="uid://l0grraw0kyyy" path="res://scenes/mainMenu.tscn" id="10_4witt"]
 [ext_resource type="AudioStream" uid="uid://cstp7ybeqg0cm" path="res://assets/button_click.ogg" id="11_oy57u"]
 
@@ -221,8 +221,8 @@ text = "< Main Menu"
 label_settings = SubResource("LabelSettings_s3bej")
 
 [node name="BGMusicEND" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("7_5uxte")
-volume_db = -10.559
+stream = ExtResource("10_4jql0")
+volume_db = -9.0
 autoplay = true
 
 [node name="ButtonSound" type="AudioStreamPlayer2D" parent="."]

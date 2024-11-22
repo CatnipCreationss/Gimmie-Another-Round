@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://l0grraw0kyyy"]
+[gd_scene load_steps=19 format=3 uid="uid://l0grraw0kyyy"]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_2ahu4"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_l73e8"]
@@ -30,6 +30,34 @@ shadow_offset = Vector2(0, 0)
 
 [sub_resource type="LabelSettings" id="LabelSettings_iprid"]
 font = ExtResource("1_l73e8")
+font_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2mp20"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(1, 0.627451, 0, 0.784314)
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t6ovd"]
+bg_color = Color(0.0313726, 0.00784314, 0.00392157, 0.560784)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0, 0, 0, 1)
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_37up1"]
+font = ExtResource("8_dytvi")
 font_size = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_mcnfs"]
@@ -86,14 +114,20 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 1359.0
 offset_bottom = 1000.0
-metadata/_edit_lock_ = true
 
 [node name="PlayButton" type="TextureButton" parent="UI"]
-layout_mode = 0
-offset_left = 517.0
-offset_top = 599.0
-offset_right = 820.0
-offset_bottom = 752.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.5
+offset_top = 83.5
+offset_right = 151.5
+offset_bottom = 236.5
+grow_horizontal = 2
+grow_vertical = 2
 texture_normal = ExtResource("2_h7qca")
 texture_pressed = ExtResource("3_eppf4")
 texture_hover = ExtResource("3_eppf4")
@@ -103,11 +137,18 @@ script = ExtResource("2_gwqs7")
 
 [node name="Label" type="Label" parent="UI"]
 texture_filter = 1
-layout_mode = 0
-offset_left = 524.0
-offset_top = 664.0
-offset_right = 815.0
-offset_bottom = 692.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.5
+offset_top = 146.0
+offset_right = 145.5
+offset_bottom = 174.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "PLAY"
 label_settings = SubResource("LabelSettings_s2htw")
 horizontal_alignment = 1
@@ -152,6 +193,31 @@ offset_right = 223.0
 offset_bottom = 29.0
 text = "< How to Play"
 label_settings = SubResource("LabelSettings_iprid")
+
+[node name="NameField" type="LineEdit" parent="UI"]
+layout_mode = 0
+offset_left = 701.0
+offset_top = 796.0
+offset_right = 955.0
+offset_bottom = 826.0
+theme_override_colors/font_placeholder_color = Color(1, 1, 1, 0.329412)
+theme_override_fonts/font = ExtResource("8_dytvi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_2mp20")
+theme_override_styles/normal = SubResource("StyleBoxFlat_t6ovd")
+placeholder_text = "ANONYMOUSCOWBOY"
+max_length = 15
+context_menu_enabled = false
+drag_and_drop_selection_enabled = false
+caret_blink = true
+
+[node name="PlayerNameLabel" type="Label" parent="UI"]
+offset_left = 346.0
+offset_top = 777.0
+offset_right = 666.0
+offset_bottom = 846.0
+text = "ENTER YOUR NAME:"
+label_settings = SubResource("LabelSettings_37up1")
+vertical_alignment = 1
 
 [node name="BackBoard" type="CanvasLayer" parent="."]
 layer = -1
@@ -296,6 +362,7 @@ bbcode_enabled = true
 
 [node name="MainMenuReturn" type="TextureButton" parent="Instructions"]
 texture_filter = 1
+layout_mode = 0
 offset_left = 24.0
 offset_top = 946.0
 offset_right = 347.0

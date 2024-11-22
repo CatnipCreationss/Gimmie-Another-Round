@@ -89,7 +89,7 @@ func spawn_bottles(count):
 		num_bottles += 1
 		count += 1 
 	
-	if round_number % 3 == 0:
+	if round_number % 4 == 0:
 		$TimerBar.increase_difficulty() #increase time increase rate by 25% every 3 rounds
 	
 	var bonus = randi_range(0,4)
@@ -227,6 +227,9 @@ func _spawn_new_round() -> void:
 	$TimerBar.restart_timer()
 	# Restart timer
 	_clear_bullet_holes()
+	
+	if round_number % 2 == 0:
+		$BGMusic.pitch_scale += 0.025
 
 func miss_bottle(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:

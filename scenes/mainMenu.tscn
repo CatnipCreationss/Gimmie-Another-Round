@@ -247,7 +247,7 @@ offset_right = -248.5
 offset_bottom = -188.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.611765, 0.352941, 0.235294, 1)
+color = Color(0.498039, 0.278431, 0.180392, 1)
 
 [node name="Credits" type="Control" parent="."]
 visible = false

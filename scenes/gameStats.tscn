@@ -90,7 +90,7 @@ offset_right = -248.5
 offset_bottom = -267.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.611765, 0.352941, 0.235294, 1)
+color = Color(0.496918, 0.27879, 0.179279, 1)
 
 [node name="BackBoardText" type="Control" parent="."]
 layout_mode = 1

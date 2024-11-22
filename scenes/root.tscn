@@ -207,7 +207,7 @@ offset_top = -55.0
 offset_right = 130.0
 offset_bottom = 60.0
 mouse_filter = 2
-color = Color(0.611765, 0.352941, 0.235294, 1)
+color = Color(0.498039, 0.278431, 0.180392, 1)
 
 [node name="Label" type="Label" parent="Score"]
 offset_left = -135.0
@@ -237,7 +237,7 @@ offset_top = -55.0
 offset_right = 130.0
 offset_bottom = 8.0
 mouse_filter = 2
-color = Color(0.611765, 0.352941, 0.235294, 1)
+color = Color(0.498039, 0.278431, 0.180392, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="Round"]
@@ -270,7 +270,7 @@ offset_top = -55.0
 offset_right = 130.0
 offset_bottom = 8.0
 mouse_filter = 2
-color = Color(0.611765, 0.352941, 0.235294, 1)
+color = Color(0.498039, 0.278431, 0.180392, 1)
 
 [node name="Label" type="Label" parent="Streak"]
 offset_left = -126.0
@@ -350,7 +350,6 @@ vertical_alignment = 2
 
 [node name="RoundFX" type="AudioStreamPlayer2D" parent="GimmeAnotherRoundDisplay"]
 stream = ExtResource("9_afep5")
-volume_db = -70.0
 
 [node name="BGMusic" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("9_wm7dq")

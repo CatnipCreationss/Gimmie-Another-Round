@@ -37,7 +37,6 @@ var accuracy = float()
 var misses = float()
 
 
-
 func _ready():
 	var custom_cursor = load("res://assets/target.png") # Variable for the mouse image
 	var mouse = Vector2(32, 32)  # This centers the target, might wanna make it smaller.... I already shrunk it from 494x494 to 64x64 oop sorry Kate

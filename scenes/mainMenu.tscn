@@ -211,6 +211,7 @@ drag_and_drop_selection_enabled = false
 caret_blink = true
 
 [node name="PlayerNameLabel" type="Label" parent="UI"]
+layout_mode = 0
 offset_left = 346.0
 offset_top = 777.0
 offset_right = 666.0

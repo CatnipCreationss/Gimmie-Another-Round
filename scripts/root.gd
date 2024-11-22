@@ -47,6 +47,9 @@ func _ready():
 	
 	# Must reload the scene in case it was previously unloaded (in which it would have no children)
 	gameStatsScene = load("res://scenes/gameStats.tscn")
+	
+	# Test playername set
+	print("Player Name: " + Globals.player_name)
 
 
 # Organize spawn points

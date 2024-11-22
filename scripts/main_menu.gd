@@ -2,6 +2,7 @@ extends Node2D
 class_name MainMenu
 
 @onready var button_sound_player = $ButtonSound
+@onready var name_field = $UI/NameField
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -10,6 +11,14 @@ func _ready() -> void:
 	var custom_cursor = load("res://assets/target.png") # ^ or a class might work
 	var mouse = Vector2(32, 32)
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
+	
+	
+	# Restore the last used player name and populate it in the name entry box if it was set
+	if (Globals.player_name == name_field.placeholder_text):
+		name_field.text = ""
+	else:
+		name_field.text = Globals.player_name
+		
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -125,4 +134,10 @@ func _write_instructions_text() -> void:
 
 
 func _on_play_button_pressed() -> void:
+	# Set the player name to be passed to other scenes through Globals
+	if (name_field.text == ""):
+		Globals.set_player_name(name_field.placeholder_text)
+	else:
+		Globals.set_player_name(name_field.text)
+		
 	button_sound_player.play()

@@ -38,6 +38,8 @@ var max_streak = 0
 var accuracy = float()
 var misses = float()
 
+var game_start_time : float = 0.0
+var game_end_time : float = 0.0
 
 func _ready():
 	var custom_cursor = load("res://assets/target.png") # Variable for the mouse image
@@ -51,6 +53,7 @@ func _ready():
 	
 	# Test playername set
 	print("Player Name: " + Globals.player_name)
+	game_start_time = Time.get_ticks_msec()
 
 
 # Organize spawn points
@@ -295,6 +298,7 @@ func save_to_leaderboard():
 	var player_info= {
 		"Name" : Globals.player_name,
 		"Score" : final_score,
+		"Time" : (game_end_time - game_start_time)/1000, #in seconds
 		"Accuracy %" : accuracy,
 		"Total Rounds" : round_number
 	} 
@@ -307,21 +311,24 @@ func save_to_leaderboard():
 		if file.get_as_text() != "":
 			leaderboard = JSON.parse_string(file.get_as_text())
 	
-	#if player already exists, check if we have to update their score
+	#if player already exists, check if we have to update their info
 	var updated := false
-	for player in leaderboard:
-		if player["Name"] == Globals.player_name:
-			if player["Score"] < final_score:
-				player["Score"] = final_score
+	for i in range(len(leaderboard)):
+		if leaderboard[i]["Name"] == Globals.player_name:
+			if leaderboard[i]["Score"] < final_score:
+				leaderboard.remove_at(i)
+				leaderboard.insert(i,player_info)
 			updated = true
 			break
-	#if this is a new player we add it to the leaderboard
+	#if this is a new player we add it to the end of leaderboard
 	if not updated:
 		leaderboard.append(player_info)
+	
 	#sort the leaderboard by score
 	leaderboard.sort_custom(_compare_scores)
-
-	#save our pretty leaderboard
+	
+	print("\nLEADERBOARD\n",leaderboard)
+	
 	file = FileAccess.open(leaderboard_path, FileAccess.WRITE)
 	file.store_string(JSON.stringify(leaderboard))
 	file.close()
@@ -357,6 +364,7 @@ func _on_random_bottle_hit():
 	_on_bottle_bottle_hit()
 	
 func _on_timer_bar_game_over() -> void:
+	game_end_time = Time.get_ticks_msec()
 	save_to_file()
 	save_to_leaderboard()
 	print("game_over")

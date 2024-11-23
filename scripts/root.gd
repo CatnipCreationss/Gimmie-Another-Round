@@ -1,6 +1,8 @@
 extends Node2D
 
 var path := "user://game-stats.json"
+var leadearboard_path := "user://leadearboard.json"
+
 var bottlescene = preload("res://scenes/bottle.tscn")
 
 var scorescene = preload("res://scenes/score.tscn")
@@ -275,17 +277,42 @@ func save_to_file():
 	if file == null or file.get_as_text() == "":
 		game_stats["Last Game"] = current_game_stats
 		game_stats["Best Game"] = current_game_stats
-		print(game_stats)
 	else:	
 		#Otherwise save and update the dictionary
 		game_stats = JSON.parse_string(file.get_as_text())
 		game_stats["Last Game"] = current_game_stats
 		if game_stats["Best Game"]["Score"] < current_game_stats["Score"]:
 			game_stats["Best Game"] = current_game_stats
-		print(game_stats)
 	#We open the file in WRITE mode (we will overwrite)
 	file = FileAccess.open(path, FileAccess.WRITE)
 	file.store_string(JSON.stringify(game_stats))
+	file.close()
+	
+func save_to_leaderboard():
+	
+	var total_score := int($Score/Label.text)
+	var player_stats = {
+		"Score" : total_score,
+		"Accuracy %" : accuracy,
+		"Total Rounds" : round_number
+	} 
+	
+	var leadearboard = {}
+	var file = FileAccess.open(leadearboard_path, FileAccess.READ)
+
+	if file == null or file.get_as_text() == "":
+		leadearboard[Globals.player_name] = player_stats
+	else:	
+		leadearboard = JSON.parse_string(file.get_as_text())
+		#update stats only if player is not on the leaderboard or if they are but got a better score this time
+		if (Globals.player_name in leadearboard.keys() and leadearboard[Globals.player_name]["Score"] < total_score) or !(Globals.player_name in leadearboard.keys()):
+			leadearboard[Globals.player_name] = player_stats
+			
+	print(leadearboard)
+
+	#append new player
+	file = FileAccess.open(leadearboard_path, FileAccess.WRITE)
+	file.store_string(JSON.stringify(leadearboard))
 	file.close()
 	
 func _on_combo_bottle_hit():
@@ -317,6 +344,7 @@ func _on_random_bottle_hit():
 	
 func _on_timer_bar_game_over() -> void:
 	save_to_file()
+	save_to_leaderboard()
 	print("game_over")
 	print()
 	

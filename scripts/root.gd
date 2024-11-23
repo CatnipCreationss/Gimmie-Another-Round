@@ -320,12 +320,14 @@ func save_to_leaderboard():
 		leaderboard.append(player_info)
 	#sort the leaderboard by score
 	leaderboard.sort_custom(_compare_scores)
-
+	
+	print(leaderboard)
 	#save our pretty leaderboard
 	file = FileAccess.open(leaderboard_path, FileAccess.WRITE)
 	file.store_string(JSON.stringify(leaderboard))
 	file.close()
 
+#helper function to compare scores (tbt to cmpt280 <3)
 func _compare_scores(player1, player2):
 	return player1["Score"] > player2["Score"]
 	

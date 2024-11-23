@@ -1,7 +1,7 @@
 extends Node2D
 
 var path := "user://game-stats.json"
-var leadearboard_path := "user://leadearboard.json"
+var leaderboard_path := "user://leaderboard.json"
 
 var bottlescene = preload("res://scenes/bottle.tscn")
 
@@ -270,19 +270,20 @@ func save_to_file():
 		"Total Misses" : misses
 	} 
 	
-	var game_stats = {}
+	var game_stats = {
+		"Last Game" : current_game_stats,
+		"Best Game" : current_game_stats
+	}
 	
 	var file = FileAccess.open(path, FileAccess.READ)
-	#If file doesn't exist that means there's nothing to read and this is our first game.	
-	if file == null or file.get_as_text() == "":
-		game_stats["Last Game"] = current_game_stats
-		game_stats["Best Game"] = current_game_stats
-	else:	
-		#Otherwise save and update the dictionary
+	#if file exists and has data in it, read existing stats and store them in game_stats
+	if file != null and file.get_as_text() != "":
 		game_stats = JSON.parse_string(file.get_as_text())
-		game_stats["Last Game"] = current_game_stats
+		#update Best Game stats if the score is higher
 		if game_stats["Best Game"]["Score"] < current_game_stats["Score"]:
-			game_stats["Best Game"] = current_game_stats
+				game_stats["Best Game"] = current_game_stats
+		game_stats["Last Game"] = current_game_stats 
+				
 	#We open the file in WRITE mode (we will overwrite)
 	file = FileAccess.open(path, FileAccess.WRITE)
 	file.store_string(JSON.stringify(game_stats))
@@ -290,30 +291,43 @@ func save_to_file():
 	
 func save_to_leaderboard():
 	
-	var total_score := int($Score/Label.text)
-	var player_stats = {
-		"Score" : total_score,
+	var final_score := int($Score/Label.text)
+	var player_info= {
+		"Name" : Globals.player_name,
+		"Score" : final_score,
 		"Accuracy %" : accuracy,
 		"Total Rounds" : round_number
 	} 
 	
-	var leadearboard = {}
-	var file = FileAccess.open(leadearboard_path, FileAccess.READ)
+	var leaderboard = []
+	var file = FileAccess.open(leaderboard_path, FileAccess.READ)
 
-	if file == null or file.get_as_text() == "":
-		leadearboard[Globals.player_name] = player_stats
-	else:	
-		leadearboard = JSON.parse_string(file.get_as_text())
-		#update stats only if player is not on the leaderboard or if they are but got a better score this time
-		if (Globals.player_name in leadearboard.keys() and leadearboard[Globals.player_name]["Score"] < total_score) or !(Globals.player_name in leadearboard.keys()):
-			leadearboard[Globals.player_name] = player_stats
-			
-	print(leadearboard)
+	#if file exists and has data in it, read existing leaderboard
+	if file != null:
+		if file.get_as_text() != "":
+			leaderboard = JSON.parse_string(file.get_as_text())
+	
+	#if player already exists, check if we have to update their score
+	var updated := false
+	for player in leaderboard:
+		if player["Name"] == Globals.player_name:
+			if player["Score"] < final_score:
+				player["Score"] = final_score
+			updated = true
+			break
+	#if this is a new player we add it to the leaderboard
+	if not updated:
+		leaderboard.append(player_info)
+	#sort the leaderboard by score
+	leaderboard.sort_custom(_compare_scores)
 
-	#append new player
-	file = FileAccess.open(leadearboard_path, FileAccess.WRITE)
-	file.store_string(JSON.stringify(leadearboard))
+	#save our pretty leaderboard
+	file = FileAccess.open(leaderboard_path, FileAccess.WRITE)
+	file.store_string(JSON.stringify(leaderboard))
 	file.close()
+
+func _compare_scores(player1, player2):
+	return player1["Score"] > player2["Score"]
 	
 func _on_combo_bottle_hit():
 	bonus_combo = 2

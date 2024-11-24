@@ -1,16 +1,19 @@
 extends Line2D
 class_name  TimeBar
 
+
 @export var miss_value := 5000
-@export var time_decrease_constant := 80
-var red_time_decrease_constant := time_decrease_constant * 0.33
+@export var time_decrease_constant := 70
+@export var max_time_decrease_constant := 150
+
+var red_time_decrease_constant := time_decrease_constant * 0.70
 
 var min_time := points[0].x 
 var full_time := points[1].x 
 var current_time := full_time
 
 #var time_bottle_time_value := 10000
-
+var num_bottles = Globals.number_of_bottles
 var flip_timer := false
 var game_on = true
 var time_bar_color = Color("#ffa000")
@@ -62,13 +65,14 @@ func decrease_missed_bottle_time() -> void:
 	else:
 		current_time -= time_to_decrease
 
-func increase_difficulty() -> void:
-	time_decrease_constant *= 1.25
-	red_time_decrease_constant = time_decrease_constant *  0.33
+func increase_difficulty(round: int) -> void:
+	time_decrease_constant = 70 + (max_time_decrease_constant - 70) * (1 - exp(-0.1 * round))
+	red_time_decrease_constant = time_decrease_constant * 0.70
+
 
 func increase_time_time_bottle() -> void:
 	flip_timer = true
-	await get_tree().create_timer(3).timeout
+	await get_tree().create_timer(2.5).timeout
 	flip_timer = false
 		
 func stop_timer() -> void:
@@ -77,5 +81,5 @@ func stop_timer() -> void:
 func restart_timer() -> void:
 	stop_time = false
 	var game_on = true
-	var red_time_decrease_constant := time_decrease_constant * 0.33 #have to recalculate bc time_decrease_constant changes in root.gd as rounds go up
+	var red_time_decrease_constant := time_decrease_constant * 0.70 #have to recalculate bc time_decrease_constant changes in root.gd as rounds go up
 	current_time = full_time

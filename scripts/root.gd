@@ -32,7 +32,7 @@ var round_transition = false
 
 # For stats and streaks
 var clicks = float()
-var round_number = 1
+var round_number = 10
 var hit_streak = 0
 var max_streak = 0
 var accuracy = float()
@@ -147,31 +147,35 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 	bottle_instance.set("type", bottle_type)
 	
 	if bottle_type == Bottle.bottle_type.normal or bottle_type == Bottle.bottle_type.moving:
-		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit)
+		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit.bind(bottle_instance))
 		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss)
 		alivebottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.time_inc:
-		bottle_instance.connect("time_inc", _on_time_bottle_hit)
+		bottle_instance.connect("time_inc", _on_time_bottle_hit.bind(bottle_instance))
 		bonusbottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.combo:
-		bottle_instance.connect("combo", _on_combo_bottle_hit)
+		bottle_instance.connect("combo", _on_combo_bottle_hit.bind(bottle_instance))
 		bonusbottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.random:
-		bottle_instance.connect("random", _on_random_bottle_hit)
+		bottle_instance.connect("random", _on_random_bottle_hit.bind(bottle_instance))
 		bonusbottles.append(bottle_instance)
 	
 	return bottle_instance
 	
 
-func _on_bottle_bottle_hit() -> void:
+func _on_bottle_bottle_hit(bottle_obj: Bottle) -> void:
 
 	var score_to_add = $Score.update_score(hit_streak * bonus_combo) # Score Update :0
 	var score_instance = scorescene.instantiate()
 	score_instance.position = get_global_mouse_position()
 	$Tweens.add_child(score_instance)
 
-	
-	sound_controller.play_sound("break_bottle")
+	if bottle_obj.type == Bottle.bottle_type.combo:
+		print(bottle_obj.type, Bottle.bottle_type.combo)
+		sound_controller.play_sound("combo_bottle")
+	else:
+		sound_controller.play_sound("break_bottle")
+		
 	score_current_time_on_screen = 0
 	score_instance.text = "+" + str(score_to_add)
 	
@@ -190,11 +194,11 @@ func _on_bottle_bottle_hit() -> void:
 		_spawn_new_round()
 
 
-func _on_time_bottle_hit() -> void:
+func _on_time_bottle_hit(bottle) -> void:
 	$TimerBar.increase_time_time_bottle()
 	curr_bottles += 1 # neutralizes the extra bottleness
 	bonusbottles.remove_at(0)
-	_on_bottle_bottle_hit()
+	_on_bottle_bottle_hit(bottle)
 
 func _on_bottle_bottle_miss() -> void:
 	score_current_time_on_screen = 0
@@ -338,18 +342,18 @@ func save_to_leaderboard():
 func _compare_scores(player1, player2):
 	return player1["Score"] > player2["Score"]
 	
-func _on_combo_bottle_hit():
+func _on_combo_bottle_hit(bottle):
 	bonus_combo = 2
 	curr_bottles += 1 # neutralizes the extra bottleness
 	$BonusTimer.start()
 	$Score/Label.set("theme_override_colors/font_color", Color.ROYAL_BLUE)
 	bonusbottles.remove_at(0)
-	_on_bottle_bottle_hit()
+	_on_bottle_bottle_hit(bottle)
 	
 func _combo_over():
 	bonus_combo = 1
 
-func _on_random_bottle_hit():
+func _on_random_bottle_hit(bottle_obj):
 	# Shuffle the alivebottles list to create a new shooting order
 	alivebottles.shuffle()
 	
@@ -363,7 +367,7 @@ func _on_random_bottle_hit():
 	
 	curr_bottles += 1
 	bonusbottles.remove_at(0)
-	_on_bottle_bottle_hit()
+	_on_bottle_bottle_hit(bottle_obj)
 	
 func _on_timer_bar_game_over() -> void:
 	game_end_time = Time.get_ticks_msec()

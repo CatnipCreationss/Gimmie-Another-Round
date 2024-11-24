@@ -2,6 +2,7 @@ extends AudioStreamPlayer2D
 
 var bottle_break_sound = preload("res://assets/bottlepop.wav")
 var gunshot_sound = preload("res://assets/gunshot.mp3")
+var combo_bottle = preload("res://assets/bonus_bottle.mp3")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,6 +19,10 @@ func play_sound(sound_name) -> void:
 		self.play()
 	elif sound_name == "break_bottle":
 		self.stream = bottle_break_sound
+		self.pitch_scale = randf_range(0.9, 1.1)
+		self.play()
+	elif sound_name == "combo_bottle":
+		self.stream = combo_bottle
 		self.pitch_scale = randf_range(0.9, 1.1)
 		self.play()
 		

@@ -3,8 +3,8 @@ class_name  TimeBar
 
 
 @export var miss_value := 5000
-@export var time_decrease_constant := 70
-@export var max_time_decrease_constant := 150
+@export var time_decrease_constant := 80
+@export var max_time_decrease_constant := 160
 
 var red_time_decrease_constant := time_decrease_constant * 0.70
 
@@ -66,7 +66,7 @@ func decrease_missed_bottle_time() -> void:
 		current_time -= time_to_decrease
 
 func increase_difficulty(round: int) -> void:
-	time_decrease_constant = 70 + (max_time_decrease_constant - 70) * (1 - exp(-0.1 * round))
+	time_decrease_constant = 80 + (max_time_decrease_constant - 80) * (1 - exp(-0.1 * round))
 	red_time_decrease_constant = time_decrease_constant * 0.70
 
 

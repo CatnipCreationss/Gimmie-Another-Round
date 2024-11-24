@@ -1,7 +1,7 @@
 extends Control
 
-@onready var game_stats = $BackBoardText/Stats/Statistics
-@onready var best_game_stats = $BackBoardText/Stats/BestStatistics
+@onready var game_stats = $GameOver/BackBoardText/Stats/Statistics
+@onready var best_game_stats = $GameOver/BackBoardText/Stats/BestStatistics
 @onready var button_sound_player = $ButtonSound
 var game_data := "user://game-stats.json"
 
@@ -51,3 +51,44 @@ func _construct_dict_string(data_dict : Dictionary) -> String:
 # Executes when any button on this page is pressed
 func _on_button_pressed() -> void:
 	button_sound_player.play()
+
+
+func _on_leaderboard_button_mouse_entered() -> void:
+	_enter_label($GameOver/LeaderboardButton/Label)
+
+
+func _on_leaderboard_button_mouse_exited() -> void:
+		_exit_label($GameOver/LeaderboardButton/Label)
+	
+	
+# On mouse hover style for label buttons
+func _enter_label(lb: Label) -> void:
+	lb.label_settings.font_color = Color("FFA000")
+	
+# On mouse exit style for label buttons
+func _exit_label(lb: Label) -> void:
+	lb.label_settings.font_color = Color.WHITE
+
+
+func _on_leaderboard_button_pressed() -> void:
+	# Hide gamestats elements
+	get_tree().current_scene.get_node("GameOver").hide()
+	
+	# Show leaderboard elements
+	get_tree().current_scene.get_node("Leaderboard").show()
+
+func _on_return_game_stats_mouse_entered() -> void:
+		_enter_label($Leaderboard/ReturnGameStats/Label)
+
+
+func _on_return_game_stats_mouse_exited() -> void:
+	_exit_label($Leaderboard/ReturnGameStats/Label)
+
+
+func _on_return_game_stats_pressed() -> void:
+	# Hide leaderboard elements
+	get_tree().current_scene.get_node("Leaderboard").hide()
+	
+	# Show Game Over page elements
+	get_tree().current_scene.get_node("GameOver").show()
+	

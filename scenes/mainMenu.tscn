@@ -6,9 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="2_h7qca"]
 [ext_resource type="Texture2D" uid="uid://cd58qnwtksuob" path="res://assets/board-background.png" id="2_r4rlf"]
 [ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="3_eppf4"]
-[ext_resource type="LabelSettings" path="res://assets/button_label.tres" id="7_8f6dl"]
+[ext_resource type="LabelSettings" uid="uid://rjdnaduckheq" path="res://assets/button_label.tres" id="7_8f6dl"]
 [ext_resource type="FontFile" uid="uid://c74mumolj3qai" path="res://assets/PressStart2P.ttf" id="8_dytvi"]
-[ext_resource type="LabelSettings" path="res://assets/title_label.tres" id="8_i52f4"]
+[ext_resource type="LabelSettings" uid="uid://cgefk3043q2w3" path="res://assets/title_label.tres" id="8_i52f4"]
 [ext_resource type="AudioStream" uid="uid://bji1uahoi2q5o" path="res://assets/8-bit alternate track.mp3" id="10_y27q0"]
 [ext_resource type="AudioStream" uid="uid://cstp7ybeqg0cm" path="res://assets/button_click.ogg" id="11_tacvn"]
 

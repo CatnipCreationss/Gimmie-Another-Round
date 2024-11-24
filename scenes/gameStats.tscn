@@ -257,9 +257,12 @@ label_settings = ExtResource("12_edbfb")
 [node name="Statistics" type="RichTextLabel" parent="Leaderboard"]
 layout_mode = 0
 offset_left = 305.0
-offset_top = 290.0
+offset_top = 324.0
 offset_right = 1072.0
 offset_bottom = 714.0
+theme_override_constants/line_separation = 20
+theme_override_fonts/normal_font = ExtResource("3_kcrra")
+bbcode_enabled = true
 
 [node name="ReturnGameStats" type="TextureButton" parent="Leaderboard"]
 layout_mode = 0
@@ -312,8 +315,8 @@ pitch_scale = 1.4
 [connection signal="pressed" from="GameOver/PlayButton" to="GameOver/PlayButton" method="_on_pressed"]
 [connection signal="mouse_entered" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_mouse_entered"]
 [connection signal="mouse_exited" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_mouse_exited"]
-[connection signal="pressed" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_pressed"]
 [connection signal="pressed" from="Leaderboard/ReturnGameStats" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_pressed"]
 [connection signal="mouse_entered" from="MainMenuReturn" to="MainMenuReturn" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="MainMenuReturn" to="MainMenuReturn" method="_on_mouse_exited"]
 [connection signal="pressed" from="MainMenuReturn" to="." method="_on_button_pressed"]

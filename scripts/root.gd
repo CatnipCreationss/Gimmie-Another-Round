@@ -94,8 +94,8 @@ func spawn_bottles(count):
 		Globals.update_number_of_bottles(num_bottles)
 		count += 1 
 	
-	if round_number % 3 == 0:
-		$TimerBar.increase_difficulty(round_number) 
+	#if round_number % 3 == 0:
+	$TimerBar.increase_difficulty(round_number) 
 		
 	var bonus = randi_range(0,4)
 	if round_number >= 5:
@@ -147,31 +147,36 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 	bottle_instance.set("type", bottle_type)
 	
 	if bottle_type == Bottle.bottle_type.normal or bottle_type == Bottle.bottle_type.moving:
-		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit)
+		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit.bind(bottle_instance))
 		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss)
 		alivebottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.time_inc:
-		bottle_instance.connect("time_inc", _on_time_bottle_hit)
+		bottle_instance.connect("time_inc", _on_time_bottle_hit.bind(bottle_instance))
 		bonusbottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.combo:
-		bottle_instance.connect("combo", _on_combo_bottle_hit)
+		bottle_instance.connect("combo", _on_combo_bottle_hit.bind(bottle_instance))
 		bonusbottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.random:
-		bottle_instance.connect("random", _on_random_bottle_hit)
+		bottle_instance.connect("random", _on_random_bottle_hit.bind(bottle_instance))
 		bonusbottles.append(bottle_instance)
 	
 	return bottle_instance
 	
 
-func _on_bottle_bottle_hit() -> void:
+func _on_bottle_bottle_hit(bottle_obj: Bottle) -> void:
 
 	var score_to_add = $Score.update_score(hit_streak * bonus_combo) # Score Update :0
 	var score_instance = scorescene.instantiate()
 	score_instance.position = get_global_mouse_position()
 	$Tweens.add_child(score_instance)
 
-	
-	sound_controller.play_sound("break_bottle")
+	if bottle_obj.type == Bottle.bottle_type.combo:
+		sound_controller.play_sound("combo_bottle")
+	elif bottle_obj.type == Bottle.bottle_type.time_inc:
+		sound_controller.play_sound("bonus_time")
+	else:
+		sound_controller.play_sound("break_bottle")
+		
 	score_current_time_on_screen = 0
 	score_instance.text = "+" + str(score_to_add)
 	
@@ -190,11 +195,11 @@ func _on_bottle_bottle_hit() -> void:
 		_spawn_new_round()
 
 
-func _on_time_bottle_hit() -> void:
+func _on_time_bottle_hit(bottle) -> void:
 	$TimerBar.increase_time_time_bottle()
 	curr_bottles += 1 # neutralizes the extra bottleness
 	bonusbottles.remove_at(0)
-	_on_bottle_bottle_hit()
+	_on_bottle_bottle_hit(bottle)
 
 func _on_bottle_bottle_miss() -> void:
 	score_current_time_on_screen = 0
@@ -217,10 +222,10 @@ func _spawn_new_round() -> void:
 	
 	#Round Transition!!
 	stop_pos = $BGMusic.get_playback_position()
-	$GimmeAnotherRoundDisplay/RoundFX.play() 
+	$GimmeAnotherRoundDisplay/RoundFX.play_sound() 
 	$GimmeAnotherRoundDisplay.visible = true
 	$TimerBar.stop_timer()
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.8).timeout
 	$GimmeAnotherRoundDisplay.visible = false
 	
 	round_number += 1 # This being before makes the variables make more sense
@@ -338,18 +343,18 @@ func save_to_leaderboard():
 func _compare_scores(player1, player2):
 	return player1["Score"] > player2["Score"]
 	
-func _on_combo_bottle_hit():
+func _on_combo_bottle_hit(bottle):
 	bonus_combo = 2
 	curr_bottles += 1 # neutralizes the extra bottleness
 	$BonusTimer.start()
 	$Score/Label.set("theme_override_colors/font_color", Color.ROYAL_BLUE)
 	bonusbottles.remove_at(0)
-	_on_bottle_bottle_hit()
+	_on_bottle_bottle_hit(bottle)
 	
 func _combo_over():
 	bonus_combo = 1
 
-func _on_random_bottle_hit():
+func _on_random_bottle_hit(bottle_obj):
 	# Shuffle the alivebottles list to create a new shooting order
 	alivebottles.shuffle()
 	
@@ -363,9 +368,11 @@ func _on_random_bottle_hit():
 	
 	curr_bottles += 1
 	bonusbottles.remove_at(0)
-	_on_bottle_bottle_hit()
+	_on_bottle_bottle_hit(bottle_obj)
 	
 func _on_timer_bar_game_over() -> void:
+	$BGMusic.volume_db *= 1.8
+	sound_controller.play_sound("game_over")
 	game_end_time = Time.get_ticks_msec()
 	save_to_file()
 	save_to_leaderboard()
@@ -374,7 +381,7 @@ func _on_timer_bar_game_over() -> void:
 	
 	# Display Time's Up before transition to stats page
 	$TimeUpDisplay.visible = true
-	await get_tree().create_timer(3.0).timeout
+	await get_tree().create_timer(2.5).timeout
 	
 	get_tree().change_scene_to_packed(gameStatsScene)
 	

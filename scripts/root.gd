@@ -114,6 +114,7 @@ func spawn_bottles(count):
 		
 		var bottle_type = Bottle.bottle_type.normal
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
+		bottle_instance.has_health = true
 		if round_number >= 7 and randi_range(0, 4) == 0:
 			bottle_instance.is_moving = true
 		

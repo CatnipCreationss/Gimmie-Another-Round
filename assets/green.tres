@@ -1,4 +1,4 @@
 [gd_resource type="CanvasTexture" format=3 uid="uid://dt1y7v353jl4h"]
 
 [resource]
-specular_color = Color(2.09369e-06, 0.620035, 7.70092e-07, 1)
+specular_color = Color(0, 1, 0, 1)

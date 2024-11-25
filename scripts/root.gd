@@ -127,13 +127,24 @@ func spawn_bottles(count):
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
 		if round_number >= 7 and randi_range(0, 4) == 0:
 			bottle_instance.is_moving = true
-		if round_number >= 1 and randi_range(0, 4) == 0:
+		if round_number >= 10 and randi_range(0, 4) == 0:
 			bottle_instance.has_health = true
+		if round_number >= 1 and randi_range(0, 4) == 0:
+			bottle_instance.is_math = true
 
 		
 		var label = bottle_instance.get_node("Label")
 		label.text = str(i + 1)
 		bottle_instance.set("order", i + 1)
+		
+		if bottle_instance.is_math:
+			var curr_num = int(label.text)
+			if bottle_instance.order == 1:
+				label.text = str("1")
+			else:
+				var random_num = randi_range(1, int(label.text))
+				label.text = (str(curr_num-random_num) + " + " + str(random_num))
+		
 		$Bottles.add_child(bottle_instance)
 		#$Tweens.add_child(bottle_instance)
 		curr_bottles += 1

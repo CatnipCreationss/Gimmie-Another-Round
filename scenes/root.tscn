@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=16 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
 [ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
@@ -8,6 +8,7 @@
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="5_nmldb"]
 [ext_resource type="Script" path="res://scripts/timer_bar.gd" id="6_m68t7"]
 [ext_resource type="Script" path="res://scripts/sound_effects.gd" id="7_tla1y"]
+[ext_resource type="AudioStream" uid="uid://lg7n5ginchkg" path="res://assets/tickingsound.mp3" id="8_0bcjt"]
 [ext_resource type="PackedScene" uid="uid://cowloxckdpha7" path="res://scenes/bottle_wall.tscn" id="8_xgmky"]
 [ext_resource type="AudioStream" uid="uid://c65d2njranjrq" path="res://assets/gamemusic.ogg" id="9_wm7dq"]
 [ext_resource type="Script" path="res://scenes/round_fx.gd" id="11_ibyjd"]
@@ -199,6 +200,9 @@ offset_bottom = 116.0
 mouse_filter = 2
 color = Color(0.462745, 0.32549, 0.223529, 1)
 
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TimerBar"]
+stream = ExtResource("8_0bcjt")
+
 [node name="BonusTimer" type="Timer" parent="."]
 wait_time = 2.0
 
@@ -276,6 +280,8 @@ vertical_alignment = 1
 
 [node name="SoundEffects" type="AudioStreamPlayer2D" parent="."]
 stream = SubResource("AudioStream_3tmw0")
+volume_db = 0.99
+attenuation = 2.82842
 script = ExtResource("7_tla1y")
 
 [node name="BottleWalls" type="Node" parent="."]

@@ -32,7 +32,7 @@ var round_transition = false
 
 # For stats and streaks
 var clicks = float()
-var round_number = 100
+var round_number = 1
 var hit_streak = 0
 var max_streak = 0
 var accuracy = float()
@@ -171,8 +171,9 @@ func _on_bottle_bottle_hit(bottle_obj: Bottle) -> void:
 	$Tweens.add_child(score_instance)
 
 	if bottle_obj.type == Bottle.bottle_type.combo:
-		print(bottle_obj.type, Bottle.bottle_type.combo)
 		sound_controller.play_sound("combo_bottle")
+	elif bottle_obj.type == Bottle.bottle_type.time_inc:
+		sound_controller.play_sound("bonus_time")
 	else:
 		sound_controller.play_sound("break_bottle")
 		
@@ -224,7 +225,7 @@ func _spawn_new_round() -> void:
 	$GimmeAnotherRoundDisplay/RoundFX.play_sound() 
 	$GimmeAnotherRoundDisplay.visible = true
 	$TimerBar.stop_timer()
-	await get_tree().create_timer(0.5).timeout
+	await get_tree().create_timer(0.8).timeout
 	$GimmeAnotherRoundDisplay.visible = false
 	
 	round_number += 1 # This being before makes the variables make more sense

@@ -4,6 +4,7 @@ var bottle_break_sound = preload("res://assets/bottlepop.wav")
 var gunshot_sound = preload("res://assets/gunshot.mp3")
 var combo_bottle = preload("res://assets/bonus_bottle.mp3")
 var game_over = preload("res://assets/game_over.mp3")
+var bonus_time = preload("res://assets/bonus_time.mp3")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -26,6 +27,9 @@ func play_sound(sound_name) -> void:
 		self.stream = combo_bottle
 		self.pitch_scale = randf_range(0.9, 1.1)
 		self.play()
-	else:
+	elif sound_name == "bonus_time":
+		self.stream = bonus_time
+		self.play()
+	elif sound_name == "game_over":
 		self.stream = game_over
 		self.play()

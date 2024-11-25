@@ -27,7 +27,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	points[1].x = current_time
 	#default_color = time_bar_color
-	
+	play_ticking_sound()
 	if game_on:
 		if stop_time: #so it freezes during round transitions
 			current_time = current_time
@@ -54,7 +54,7 @@ func add_time(_delta: float):
 	default_color = Color.BLUE
 	if (current_time  + (_delta * red_time_decrease_constant) <= full_time):
 		current_time  += (_delta * red_time_decrease_constant)
-	
+		
 func decrease_missed_bottle_time() -> void:
 	var time_to_decrease = get_process_delta_time() * miss_value
 	
@@ -72,7 +72,7 @@ func increase_difficulty(round: int) -> void:
 
 func increase_time_time_bottle() -> void:
 	flip_timer = true
-	await get_tree().create_timer(2.5).timeout
+	await get_tree().create_timer(2).timeout
 	flip_timer = false
 		
 func stop_timer() -> void:
@@ -83,3 +83,10 @@ func restart_timer() -> void:
 	var game_on = true
 	var red_time_decrease_constant := time_decrease_constant * 0.70 #have to recalculate bc time_decrease_constant changes in root.gd as rounds go up
 	current_time = full_time
+
+func play_ticking_sound():
+	if (default_color == Color.ORANGE_RED or default_color == Color.BLUE) and !$AudioStreamPlayer2D.playing:
+		$AudioStreamPlayer2D.play()
+	elif default_color != Color.ORANGE_RED:
+		$AudioStreamPlayer2D.stop()
+	

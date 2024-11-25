@@ -11,6 +11,9 @@ var tmp = 0 # Debugging spawn locations
 var order = 0  # Sets the order on which it has to get shot
 
 var is_moving = false
+var is_math = false
+var has_health = false
+
 
 signal bottle_hit #Bottle hit signal
 signal bottle_miss #Bottle hit signal
@@ -24,6 +27,8 @@ signal random
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var health_bar = $HealthBar
+	health_bar.value = 3
 	match type:
 		bottle_type.normal:
 			bottle_sprite.play("default")

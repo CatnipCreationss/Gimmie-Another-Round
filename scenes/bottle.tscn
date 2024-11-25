@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://djlfn6bfivspd"]
+[gd_scene load_steps=10 format=3 uid="uid://djlfn6bfivspd"]
 
 [ext_resource type="Script" path="res://scripts/bottle.gd" id="1_morep"]
 [ext_resource type="Texture2D" uid="uid://be7ekkmd15n2t" path="res://assets/bottle.png" id="2_vv41a"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dv648qr7ltv82" path="res://assets/beerbottle.png" id="4_xkudn"]
 [ext_resource type="Texture2D" uid="uid://d06hy8nkfpsvh" path="res://assets/darkbottle.png" id="5_ped48"]
 [ext_resource type="Texture2D" uid="uid://bw4gytskwjx4l" path="res://assets/goodbottle.png" id="6_raxdb"]
+[ext_resource type="Texture2D" uid="uid://dt1y7v353jl4h" path="res://assets/green.tres" id="7_v4q6p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g665s"]
 size = Vector2(116, 247)
@@ -74,6 +75,21 @@ vertical_alignment = 2
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_sao3g")
 animation = &"random"
+
+[node name="HealthBar" type="TextureProgressBar" parent="."]
+offset_left = -83.0
+offset_top = -100.0
+offset_right = 83.0
+offset_bottom = -80.0
+max_value = 3.0
+value = 3.0
+nine_patch_stretch = true
+texture_under = ExtResource("7_v4q6p")
+texture_over = ExtResource("7_v4q6p")
+texture_progress = ExtResource("7_v4q6p")
+tint_under = Color(0, 0, 0, 1)
+tint_over = Color(0, 0.517593, 3.85046e-07, 1)
+tint_progress = Color(0, 0.715509, 3.85046e-07, 1)
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="input_event" from="." to="." method="_on_input_event"]

@@ -1,10 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://sm6dmse7u0ui"]
 
-[ext_resource type="FontFile" uid="uid://ct2oby4bg0xl5" path="res://assets/vertopal.com_Pixel-Western-Regular.ttf (1).ttf" id="1_hphrc"]
 [ext_resource type="Script" path="res://scripts/score_appear.gd" id="1_q20kb"]
+[ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_u0bcf"]
 
 [node name="Score" type="Label"]
 offset_right = 40.0
 offset_bottom = 23.0
-theme_override_fonts/font = ExtResource("1_hphrc")
+theme_override_fonts/font = ExtResource("1_u0bcf")
 script = ExtResource("1_q20kb")

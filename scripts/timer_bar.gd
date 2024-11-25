@@ -7,7 +7,8 @@ var red_time_decrease_constant := time_decrease_constant * 0.75
 var min_time := points[0].x 
 var full_time := points[1].x 
 var current_time := full_time
-var time_bottle_time_value := 2000
+var time_bottle_time_value := 300
+var time = 0
 var game_on = true
 var time_bar_color = default_color
 var stop_time := false
@@ -18,9 +19,11 @@ signal game_over
 #The Time Bar represents how much time the player has left and the round ends when the line reaches 0 length. (start point == end point)
 
 func _ready() -> void:
-	pass
+	var time = 0
 	
 func _process(_delta: float) -> void:
+	time += _delta
+	#print(time)
 	points[1].x = current_time
 	default_color = time_bar_color
 	
@@ -50,7 +53,7 @@ func decrease_missed_bottle_time() -> void:
 
 
 func increase_time_time_bottle() -> void:
-	var time_to_increase = get_process_delta_time() * time_bottle_time_value
+	var time_to_increase = get_process_delta_time() * time_bottle_time_value * time_decrease_constant
 	if current_time + time_to_increase >= full_time:
 		current_time = full_time
 	else:

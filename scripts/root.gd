@@ -94,13 +94,8 @@ func spawn_bottles(count):
 		Globals.update_number_of_bottles(num_bottles)
 		count += 1 
 	
-
-	if round_number % 3 == 0:
-		$TimerBar.time_decrease_constant *= 1.25 #increase time decrease rate by 25% every 3 rounds
-	
-
 	#if round_number % 3 == 0:
-	#$TimerBar.increase_difficulty(round_number) 
+	$TimerBar.increase_difficulty(round_number) 
 		
 	var bonus = randi_range(0,4)
 	if round_number >= 5:
@@ -130,12 +125,11 @@ func spawn_bottles(count):
 		
 		var bottle_type = Bottle.bottle_type.normal
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
-		
 		if round_number >= 7 and randi_range(0, 4) == 0:
 			bottle_instance.is_moving = true
-		if round_number >= 10 and randi_range(0, 4) == 0:
+		if round_number >= 1 and randi_range(0, 4) == 0:
 			bottle_instance.has_health = true
-		
+
 		
 		var label = bottle_instance.get_node("Label")
 		label.text = str(i + 1)

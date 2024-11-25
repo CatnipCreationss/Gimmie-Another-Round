@@ -12,14 +12,9 @@ var min_time := points[0].x
 var full_time := points[1].x 
 var current_time := full_time
 
-#var time_bottle_time_value := 300
-var time = 0
-
-
 #var time_bottle_time_value := 10000
 var num_bottles = Globals.number_of_bottles
 var flip_timer := false
-
 var game_on = true
 var time_bar_color = Color("#ffa000")
 var stop_time := false
@@ -27,11 +22,9 @@ var stop_time := false
 signal game_over
 
 func _ready() -> void:
-	var time = 0
+	pass
 	
 func _process(_delta: float) -> void:
-	time += _delta
-	#print(time)
 	points[1].x = current_time
 	#default_color = time_bar_color
 	play_ticking_sound()
@@ -78,17 +71,9 @@ func increase_difficulty(round: int) -> void:
 
 
 func increase_time_time_bottle() -> void:
-
-	#var time_to_increase = get_process_delta_time() * time_bottle_time_value * time_decrease_constant
-	#if current_time + time_to_increase >= full_time:
-	#	current_time = full_time
-	#else:
-	#	current_time += time_to_increase 
-
 	flip_timer = true
 	await get_tree().create_timer(2).timeout
 	flip_timer = false
-
 		
 func stop_timer() -> void:
 	stop_time = true

@@ -1,0 +1,405 @@
+[gd_scene load_steps=19 format=3 uid="uid://gd654e11ce4q"]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_2ahu4"]
+[ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_l73e8"]
+[ext_resource type="Script" path="res://scripts/start_play_button.gd" id="2_gwqs7"]
+[ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="2_h7qca"]
+[ext_resource type="Texture2D" uid="uid://cd58qnwtksuob" path="res://assets/board-background.png" id="2_r4rlf"]
+[ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="3_eppf4"]
+[ext_resource type="LabelSettings" uid="uid://rjdnaduckheq" path="res://assets/button_label.tres" id="7_8f6dl"]
+[ext_resource type="FontFile" uid="uid://c74mumolj3qai" path="res://assets/PressStart2P.ttf" id="8_dytvi"]
+[ext_resource type="LabelSettings" uid="uid://cgefk3043q2w3" path="res://assets/title_label.tres" id="8_i52f4"]
+[ext_resource type="AudioStream" uid="uid://bji1uahoi2q5o" path="res://assets/8-bit alternate track.mp3" id="10_y27q0"]
+[ext_resource type="AudioStream" uid="uid://cstp7ybeqg0cm" path="res://assets/button_click.ogg" id="11_tacvn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_obhl3"]
+font = ExtResource("1_l73e8")
+font_size = 75
+outline_size = 25
+outline_color = Color(0.0346994, 0.0130567, 0.00477797, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_s2htw"]
+font = ExtResource("1_l73e8")
+font_size = 30
+font_color = Color(0, 0, 0, 1)
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(1, 1, 1, 1)
+shadow_offset = Vector2(0, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_iprid"]
+font = ExtResource("1_l73e8")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_37up1"]
+font = ExtResource("8_dytvi")
+font_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2mp20"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(1, 0.627451, 0, 0.784314)
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t6ovd"]
+bg_color = Color(0.0313726, 0.00784314, 0.00392157, 0.560784)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0, 0, 0, 1)
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_mcnfs"]
+font = ExtResource("1_l73e8")
+font_size = 40
+outline_size = 15
+outline_color = Color(0, 0, 0, 1)
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_2ahu4")
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.239216, 0.141176, 0.0745098, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Background"]
+offset_left = -183.0
+offset_top = -21.0
+offset_right = 1558.0
+offset_bottom = 1028.0
+texture = ExtResource("2_r4rlf")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Graphics" type="Node2D" parent="."]
+
+[node name="Label" type="Label" parent="Graphics"]
+texture_filter = 1
+offset_left = -1.0
+offset_right = 1357.0
+offset_bottom = 850.0
+text = "<   GIMME   > 
+
+
+
+
+
+
+ANOTHER ROUND!"
+label_settings = SubResource("LabelSettings_obhl3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1359.0
+offset_bottom = 1000.0
+focus_mode = 2
+
+[node name="PlayButton" type="TextureButton" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -151.5
+offset_top = 83.5
+offset_right = 151.5
+offset_bottom = 236.5
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("2_h7qca")
+texture_pressed = ExtResource("3_eppf4")
+texture_hover = ExtResource("3_eppf4")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("2_gwqs7")
+
+[node name="Label" type="Label" parent="UI"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -145.5
+offset_top = 146.0
+offset_right = 145.5
+offset_bottom = 174.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "PLAY"
+label_settings = SubResource("LabelSettings_s2htw")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="CreditsButton" type="TextureButton" parent="UI"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 946.0
+offset_right = 223.0
+offset_bottom = 976.0
+
+[node name="Label" type="Label" parent="UI/CreditsButton"]
+texture_filter = 1
+layout_mode = 0
+offset_top = 22.0
+offset_right = 130.0
+offset_bottom = 45.0
+text = "< Credits
+"
+label_settings = ExtResource("7_8f6dl")
+
+[node name="InstructionsButton" type="TextureButton" parent="UI"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -253.0
+offset_top = -58.0
+offset_right = -33.0
+offset_bottom = -29.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="UI/InstructionsButton"]
+texture_filter = 1
+layout_mode = 0
+offset_top = 24.0
+offset_right = 223.0
+offset_bottom = 29.0
+text = "< How to Play"
+label_settings = SubResource("LabelSettings_iprid")
+
+[node name="PlayerNameLabel" type="Label" parent="UI"]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 777.0
+offset_right = 666.0
+offset_bottom = 846.0
+text = "ENTER YOUR NAME:"
+label_settings = SubResource("LabelSettings_37up1")
+vertical_alignment = 1
+
+[node name="NameField" type="LineEdit" parent="UI"]
+layout_mode = 0
+offset_left = 701.0
+offset_top = 796.0
+offset_right = 955.0
+offset_bottom = 826.0
+theme_override_colors/font_placeholder_color = Color(1, 1, 1, 0.329412)
+theme_override_fonts/font = ExtResource("8_dytvi")
+theme_override_styles/focus = SubResource("StyleBoxFlat_2mp20")
+theme_override_styles/normal = SubResource("StyleBoxFlat_t6ovd")
+placeholder_text = "ANONYMOUSCOWBOY"
+max_length = 15
+context_menu_enabled = false
+drag_and_drop_selection_enabled = false
+caret_blink = true
+
+[node name="BackBoard" type="CanvasLayer" parent="."]
+layer = -1
+visible = false
+
+[node name="Border" type="ColorRect" parent="BackBoard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 237.0
+offset_top = 169.5
+offset_right = -237.0
+offset_bottom = -177.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="BackBoard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 248.5
+offset_top = 180.0
+offset_right = -248.5
+offset_bottom = -188.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.498039, 0.278431, 0.180392, 1)
+
+[node name="Credits" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1360.0
+offset_bottom = 1002.0
+
+[node name="CreditsText" type="Control" parent="Credits"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Credits/CreditsText"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -217.0
+offset_top = 240.0
+offset_right = 218.0
+offset_bottom = 326.0
+grow_horizontal = 2
+text = "CREDITS"
+label_settings = ExtResource("8_i52f4")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Credits/CreditsText"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -383.0
+offset_top = -125.0
+offset_right = 383.0
+offset_bottom = 275.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_separation = 20
+theme_override_fonts/normal_font = ExtResource("8_dytvi")
+bbcode_enabled = true
+
+[node name="MainMenuReturn" type="TextureButton" parent="Credits"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 24.0
+offset_top = 946.0
+offset_right = 347.0
+offset_bottom = 976.0
+
+[node name="Label" type="Label" parent="Credits/MainMenuReturn"]
+layout_mode = 0
+offset_top = 22.0
+offset_right = 130.0
+offset_bottom = 45.0
+text = "< Back to Main Menu
+"
+label_settings = ExtResource("7_8f6dl")
+
+[node name="Instructions" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1359.0
+offset_bottom = 1002.0
+
+[node name="InstructionText" type="Control" parent="Instructions"]
+anchors_preset = 0
+offset_right = 1362.0
+offset_bottom = 998.0
+
+[node name="Label" type="Label" parent="Instructions/InstructionText"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -341.5
+offset_top = -272.0
+offset_right = 341.5
+offset_bottom = -202.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "HOW TO PLAY"
+label_settings = SubResource("LabelSettings_mcnfs")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Instructions/InstructionText"]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -384.0
+offset_top = -138.0
+offset_right = 382.0
+offset_bottom = 314.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_separation = 10
+theme_override_fonts/normal_font = ExtResource("8_dytvi")
+bbcode_enabled = true
+
+[node name="MainMenuReturn" type="TextureButton" parent="Instructions"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 24.0
+offset_top = 946.0
+offset_right = 347.0
+offset_bottom = 976.0
+
+[node name="Label" type="Label" parent="Instructions/MainMenuReturn"]
+layout_mode = 0
+offset_top = 22.0
+offset_right = 130.0
+offset_bottom = 45.0
+text = "< Back to Main Menu
+"
+label_settings = ExtResource("7_8f6dl")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_y27q0")
+volume_db = -8.0
+autoplay = true
+
+[node name="ButtonSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_tacvn")
+volume_db = 3.0
+pitch_scale = 1.4
+
+[connection signal="pressed" from="UI/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="UI/PlayButton" to="UI/PlayButton" method="_on_pressed"]
+[connection signal="mouse_entered" from="UI/CreditsButton" to="." method="_on_credits_button_mouse_entered"]
+[connection signal="mouse_exited" from="UI/CreditsButton" to="." method="_on_credits_button_mouse_exited"]
+[connection signal="pressed" from="UI/CreditsButton" to="." method="_on_credits_button_pressed"]
+[connection signal="mouse_entered" from="UI/InstructionsButton" to="." method="_on_instructions_button_mouse_entered"]
+[connection signal="mouse_exited" from="UI/InstructionsButton" to="." method="_on_instructions_button_mouse_exited"]
+[connection signal="pressed" from="UI/InstructionsButton" to="." method="_on_instructions_button_pressed"]
+[connection signal="mouse_entered" from="Credits/MainMenuReturn" to="." method="_on_main_menu_return_mouse_entered"]
+[connection signal="mouse_exited" from="Credits/MainMenuReturn" to="." method="_on_main_menu_return_mouse_exited"]
+[connection signal="pressed" from="Credits/MainMenuReturn" to="." method="_on_main_menu_return_pressed"]
+[connection signal="mouse_entered" from="Instructions/MainMenuReturn" to="." method="_on_main_menu_return_mouse_entered"]
+[connection signal="mouse_exited" from="Instructions/MainMenuReturn" to="." method="_on_main_menu_return_mouse_exited"]
+[connection signal="pressed" from="Instructions/MainMenuReturn" to="." method="_on_main_menu_return_pressed"]

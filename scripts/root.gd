@@ -221,10 +221,10 @@ func _spawn_new_round() -> void:
 	
 	#Round Transition!!
 	stop_pos = $BGMusic.get_playback_position()
-	$GimmeAnotherRoundDisplay/RoundFX.play() 
+	$GimmeAnotherRoundDisplay/RoundFX.play_sound() 
 	$GimmeAnotherRoundDisplay.visible = true
 	$TimerBar.stop_timer()
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.5).timeout
 	$GimmeAnotherRoundDisplay.visible = false
 	
 	round_number += 1 # This being before makes the variables make more sense
@@ -380,7 +380,7 @@ func _on_timer_bar_game_over() -> void:
 	
 	# Display Time's Up before transition to stats page
 	$TimeUpDisplay.visible = true
-	await get_tree().create_timer(3.0).timeout
+	await get_tree().create_timer(2.5).timeout
 	
 	get_tree().change_scene_to_packed(gameStatsScene)
 	

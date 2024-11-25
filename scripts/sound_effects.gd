@@ -26,6 +26,6 @@ func play_sound(sound_name) -> void:
 		self.stream = combo_bottle
 		self.pitch_scale = randf_range(0.9, 1.1)
 		self.play()
-	elif sound_name == "game_over":
+	else:
 		self.stream = game_over
 		self.play()

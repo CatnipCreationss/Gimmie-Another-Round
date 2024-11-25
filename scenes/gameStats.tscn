@@ -1,12 +1,21 @@
-[gd_scene load_steps=11 format=3 uid="uid://qslnskn1nyvs"]
+[gd_scene load_steps=19 format=3 uid="uid://qslnskn1nyvs"]
 
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_etnpx"]
+[ext_resource type="Texture2D" uid="uid://cd58qnwtksuob" path="res://assets/board-background.png" id="2_a0dbt"]
 [ext_resource type="Script" path="res://scripts/game_stats.gd" id="2_huoe6"]
 [ext_resource type="FontFile" uid="uid://c74mumolj3qai" path="res://assets/PressStart2P.ttf" id="3_kcrra"]
 [ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="4_v2elu"]
 [ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="5_1dh4f"]
 [ext_resource type="Script" path="res://scripts/start_play_button.gd" id="6_4ul27"]
-[ext_resource type="AudioStream" uid="uid://dmqwcld73iprl" path="res://assets/endmusic.wav" id="7_5uxte"]
+[ext_resource type="Script" path="res://scripts/label_text_button.gd" id="9_3kgf2"]
+[ext_resource type="AudioStream" uid="uid://dmw2ey6m3iilk" path="res://assets/mainmenu2.mp3" id="10_4jql0"]
+[ext_resource type="PackedScene" uid="uid://l0grraw0kyyy" path="res://scenes/mainMenu.tscn" id="10_4witt"]
+[ext_resource type="AudioStream" uid="uid://cstp7ybeqg0cm" path="res://assets/button_click.ogg" id="11_oy57u"]
+[ext_resource type="LabelSettings" path="res://assets/title_label.tres" id="12_edbfb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_opk7n"]
+font = ExtResource("1_etnpx")
+font_size = 20
 
 [sub_resource type="LabelSettings" id="LabelSettings_rrpje"]
 font = ExtResource("1_etnpx")
@@ -27,6 +36,14 @@ shadow_offset = Vector2(0, 0)
 [sub_resource type="LabelSettings" id="LabelSettings_g7g3s"]
 font = ExtResource("3_kcrra")
 
+[sub_resource type="LabelSettings" id="LabelSettings_mnuaa"]
+font = ExtResource("1_etnpx")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_s3bej"]
+font = ExtResource("1_etnpx")
+font_size = 20
+
 [node name="GameStats" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -40,13 +57,22 @@ script = ExtResource("2_huoe6")
 layer = -2
 
 [node name="ColorRect" type="ColorRect" parent="Background"]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.454902)
-metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Background"]
+offset_left = -183.0
+offset_top = -21.0
+offset_right = 1558.0
+offset_bottom = 1028.0
+texture = ExtResource("2_a0dbt")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="BackBoard" type="CanvasLayer" parent="."]
 layer = -2
@@ -73,9 +99,30 @@ offset_right = -248.5
 offset_bottom = -267.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.611765, 0.352941, 0.235294, 1)
+color = Color(0.496918, 0.27879, 0.179279, 1)
 
-[node name="BackBoardText" type="Control" parent="."]
+[node name="GameOver" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 1360.0
+offset_bottom = 1001.0
+
+[node name="LeaderboardButton" type="TextureButton" parent="GameOver"]
+layout_mode = 0
+offset_left = 1098.0
+offset_top = 945.0
+offset_right = 1330.0
+offset_bottom = 974.0
+
+[node name="Label" type="Label" parent="GameOver/LeaderboardButton"]
+texture_filter = 1
+layout_mode = 0
+offset_top = 23.0
+offset_right = 235.0
+offset_bottom = 46.0
+text = "< Leaderboard"
+label_settings = SubResource("LabelSettings_opk7n")
+
+[node name="BackBoardText" type="Control" parent="GameOver"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -88,7 +135,7 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Heading" type="Label" parent="BackBoardText"]
+[node name="Heading" type="Label" parent="GameOver/BackBoardText"]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
@@ -106,7 +153,7 @@ label_settings = SubResource("LabelSettings_rrpje")
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="Stats" type="Control" parent="BackBoardText"]
+[node name="Stats" type="Control" parent="GameOver/BackBoardText"]
 layout_mode = 1
 anchor_top = 0.277
 anchor_right = 1.022
@@ -118,7 +165,7 @@ offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Statistics" type="RichTextLabel" parent="BackBoardText/Stats"]
+[node name="Statistics" type="RichTextLabel" parent="GameOver/BackBoardText/Stats"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -133,7 +180,7 @@ theme_override_fonts/normal_font = ExtResource("3_kcrra")
 bbcode_enabled = true
 tab_size = 12
 
-[node name="BestStatistics" type="RichTextLabel" parent="BackBoardText/Stats"]
+[node name="BestStatistics" type="RichTextLabel" parent="GameOver/BackBoardText/Stats"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -148,7 +195,7 @@ theme_override_fonts/normal_font = ExtResource("3_kcrra")
 bbcode_enabled = true
 tab_size = 12
 
-[node name="PlayButton" type="TextureButton" parent="."]
+[node name="PlayButton" type="TextureButton" parent="GameOver"]
 layout_mode = 0
 offset_left = 829.0
 offset_top = 777.0
@@ -161,7 +208,7 @@ ignore_texture_size = true
 stretch_mode = 4
 script = ExtResource("6_4ul27")
 
-[node name="Gimme" type="Label" parent="."]
+[node name="Gimme" type="Label" parent="GameOver"]
 texture_filter = 1
 layout_mode = 0
 offset_left = 836.0
@@ -173,7 +220,7 @@ label_settings = SubResource("LabelSettings_tbc5m")
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="Saying" type="Label" parent="."]
+[node name="Saying" type="Label" parent="GameOver"]
 layout_mode = 0
 offset_left = 242.0
 offset_top = 777.0
@@ -186,9 +233,91 @@ How 'bout ANOTHER ROUND?"
 label_settings = SubResource("LabelSettings_g7g3s")
 vertical_alignment = 1
 
+[node name="Leaderboard" type="Control" parent="."]
+visible = false
+anchors_preset = 0
+offset_left = -3.0
+offset_top = 2.0
+offset_right = 1357.0
+offset_bottom = 1004.0
+
+[node name="Label" type="Label" parent="Leaderboard"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -379.0
+offset_top = 226.0
+offset_right = 379.0
+offset_bottom = 249.0
+grow_horizontal = 2
+text = "LEADERBOARD"
+label_settings = ExtResource("12_edbfb")
+
+[node name="Statistics" type="RichTextLabel" parent="Leaderboard"]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 324.0
+offset_right = 1072.0
+offset_bottom = 714.0
+theme_override_constants/line_separation = 20
+theme_override_fonts/normal_font = ExtResource("3_kcrra")
+bbcode_enabled = true
+
+[node name="ReturnGameStats" type="TextureButton" parent="Leaderboard"]
+layout_mode = 0
+offset_left = 868.0
+offset_top = 936.0
+offset_right = 1335.0
+offset_bottom = 976.0
+
+[node name="Label" type="Label" parent="Leaderboard/ReturnGameStats"]
+texture_filter = 1
+layout_mode = 0
+offset_left = -1.0
+offset_top = 30.0
+offset_right = 469.0
+offset_bottom = 53.0
+text = "< Return to Your Game Stats"
+label_settings = SubResource("LabelSettings_mnuaa")
+
+[node name="MainMenuReturn" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 946.0
+offset_right = 223.0
+offset_bottom = 976.0
+script = ExtResource("9_3kgf2")
+dest_scene = ExtResource("10_4witt")
+
+[node name="Label" type="Label" parent="MainMenuReturn"]
+layout_mode = 0
+offset_top = 22.0
+offset_right = 130.0
+offset_bottom = 45.0
+text = "< Main Menu"
+label_settings = SubResource("LabelSettings_s3bej")
+
 [node name="BGMusicEND" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("7_5uxte")
-volume_db = -4.0
+stream = ExtResource("10_4jql0")
+volume_db = -9.0
 autoplay = true
 
-[connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]
+[node name="ButtonSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_oy57u")
+pitch_scale = 1.4
+
+[connection signal="mouse_entered" from="GameOver/LeaderboardButton" to="." method="_on_leaderboard_button_mouse_entered"]
+[connection signal="mouse_exited" from="GameOver/LeaderboardButton" to="." method="_on_leaderboard_button_mouse_exited"]
+[connection signal="pressed" from="GameOver/LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]
+[connection signal="pressed" from="GameOver/LeaderboardButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="GameOver/PlayButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="GameOver/PlayButton" to="GameOver/PlayButton" method="_on_pressed"]
+[connection signal="mouse_entered" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_mouse_entered"]
+[connection signal="mouse_exited" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_mouse_exited"]
+[connection signal="pressed" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_pressed"]
+[connection signal="pressed" from="Leaderboard/ReturnGameStats" to="." method="_on_button_pressed"]
+[connection signal="mouse_entered" from="MainMenuReturn" to="MainMenuReturn" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="MainMenuReturn" to="MainMenuReturn" method="_on_mouse_exited"]
+[connection signal="pressed" from="MainMenuReturn" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MainMenuReturn" to="MainMenuReturn" method="_on_pressed"]

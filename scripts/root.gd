@@ -1,10 +1,12 @@
 extends Node2D
 
 var path := "user://game-stats.json"
+var leaderboard_path := "user://leaderboard.json"
+
 var bottlescene = preload("res://scenes/bottle.tscn")
 
 var scorescene = preload("res://scenes/score.tscn")
-var gameStatsScene : PackedScene
+@export var gameStatsScene : PackedScene
 
 #var bonusTimer = bonusTimer.new()
 
@@ -36,7 +38,8 @@ var max_streak = 0
 var accuracy = float()
 var misses = float()
 
-
+var game_start_time : float = 0.0
+var game_end_time : float = 0.0
 
 func _ready():
 	var custom_cursor = load("res://assets/target.png") # Variable for the mouse image
@@ -47,6 +50,10 @@ func _ready():
 	
 	# Must reload the scene in case it was previously unloaded (in which it would have no children)
 	gameStatsScene = load("res://scenes/gameStats.tscn")
+	
+	# Test playername set
+	print("Player Name: " + Globals.player_name)
+	game_start_time = Time.get_ticks_msec()
 
 
 # Organize spawn points
@@ -84,29 +91,38 @@ func spawn_bottles(count):
 	var totalspawn = leftspawn + centerspawn + rightspawn
 	if round_number % 5 == 0:
 		num_bottles += 1
+		Globals.update_number_of_bottles(num_bottles)
 		count += 1 
 	
+
 	if round_number % 3 == 0:
 		$TimerBar.time_decrease_constant *= 1.25 #increase time decrease rate by 25% every 3 rounds
 	
+
+	#if round_number % 3 == 0:
+	#$TimerBar.increase_difficulty(round_number) 
+		
 	var bonus = randi_range(0,4)
 	if round_number >= 5:
-		if bonus == 1:
+		if bonus == 1: # SPAWN RANDOM BOTTLES
 			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.random)
 			$Bottles.add_child(bottle_instance)
 			
 			var label = bottle_instance.get_node("Label")
-			label.text = str("Random")
-		elif bonus == 2:
+			#label.text = str("Random")
+			label.text = str("?")
+		elif bonus == 2: # SPAWN TIME BOTTLE
 			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.time_inc)
 			$Bottles.add_child(bottle_instance)
 			var label = bottle_instance.get_node("Label")
-			label.text = str("Time")
-		elif bonus == 3:
+			#label.text = str("Time")
+			label.text = str("?")
+		elif bonus == 3: # SPAWN COMBO BOTTLE
 			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.combo)
 			$Bottles.add_child(bottle_instance)
 			var label = bottle_instance.get_node("Label")
-			label.text = str("combo")
+			#label.text = str("combo")
+			label.text = str("?")
 	
 	for i in range(count):
 		if totalspawn.size() == 0:
@@ -139,31 +155,36 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 	bottle_instance.set("type", bottle_type)
 	
 	if bottle_type == Bottle.bottle_type.normal or bottle_type == Bottle.bottle_type.moving:
-		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit)
+		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit.bind(bottle_instance))
 		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss)
 		alivebottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.time_inc:
-		bottle_instance.connect("time_inc", _on_time_bottle_hit)
+		bottle_instance.connect("time_inc", _on_time_bottle_hit.bind(bottle_instance))
 		bonusbottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.combo:
-		bottle_instance.connect("combo", _on_combo_bottle_hit)
+		bottle_instance.connect("combo", _on_combo_bottle_hit.bind(bottle_instance))
 		bonusbottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.random:
-		bottle_instance.connect("random", _on_random_bottle_hit)
+		bottle_instance.connect("random", _on_random_bottle_hit.bind(bottle_instance))
 		bonusbottles.append(bottle_instance)
 	
 	return bottle_instance
 	
 
-func _on_bottle_bottle_hit() -> void:
+func _on_bottle_bottle_hit(bottle_obj: Bottle) -> void:
 
 	var score_to_add = $Score.update_score(hit_streak * bonus_combo) # Score Update :0
 	var score_instance = scorescene.instantiate()
 	score_instance.position = get_global_mouse_position()
 	$Tweens.add_child(score_instance)
 
-	
-	sound_controller.play_sound("break_bottle")
+	if bottle_obj.type == Bottle.bottle_type.combo:
+		sound_controller.play_sound("combo_bottle")
+	elif bottle_obj.type == Bottle.bottle_type.time_inc:
+		sound_controller.play_sound("bonus_time")
+	else:
+		sound_controller.play_sound("break_bottle")
+		
 	score_current_time_on_screen = 0
 	score_instance.text = "+" + str(score_to_add)
 	
@@ -182,11 +203,11 @@ func _on_bottle_bottle_hit() -> void:
 		_spawn_new_round()
 
 
-func _on_time_bottle_hit() -> void:
+func _on_time_bottle_hit(bottle) -> void:
 	$TimerBar.increase_time_time_bottle()
 	curr_bottles += 1 # neutralizes the extra bottleness
 	bonusbottles.remove_at(0)
-	_on_bottle_bottle_hit()
+	_on_bottle_bottle_hit(bottle)
 
 func _on_bottle_bottle_miss() -> void:
 	score_current_time_on_screen = 0
@@ -209,10 +230,10 @@ func _spawn_new_round() -> void:
 	
 	#Round Transition!!
 	stop_pos = $BGMusic.get_playback_position()
-	$GimmeAnotherRoundDisplay/RoundFX.play() 
+	$GimmeAnotherRoundDisplay/RoundFX.play_sound() 
 	$GimmeAnotherRoundDisplay.visible = true
 	$TimerBar.stop_timer()
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.8).timeout
 	$GimmeAnotherRoundDisplay.visible = false
 	
 	round_number += 1 # This being before makes the variables make more sense
@@ -224,6 +245,9 @@ func _spawn_new_round() -> void:
 	$TimerBar.restart_timer()
 	# Restart timer
 	_clear_bullet_holes()
+	
+	if round_number % 2 == 0:
+		$BGMusic.pitch_scale += 0.025
 
 func miss_bottle(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
@@ -263,38 +287,82 @@ func save_to_file():
 		"Total Misses" : misses
 	} 
 	
-	var game_stats = {}
+	var game_stats = {
+		"Last Game" : current_game_stats,
+		"Best Game" : current_game_stats
+	}
 	
 	var file = FileAccess.open(path, FileAccess.READ)
-	#If file doesn't exist that means there's nothing to read and this is our first game.	
-	if file == null or file.get_as_text() == "":
-		game_stats["Last Game"] = current_game_stats
-		game_stats["Best Game"] = current_game_stats
-		print(game_stats)
-	else:	
-		#Otherwise save and update the dictionary
+	#if file exists and has data in it, read existing stats and store them in game_stats
+	if file != null and file.get_as_text() != "":
 		game_stats = JSON.parse_string(file.get_as_text())
-		game_stats["Last Game"] = current_game_stats
+		#update Best Game stats if the score is higher
 		if game_stats["Best Game"]["Score"] < current_game_stats["Score"]:
-			game_stats["Best Game"] = current_game_stats
-		print(game_stats)
+				game_stats["Best Game"] = current_game_stats
+		game_stats["Last Game"] = current_game_stats 
+				
 	#We open the file in WRITE mode (we will overwrite)
 	file = FileAccess.open(path, FileAccess.WRITE)
 	file.store_string(JSON.stringify(game_stats))
 	file.close()
 	
-func _on_combo_bottle_hit():
+func save_to_leaderboard():
+	
+	var final_score := int($Score/Label.text)
+	var player_info= {
+		"Name" : Globals.player_name,
+		"Score" : final_score,
+		"Time" : (game_end_time - game_start_time)/1000, #in seconds
+		"Accuracy %" : accuracy,
+		"Total Rounds" : round_number
+	} 
+	
+	var leaderboard = []
+	var file = FileAccess.open(leaderboard_path, FileAccess.READ)
+
+	#if file exists and has data in it, read existing leaderboard
+	if file != null:
+		if file.get_as_text() != "":
+			leaderboard = JSON.parse_string(file.get_as_text())
+	
+	#if player already exists, check if we have to update their info
+	var updated := false
+	for i in range(len(leaderboard)):
+		if leaderboard[i]["Name"] == Globals.player_name:
+			if leaderboard[i]["Score"] < final_score:
+				leaderboard.remove_at(i)
+				leaderboard.insert(i,player_info)
+			updated = true
+			break
+	#if this is a new player we add it to the end of leaderboard
+	if not updated:
+		leaderboard.append(player_info)
+	
+	#sort the leaderboard by score
+	leaderboard.sort_custom(_compare_scores)
+	
+	print("\nLEADERBOARD\n",leaderboard)
+	
+	file = FileAccess.open(leaderboard_path, FileAccess.WRITE)
+	file.store_string(JSON.stringify(leaderboard))
+	file.close()
+
+#helper function to compare scores (tbt to cmpt280 <3)
+func _compare_scores(player1, player2):
+	return player1["Score"] > player2["Score"]
+	
+func _on_combo_bottle_hit(bottle):
 	bonus_combo = 2
 	curr_bottles += 1 # neutralizes the extra bottleness
 	$BonusTimer.start()
 	$Score/Label.set("theme_override_colors/font_color", Color.ROYAL_BLUE)
 	bonusbottles.remove_at(0)
-	_on_bottle_bottle_hit()
+	_on_bottle_bottle_hit(bottle)
 	
 func _combo_over():
 	bonus_combo = 1
 
-func _on_random_bottle_hit():
+func _on_random_bottle_hit(bottle_obj):
 	# Shuffle the alivebottles list to create a new shooting order
 	alivebottles.shuffle()
 	
@@ -308,20 +376,23 @@ func _on_random_bottle_hit():
 	
 	curr_bottles += 1
 	bonusbottles.remove_at(0)
-	_on_bottle_bottle_hit()
+	_on_bottle_bottle_hit(bottle_obj)
 	
 func _on_timer_bar_game_over() -> void:
+	$BGMusic.volume_db *= 1.8
+	sound_controller.play_sound("game_over")
+	game_end_time = Time.get_ticks_msec()
 	save_to_file()
+	save_to_leaderboard()
 	print("game_over")
 	print()
 	
 	# Display Time's Up before transition to stats page
 	$TimeUpDisplay.visible = true
-	await get_tree().create_timer(3.0).timeout
+	await get_tree().create_timer(2.5).timeout
 	
 	get_tree().change_scene_to_packed(gameStatsScene)
 	
-
 
 func _spawn_bullet_hole() -> void: 
 	var bullethole = bullet_hole_scene.instantiate()

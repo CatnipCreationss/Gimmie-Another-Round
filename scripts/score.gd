@@ -1,5 +1,5 @@
 extends Node2D
-var bottle_amount = 5
+var bottle_amount = 5 #how many to shoot until next score multiplier increase
 var current_score := 0
 var score_value := 10 #how many points you get per bottle
 @onready var label := $Label

@@ -14,21 +14,14 @@
 [ext_resource type="Script" path="res://scenes/round_fx.gd" id="11_ibyjd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
-size = Vector2(1358, 1001)
+size = Vector2(1368, 1003)
 
 [sub_resource type="AudioStream" id="AudioStream_3tmw0"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_ndxlg"]
-font = ExtResource("5_nmldb")
-font_size = 60
-font_color = Color(0.796078, 0.133333, 0, 1)
-outline_size = 25
-outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_icqu7"]
 font = ExtResource("5_nmldb")
 font_size = 60
-font_color = Color(1, 0.627451, 0, 1)
+font_color = Color(0.701961, 0.0156863, 0.0117647, 1)
 outline_size = 25
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 0
@@ -92,10 +85,10 @@ position = Vector2(245, 616)
 [node name="right" type="Node" parent="spawnpoints"]
 
 [node name="markerR11" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(699, 458)
+position = Vector2(688, 458)
 
 [node name="markerR12" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(780, 458)
+position = Vector2(771, 458)
 
 [node name="markerR13" type="Marker2D" parent="spawnpoints/right"]
 position = Vector2(865, 458)
@@ -121,10 +114,10 @@ position = Vector2(867, 616)
 [node name="centre" type="Node" parent="spawnpoints"]
 
 [node name="markerC11" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(345, 458)
+position = Vector2(326, 458)
 
 [node name="markerC12" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(425, 458)
+position = Vector2(409, 458)
 
 [node name="markerC13" type="Marker2D" parent="spawnpoints/centre"]
 position = Vector2(503, 458)
@@ -160,6 +153,37 @@ position = Vector2(598, 616)
 
 [node name="Tweens" type="Node" parent="."]
 
+[node name="Score" type="Node2D" parent="."]
+position = Vector2(1185, 85)
+script = ExtResource("4_x5eu8")
+
+[node name="Border" type="ColorRect" parent="Score"]
+offset_left = -142.0
+offset_top = -61.0
+offset_right = 136.0
+offset_bottom = 66.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Score"]
+offset_left = -136.0
+offset_top = -55.0
+offset_right = 130.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.611765, 0.352941, 0.235294, 1)
+
+[node name="Label" type="Label" parent="Score"]
+offset_left = -126.0
+offset_top = -15.0
+offset_right = 125.0
+offset_bottom = 51.0
+theme_override_fonts/font = ExtResource("5_nmldb")
+theme_override_font_sizes/font_size = 34
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="TimerBar" type="Line2D" parent="."]
 position = Vector2(4, 24)
 points = PackedVector2Array(30, 62, 990, 62)
@@ -185,47 +209,15 @@ wait_time = 2.0
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(679, 498.5)
+position = Vector2(674, 491.5)
 shape = SubResource("RectangleShape2D_gtfxt")
-metadata/_edit_lock_ = true
 
 [node name="bottle" parent="." instance=ExtResource("2_40jd2")]
 visible = false
 position = Vector2(1106, 276)
 
-[node name="Score" type="Node2D" parent="."]
-position = Vector2(1185, 85)
-script = ExtResource("4_x5eu8")
-
-[node name="Border" type="ColorRect" parent="Score"]
-offset_left = -142.0
-offset_top = -61.0
-offset_right = 136.0
-offset_bottom = 66.0
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
-
-[node name="ColorRect" type="ColorRect" parent="Score"]
-offset_left = -136.0
-offset_top = -55.0
-offset_right = 130.0
-offset_bottom = 60.0
-mouse_filter = 2
-color = Color(0.611765, 0.352941, 0.235294, 1)
-
-[node name="Label" type="Label" parent="Score"]
-offset_left = -135.0
-offset_top = -12.0
-offset_right = 142.0
-offset_bottom = 54.0
-theme_override_fonts/font = ExtResource("5_nmldb")
-theme_override_font_sizes/font_size = 34
-text = "0"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Round" type="Node2D" parent="."]
-position = Vector2(1185, 255)
+position = Vector2(1173, 255)
 
 [node name="Border" type="ColorRect" parent="Round"]
 offset_left = -142.0
@@ -242,13 +234,12 @@ offset_right = 130.0
 offset_bottom = 8.0
 mouse_filter = 2
 color = Color(0.611765, 0.352941, 0.235294, 1)
-metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="Round"]
 offset_left = -126.0
-offset_top = -36.0
+offset_top = -37.0
 offset_right = 125.0
-offset_bottom = 21.0
+offset_bottom = 20.0
 theme_override_fonts/font = ExtResource("5_nmldb")
 theme_override_font_sizes/font_size = 30
 text = "Round 1"
@@ -258,7 +249,7 @@ vertical_alignment = 1
 [node name="BulletHoles" type="Node" parent="."]
 
 [node name="Streak" type="Node2D" parent="."]
-position = Vector2(1185, 333)
+position = Vector2(1173, 333)
 
 [node name="Border" type="ColorRect" parent="Streak"]
 offset_left = -142.0
@@ -278,9 +269,9 @@ color = Color(0.611765, 0.352941, 0.235294, 1)
 
 [node name="Label" type="Label" parent="Streak"]
 offset_left = -126.0
-offset_top = -39.0
+offset_top = -35.0
 offset_right = 125.0
-offset_bottom = 18.0
+offset_bottom = 22.0
 theme_override_fonts/font = ExtResource("5_nmldb")
 theme_override_font_sizes/font_size = 24
 text = "x0"
@@ -309,7 +300,7 @@ position = Vector2(625, 114)
 
 [node name="TimeUpDisplay" type="Control" parent="."]
 visible = false
-z_index = 4
+z_index = 2
 layout_mode = 3
 anchors_preset = 0
 offset_top = -3.0
@@ -317,19 +308,26 @@ offset_right = 1360.0
 offset_bottom = 998.0
 
 [node name="TimeUp" type="Label" parent="TimeUpDisplay"]
-layout_mode = 0
-offset_left = 430.0
-offset_top = 476.0
-offset_right = 925.0
-offset_bottom = 566.0
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -249.5
+offset_top = -32.0
+offset_right = 249.5
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "TIME'S UP!"
-label_settings = SubResource("LabelSettings_ndxlg")
-horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_icqu7")
 vertical_alignment = 2
 
 [node name="GimmeAnotherRoundDisplay" type="Control" parent="."]
 visible = false
-z_index = 4
+z_index = 2
 layout_mode = 3
 anchors_preset = 0
 offset_top = -3.0

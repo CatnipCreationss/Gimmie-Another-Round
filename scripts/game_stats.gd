@@ -1,13 +1,16 @@
 extends Control
 
-@onready var game_stats = $BackBoardText/Stats/Statistics
-@onready var best_game_stats = $BackBoardText/Stats/BestStatistics
+@onready var game_stats = $GameOver/BackBoardText/Stats/Statistics
+@onready var best_game_stats = $GameOver/BackBoardText/Stats/BestStatistics
+@onready var leaderboard = $Leaderboard/Statistics
 @onready var button_sound_player = $ButtonSound
 var game_data := "user://game-stats.json"
+var leaderboard_path := "user://leaderboard.json"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_display_stats()
+	_display_leaderboard()
 	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -48,6 +51,95 @@ func _construct_dict_string(data_dict : Dictionary) -> String:
 	
 	return "[color=black]" + r_txt + s_txt + a_txt + m_txt + c_txt + "[/color]"
 	
+# Formats the text for each player line in leaderboard from a player dictionary
+func _construct_player_string(data_dict : Dictionary) -> String:
+	var accuracy = data_dict["Accuracy %"]
+	accuracy = round(accuracy)
+	
+	var plr_name = data_dict["Name"]
+	var score = data_dict["Score"]
+	var rounds = data_dict["Total Rounds"]
+	
+	var r_txt = str(rounds)
+	var s_txt = str(score)
+	var a_txt = str(accuracy) + "%"
+	
+	# Calculate space offset between Player Name, Score, and Round Number, so these columns are aligned
+	# Must do this manually because bbcode doesn't have easy align support
+	
+	# Player name (calculate offset to align with all other player names in the table)
+	var space_offset = 15 - plr_name.length() + 1
+	var space_add = ""
+	for i in range (space_offset):
+		space_add += " "
+		
+	var player_substring = plr_name + space_add
+		
+	# Score, Round, and Accuracy stats of player (calculate offset to align them with other stats in table)	
+	var stats_string = "[color=#ffa000]" + s_txt + "[/color]" + "  RND: " + r_txt + " A: " + a_txt
+	
+	space_offset = 49 - stats_string.length()
+	space_add = ""
+	for i in range (space_offset):
+		space_add += " "
+		
+	return player_substring + "[color=black]" + space_add + stats_string + "[/color]"
+	
+	
+func _display_leaderboard() -> void:
+	# Read stored data from JSON file
+	var file_string = FileAccess.get_file_as_string(leaderboard_path)
+	var data_list = JSON.parse_string(file_string)
+				
+	for i in range(min(data_list.size(), 10)):
+		leaderboard.append_text(str(i+1) + ".  " + _construct_player_string(data_list[i]) + "\n")
+	
+	# Display missing entries if there are less than 10 entries in the dictionary
+	if (data_list.size() < 10):
+		var missing = 10 - data_list.size()
+		for i in range(missing):
+			leaderboard.append_text(str(11 - missing + i) + ".  " + "---" + "\n")
+
+	
 # Executes when any button on this page is pressed
 func _on_button_pressed() -> void:
 	button_sound_player.play()
+
+# Colour changing of label buttons
+func _on_leaderboard_button_mouse_entered() -> void:
+	_enter_label($GameOver/LeaderboardButton/Label)
+
+func _on_leaderboard_button_mouse_exited() -> void:
+	_exit_label($GameOver/LeaderboardButton/Label)
+	
+func _on_return_game_stats_mouse_entered() -> void:
+		_enter_label($Leaderboard/ReturnGameStats/Label)
+
+func _on_return_game_stats_mouse_exited() -> void:
+	_exit_label($Leaderboard/ReturnGameStats/Label)
+	
+	
+# On mouse hover style for label buttons
+func _enter_label(lb: Label) -> void:
+	lb.label_settings.font_color = Color("FFA000")
+	
+# On mouse exit style for label buttons
+func _exit_label(lb: Label) -> void:
+	lb.label_settings.font_color = Color.WHITE
+
+
+func _on_leaderboard_button_pressed() -> void:
+	# Hide gamestats elements
+	get_tree().current_scene.get_node("GameOver").hide()
+	
+	# Show leaderboard elements
+	get_tree().current_scene.get_node("Leaderboard").show()
+
+
+func _on_return_game_stats_pressed() -> void:
+	# Hide leaderboard elements
+	get_tree().current_scene.get_node("Leaderboard").hide()
+	
+	# Show gamestats page elements
+	get_tree().current_scene.get_node("GameOver").show()
+	

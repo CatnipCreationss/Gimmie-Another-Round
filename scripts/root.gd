@@ -32,7 +32,7 @@ var round_transition = false
 
 # For stats and streaks
 var clicks = float()
-var round_number = 10
+var round_number = 100
 var hit_streak = 0
 var max_streak = 0
 var accuracy = float()
@@ -94,8 +94,8 @@ func spawn_bottles(count):
 		Globals.update_number_of_bottles(num_bottles)
 		count += 1 
 	
-	if round_number % 3 == 0:
-		$TimerBar.increase_difficulty(round_number) 
+	#if round_number % 3 == 0:
+	$TimerBar.increase_difficulty(round_number) 
 		
 	var bonus = randi_range(0,4)
 	if round_number >= 5:
@@ -370,6 +370,8 @@ func _on_random_bottle_hit(bottle_obj):
 	_on_bottle_bottle_hit(bottle_obj)
 	
 func _on_timer_bar_game_over() -> void:
+	$BGMusic.volume_db *= 1.8
+	sound_controller.play_sound("game_over")
 	game_end_time = Time.get_ticks_msec()
 	save_to_file()
 	save_to_leaderboard()

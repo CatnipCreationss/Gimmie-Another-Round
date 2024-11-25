@@ -207,8 +207,10 @@ func _on_bottle_bottle_hit(bottle_obj: Bottle) -> void:
 
 func _on_time_bottle_hit(bottle) -> void:
 	var tween_instance = scorescene.instantiate()
+	tween_instance.position = get_global_mouse_position()
 	$Tweens.add_child(tween_instance)
 	tween_instance.text = str("+time")
+	
 	
 	$TimerBar.increase_time_time_bottle()
 	curr_bottles += 1 # neutralizes the extra bottleness
@@ -359,8 +361,10 @@ func _compare_scores(player1, player2):
 	
 func _on_combo_bottle_hit(bottle):
 	var tween_instance = scorescene.instantiate()
+	tween_instance.position = get_global_mouse_position()
 	$Tweens.add_child(tween_instance)
 	tween_instance.text = str("+Combo")
+	
 	bonus_combo = 2
 	curr_bottles += 1 # neutralizes the extra bottleness
 	$BonusTimer.start()
@@ -374,8 +378,9 @@ func _combo_over():
 func _on_random_bottle_hit(bottle_obj):
 	
 	var tween_instance = scorescene.instantiate()
+	tween_instance.position = get_global_mouse_position()
 	$Tweens.add_child(tween_instance)
-	tween_instance.text = str("Randomized Order!")
+	tween_instance.text = str("Randomized!")
 	
 	# Shuffle the alivebottles list to create a new shooting order
 	alivebottles.shuffle()

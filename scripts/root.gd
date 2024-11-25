@@ -139,11 +139,8 @@ func spawn_bottles(count):
 		
 		if bottle_instance.is_math:
 			var curr_num = int(label.text)
-			if bottle_instance.order == 1:
-				label.text = str("1")
-			else:
-				var random_num = randi_range(1, int(label.text))
-				label.text = (str(curr_num-random_num) + " + " + str(random_num))
+			var random_num = randi_range(1, int(label.text))
+			label.text = (str(curr_num-random_num) + " + " + str(random_num))
 		
 		$Bottles.add_child(bottle_instance)
 		#$Tweens.add_child(bottle_instance)

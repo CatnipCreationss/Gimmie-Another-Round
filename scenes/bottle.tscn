@@ -63,10 +63,10 @@ metadata/_edit_lock_ = true
 
 [node name="Label" type="Label" parent="."]
 z_index = 1
-offset_left = -190.0
-offset_top = -120.0
-offset_right = 34.0
-offset_bottom = -32.0003
+offset_left = -113.333
+offset_top = -186.667
+offset_right = 110.667
+offset_bottom = -98.667
 theme_override_fonts/font = ExtResource("3_517py")
 theme_override_font_sizes/font_size = 64
 text = "Test"

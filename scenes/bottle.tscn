@@ -1,12 +1,14 @@
-[gd_scene load_steps=10 format=3 uid="uid://djlfn6bfivspd"]
+[gd_scene load_steps=12 format=3 uid="uid://djlfn6bfivspd"]
 
 [ext_resource type="Script" path="res://scripts/bottle.gd" id="1_morep"]
 [ext_resource type="Texture2D" uid="uid://be7ekkmd15n2t" path="res://assets/bottle.png" id="2_vv41a"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="3_mfctv"]
+[ext_resource type="Texture2D" uid="uid://be3a7qu68h7fc" path="res://assets/orangebottle.png" id="4_jqu0n"]
 [ext_resource type="Texture2D" uid="uid://dv648qr7ltv82" path="res://assets/beerbottle.png" id="4_xkudn"]
 [ext_resource type="Texture2D" uid="uid://d06hy8nkfpsvh" path="res://assets/darkbottle.png" id="5_ped48"]
-[ext_resource type="Texture2D" uid="uid://bw4gytskwjx4l" path="res://assets/goodbottle.png" id="6_raxdb"]
-[ext_resource type="Texture2D" path="res://assets/green.tres" id="7_v4q6p"]
+[ext_resource type="Texture2D" uid="uid://bywekfw0j2op4" path="res://assets/greybottle.png" id="7_u2ovu"]
+[ext_resource type="Texture2D" uid="uid://dt1y7v353jl4h" path="res://assets/green.tres" id="7_v4q6p"]
+[ext_resource type="Texture2D" uid="uid://se6r4d4gcytg" path="res://assets/greenbottle.png" id="8_kp6fp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g665s"]
 size = Vector2(116, 247)
@@ -15,7 +17,7 @@ size = Vector2(116, 247)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_xkudn")
+"texture": ExtResource("4_jqu0n")
 }],
 "loop": true,
 "name": &"combo",
@@ -23,7 +25,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_vv41a")
+"texture": ExtResource("4_xkudn")
 }],
 "loop": true,
 "name": &"default",
@@ -39,7 +41,15 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("6_raxdb")
+"texture": ExtResource("7_u2ovu")
+}],
+"loop": true,
+"name": &"shrink",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_kp6fp")
 }],
 "loop": true,
 "name": &"time",
@@ -76,7 +86,7 @@ vertical_alignment = 2
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_sao3g")
-animation = &"random"
+animation = &"shrink"
 metadata/_edit_lock_ = true
 
 [node name="HealthBar" type="TextureProgressBar" parent="."]

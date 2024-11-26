@@ -94,8 +94,8 @@ func spawn_bottles(count):
 		Globals.update_number_of_bottles(num_bottles)
 		count += 1 
 	
-	if round_number % 5 == 0:
-		$TimerBar.increase_difficulty(round_number) 
+	#if round_number % 3 == 0:
+	$TimerBar.increase_difficulty(round_number) 
 		
 	var bonus = randi_range(0,4)
 	if round_number >= 5:
@@ -114,6 +114,12 @@ func spawn_bottles(count):
 			label.text = str("?")
 		elif bonus == 3: # SPAWN COMBO BOTTLE
 			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.combo)
+			$Bottles.add_child(bottle_instance)
+			var label = bottle_instance.get_node("Label")
+			#label.text = str("combo")
+			label.text = str("?")
+		elif bonus == 4: # SPAWN COMBO BOTTLE
+			var bottle_instance = create_bottle_instance(totalspawn, Bottle.bottle_type.shrink)
 			$Bottles.add_child(bottle_instance)
 			var label = bottle_instance.get_node("Label")
 			#label.text = str("combo")
@@ -156,7 +162,7 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 	bottle_instance.position = spawn_position
 	bottle_instance.set("type", bottle_type)
 	
-	if bottle_type == Bottle.bottle_type.normal or bottle_type == Bottle.bottle_type.moving:
+	if bottle_type == Bottle.bottle_type.normal:
 		bottle_instance.connect("bottle_hit", _on_bottle_bottle_hit.bind(bottle_instance))
 		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss)
 		alivebottles.append(bottle_instance)
@@ -168,6 +174,9 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 		bonusbottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.random:
 		bottle_instance.connect("random", _on_random_bottle_hit.bind(bottle_instance))
+		bonusbottles.append(bottle_instance)
+	elif bottle_type == Bottle.bottle_type.shrink:
+		bottle_instance.connect("shrink", _on_shrink_bottle_hit.bind(bottle_instance))
 		bonusbottles.append(bottle_instance)
 	
 	return bottle_instance
@@ -213,6 +222,24 @@ func _on_time_bottle_hit(bottle) -> void:
 	
 	
 	$TimerBar.increase_time_time_bottle()
+	curr_bottles += 1 # neutralizes the extra bottleness
+	bonusbottles.remove_at(0)
+	_on_bottle_bottle_hit(bottle)
+
+func _on_shrink_bottle_hit(bottle) -> void:
+	var tween_instance = scorescene.instantiate()
+	tween_instance.position = get_global_mouse_position()
+	$Tweens.add_child(tween_instance)
+	tween_instance.text = str("+time")
+	
+	for bot in alivebottles:
+		bot.scale *= .5
+		bot.position -= Vector2(0,-20)
+	for bot in bonusbottles:
+		bot.scale *= .5
+		bot.position -= Vector2(0,-20)
+	
+	
 	curr_bottles += 1 # neutralizes the extra bottleness
 	bonusbottles.remove_at(0)
 	_on_bottle_bottle_hit(bottle)

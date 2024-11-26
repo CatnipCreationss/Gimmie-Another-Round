@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=21 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
 [ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
@@ -12,6 +12,8 @@
 [ext_resource type="PackedScene" uid="uid://cowloxckdpha7" path="res://scenes/bottle_wall.tscn" id="8_xgmky"]
 [ext_resource type="AudioStream" uid="uid://c65d2njranjrq" path="res://assets/gamemusic.ogg" id="9_wm7dq"]
 [ext_resource type="Script" path="res://scenes/round_fx.gd" id="11_ibyjd"]
+[ext_resource type="Texture2D" uid="uid://bp6ov030n8uas" path="res://assets/music_on_off.png" id="13_f0oq0"]
+[ext_resource type="Script" path="res://scenes/bg_music_ui.gd" id="13_x4apr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
 size = Vector2(1368, 1003)
@@ -25,6 +27,33 @@ font_color = Color(0.701961, 0.0156863, 0.0117647, 1)
 outline_size = 25
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjg7b"]
+atlas = ExtResource("13_f0oq0")
+region = Rect2(0, 307, 369, 307)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eglye"]
+atlas = ExtResource("13_f0oq0")
+region = Rect2(0, 0, 369, 307)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kw4yt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjg7b")
+}],
+"loop": true,
+"name": &"off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eglye")
+}],
+"loop": true,
+"name": &"on",
+"speed": 5.0
+}]
 
 [node name="Root" type="Node2D"]
 script = ExtResource("1_lt8k8")
@@ -355,10 +384,30 @@ vertical_alignment = 2
 [node name="RoundFX" type="AudioStreamPlayer2D" parent="GimmeAnotherRoundDisplay"]
 script = ExtResource("11_ibyjd")
 
-[node name="BGMusic" type="AudioStreamPlayer2D" parent="."]
+[node name="BGMusicUI" type="AnimatedSprite2D" parent="."]
+position = Vector2(1253, 925)
+scale = Vector2(0.348238, 0.366449)
+sprite_frames = SubResource("SpriteFrames_kw4yt")
+animation = &"on"
+script = ExtResource("13_x4apr")
+
+[node name="BGMusic" type="AudioStreamPlayer2D" parent="BGMusicUI"]
+position = Vector2(-3598.11, -2524.22)
+scale = Vector2(2.8716, 2.72889)
 stream = ExtResource("9_wm7dq")
 volume_db = -9.38
 autoplay = true
+
+[node name="TextureButton" type="TextureButton" parent="BGMusicUI"]
+anchors_preset = -1
+anchor_left = 0.492
+anchor_top = 0.5
+anchor_right = 0.492
+anchor_bottom = 0.5
+offset_left = -336.548
+offset_top = -289.5
+offset_right = -32.548
+offset_bottom = -22.5
 
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
@@ -367,3 +416,4 @@ autoplay = true
 [connection signal="timeout" from="BonusTimer" to="BonusTimer" method="_on_timeout"]
 [connection signal="input_event" from="Area2D" to="." method="miss_bottle"]
 [connection signal="finished" from="GimmeAnotherRoundDisplay/RoundFX" to="." method="_on_round_fx_finished"]
+[connection signal="button_down" from="BGMusicUI/TextureButton" to="BGMusicUI" method="_on_texture_button_button_down"]

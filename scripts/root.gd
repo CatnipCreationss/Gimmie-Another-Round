@@ -265,7 +265,7 @@ var stop_pos := 0.0
 func _spawn_new_round() -> void:
 	
 	#Round Transition!!
-	stop_pos = $BGMusic.get_playback_position()
+	stop_pos = $BGMusicUI/BGMusic.get_playback_position()
 	$GimmeAnotherRoundDisplay/RoundFX.play_sound() 
 	$GimmeAnotherRoundDisplay.visible = true
 	$TimerBar.stop_timer()
@@ -283,7 +283,7 @@ func _spawn_new_round() -> void:
 	_clear_bullet_holes()
 	
 	if round_number % 2 == 0:
-		$BGMusic.pitch_scale += 0.025
+		$BGMusicUI/BGMusic.pitch_scale += 0.025
 
 func miss_bottle(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
@@ -426,7 +426,7 @@ func _on_random_bottle_hit(bottle_obj):
 	_on_bottle_bottle_hit(bottle_obj)
 	
 func _on_timer_bar_game_over() -> void:
-	$BGMusic.volume_db *= 1.8
+	$BGMusicUI/BGMusic.volume_db *= 1.8
 	sound_controller.play_sound("game_over")
 	game_end_time = Time.get_ticks_msec()
 	save_to_file()

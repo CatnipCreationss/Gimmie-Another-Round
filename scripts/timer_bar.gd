@@ -3,7 +3,7 @@ class_name  TimeBar
 
 
 @export var miss_value := 5000
-@export var time_decrease_constant := 80
+@export var time_decrease_constant := 70
 @export var max_time_decrease_constant := 160
 
 var red_time_decrease_constant := time_decrease_constant * 0.70
@@ -57,7 +57,6 @@ func add_time(_delta: float):
 		
 func decrease_missed_bottle_time() -> void:
 	var time_to_decrease = get_process_delta_time() * miss_value
-	
 	if current_time - time_to_decrease < min_time:
 		current_time = min_time
 		game_on = false
@@ -66,9 +65,8 @@ func decrease_missed_bottle_time() -> void:
 		current_time -= time_to_decrease
 
 func increase_difficulty(round: int) -> void:
-	time_decrease_constant = 80 + (max_time_decrease_constant - 80) * (1 - exp(-0.1 * round))
+	time_decrease_constant = 70 + (max_time_decrease_constant - 70) * (1 - exp(-0.1 * round))
 	red_time_decrease_constant = time_decrease_constant * 0.70
-
 
 func increase_time_time_bottle() -> void:
 	flip_timer = true
@@ -89,4 +87,5 @@ func play_ticking_sound():
 		$AudioStreamPlayer2D.play()
 	elif default_color != Color.ORANGE_RED:
 		$AudioStreamPlayer2D.stop()
+
 	

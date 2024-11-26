@@ -54,7 +54,7 @@ func _construct_dict_string(data_dict : Dictionary) -> String:
 # Formats the text for each player line in leaderboard from a player dictionary
 func _construct_player_string(data_dict : Dictionary) -> String:
 	var accuracy = data_dict["Accuracy %"]
-	accuracy = round(accuracy)
+	accuracy = round(accuracy * 100)
 	
 	var plr_name = data_dict["Name"]
 	var score = data_dict["Score"]

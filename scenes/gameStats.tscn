@@ -11,7 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://dmw2ey6m3iilk" path="res://assets/mainmenu2.mp3" id="10_4jql0"]
 [ext_resource type="PackedScene" uid="uid://l0grraw0kyyy" path="res://scenes/mainMenu.tscn" id="10_4witt"]
 [ext_resource type="AudioStream" uid="uid://cstp7ybeqg0cm" path="res://assets/button_click.ogg" id="11_oy57u"]
-[ext_resource type="LabelSettings" path="res://assets/title_label.tres" id="12_edbfb"]
+[ext_resource type="LabelSettings" uid="uid://cgefk3043q2w3" path="res://assets/title_label.tres" id="12_edbfb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_opk7n"]
 font = ExtResource("1_etnpx")
@@ -309,8 +309,8 @@ pitch_scale = 1.4
 
 [connection signal="mouse_entered" from="GameOver/LeaderboardButton" to="." method="_on_leaderboard_button_mouse_entered"]
 [connection signal="mouse_exited" from="GameOver/LeaderboardButton" to="." method="_on_leaderboard_button_mouse_exited"]
-[connection signal="pressed" from="GameOver/LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]
 [connection signal="pressed" from="GameOver/LeaderboardButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="GameOver/LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]
 [connection signal="pressed" from="GameOver/PlayButton" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="GameOver/PlayButton" to="GameOver/PlayButton" method="_on_pressed"]
 [connection signal="mouse_entered" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_mouse_entered"]

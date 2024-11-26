@@ -54,9 +54,10 @@ func _ready():
 	# Test playername set
 	print("Player Name: " + Globals.player_name)
 	game_start_time = Time.get_ticks_msec()
+	
 
 
-# Organize spawn points
+# Organize spawn points!
 func initialize_spawn_points():
 	leftspawn = get_spawn_markers("left", ["markerL11", "markerL12", "markerL13", "markerL21", "markerL22", "markerL23", "markerL31", "markerL32", "markerL33"])
 	centerspawn = get_spawn_markers("centre", ["markerC11", "markerC12", "markerC13", "markerC14", "markerC21", "markerC22", "markerC23", "markerC24", "markerC31", "markerC32", "markerC33", "markerC34"])

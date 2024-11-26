@@ -360,9 +360,6 @@ stream = ExtResource("9_wm7dq")
 volume_db = -9.38
 autoplay = true
 
-[node name="ShrinkTimer" type="Timer" parent="."]
-wait_time = 5.0
-
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
 [connection signal="game_over" from="TimerBar" to="." method="_on_timer_bar_game_over"]

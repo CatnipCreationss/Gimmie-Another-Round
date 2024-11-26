@@ -56,7 +56,10 @@ func _process(delta: float) -> void:
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		# Check if this is the correct bottle to shoot\
-		$HealthBar.value -= 1
+		if order == get_parent().get_parent().get("next_bottle_to_shoot") or type != bottle_type.normal:
+			$HealthBar.value -= 1
+		else:
+			emit_signal("bottle_miss")
 		#$HealthBar
 		#print(get_parent().get_parent().get("next_bottle_to_shoot"))
 		if $HealthBar.value <= 0:

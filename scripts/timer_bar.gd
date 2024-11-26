@@ -66,13 +66,17 @@ func decrease_missed_bottle_time() -> void:
 		current_time -= time_to_decrease
 
 func increase_difficulty(round: int) -> void:
-	time_decrease_constant = 80 + (max_time_decrease_constant - 80) * (1 - exp(-0.1 * round))
+
+	#time_decrease_constant = 80 + (max_time_decrease_constant - 80) * (1 - exp(-0.1 * round))
+
+	time_decrease_constant = 60 + (max_time_decrease_constant - 60) * (1 - exp(-0.003 * (round)))
+
 	red_time_decrease_constant = time_decrease_constant * 0.70
 
 
 func increase_time_time_bottle() -> void:
 	flip_timer = true
-	await get_tree().create_timer(2).timeout
+	await get_tree().create_timer(2.5).timeout
 	flip_timer = false
 		
 func stop_timer() -> void:

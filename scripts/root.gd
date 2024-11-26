@@ -94,8 +94,8 @@ func spawn_bottles(count):
 		Globals.update_number_of_bottles(num_bottles)
 		count += 1 
 	
-	#if round_number % 3 == 0:
-	$TimerBar.increase_difficulty(round_number) 
+	if round_number % 5 == 0:
+		$TimerBar.increase_difficulty(round_number) 
 		
 	var bonus = randi_range(0,4)
 	if round_number >= 5:

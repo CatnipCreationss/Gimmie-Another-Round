@@ -20,6 +20,9 @@ var bullet_hole_scene = preload("res://scenes/bullethole.tscn")
 var leftspawn = []
 var centerspawn = []
 var rightspawn = []
+var seatspawn = []
+var topspawn = []
+
 var alivebottles = []
 var bonusbottles = []
 
@@ -63,6 +66,8 @@ func initialize_spawn_points():
 	leftspawn = get_spawn_markers("left", ["markerL11", "markerL12", "markerL13", "markerL21", "markerL22", "markerL23", "markerL31", "markerL32", "markerL33"])
 	centerspawn = get_spawn_markers("centre", ["markerC11", "markerC12", "markerC13", "markerC14", "markerC21", "markerC22", "markerC23", "markerC24", "markerC31", "markerC32", "markerC33", "markerC34"])
 	rightspawn = get_spawn_markers("right", ["markerR11", "markerR12", "markerR13", "markerR21", "markerR22", "markerR23", "markerR31", "markerR32", "markerR33"])
+	seatspawn = get_spawn_markers("seats", ["markerS", "markerS1", "markerS2", "markerS3"])
+	topspawn = get_spawn_markers("top", ["markerT1", "markerT2", "markerT3", "markerT4", "markerT5", "markerT6", "markerT7", "markerT8", "markerT9", "markerT10"])
 
 func get_spawn_markers(group: String, marker_names: Array) -> Array:
 	var markers = []
@@ -91,6 +96,10 @@ func _process(_delta: float) -> void:
 
 func spawn_bottles(count):
 	var totalspawn = leftspawn + centerspawn + rightspawn
+	if round_number >= 16:
+		totalspawn += topspawn
+	if round_number >= 21:
+		totalspawn += seatspawn
 	if round_number % 5 == 0:
 		num_bottles += 1
 		Globals.update_number_of_bottles(num_bottles)
@@ -131,7 +140,7 @@ func spawn_bottles(count):
 		if totalspawn.size() == 0:
 			return -1  # Stop if no more spawn points
 		
-		var bottle_type = Bottle.bottle_type.time_inc
+		var bottle_type = Bottle.bottle_type.normal
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
 		if round_number >= 7 and randi_range(0, 4) == 0:
 			bottle_instance.is_moving = true
@@ -233,10 +242,10 @@ func _on_time_bottle_hit(bottle) -> void:
 	_on_bottle_bottle_hit(bottle)
 
 func _on_shrink_bottle_hit(bottle) -> void:
-	var tween_instance = scorescene.instantiate()
-	tween_instance.position = get_global_mouse_position()
-	$Tweens.add_child(tween_instance)
-	tween_instance.text = str("+time")
+	var announcement_instance = announcementscene.instantiate()
+	announcement_instance.position = get_global_mouse_position()
+	$Tweens.add_child(announcement_instance)
+	announcement_instance.text = str("Shrink!")
 	
 	for bot in alivebottles:
 		bot.scale *= .5
@@ -403,10 +412,10 @@ func _compare_scores(player1, player2):
 	return player1["Score"] > player2["Score"]
 	
 func _on_combo_bottle_hit(bottle):
-	var tween_instance = scorescene.instantiate()
-	tween_instance.position = get_global_mouse_position()
-	$Tweens.add_child(tween_instance)
-	tween_instance.text = str("+Combo")
+	var announcement_instance = announcementscene.instantiate()
+	announcement_instance.position = get_global_mouse_position()
+	$Tweens.add_child(announcement_instance)
+	announcement_instance.text = str("+Combo")
 	
 	bonus_combo = 2
 	curr_bottles += 1 # neutralizes the extra bottleness
@@ -420,10 +429,10 @@ func _combo_over():
 
 func _on_random_bottle_hit(bottle_obj):
 	
-	var tween_instance = scorescene.instantiate()
-	tween_instance.position = get_global_mouse_position()
-	$Tweens.add_child(tween_instance)
-	tween_instance.text = str("Randomized!")
+	var announcement_instance = announcementscene.instantiate()
+	announcement_instance.position = get_global_mouse_position()
+	$Tweens.add_child(announcement_instance)
+	announcement_instance.text = str("Randomized!")
 	
 	# Shuffle the alivebottles list to create a new shooting order
 	alivebottles.shuffle()

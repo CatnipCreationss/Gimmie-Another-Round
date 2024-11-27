@@ -11,9 +11,9 @@
 [ext_resource type="AudioStream" uid="uid://lg7n5ginchkg" path="res://assets/tickingsound.mp3" id="8_0bcjt"]
 [ext_resource type="PackedScene" uid="uid://cowloxckdpha7" path="res://scenes/bottle_wall.tscn" id="8_xgmky"]
 [ext_resource type="AudioStream" uid="uid://c65d2njranjrq" path="res://assets/gamemusic.ogg" id="9_wm7dq"]
-[ext_resource type="Script" path="res://scenes/round_fx.gd" id="11_ibyjd"]
+[ext_resource type="Script" path="res://scripts/round_fx.gd" id="11_ibyjd"]
 [ext_resource type="Texture2D" uid="uid://bp6ov030n8uas" path="res://assets/music_on_off.png" id="13_f0oq0"]
-[ext_resource type="Script" path="res://scenes/bg_music_ui.gd" id="13_x4apr"]
+[ext_resource type="Script" path="res://scripts/bg_music_ui.gd" id="13_x4apr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
 size = Vector2(1358, 1001)

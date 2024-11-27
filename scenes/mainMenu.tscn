@@ -440,6 +440,7 @@ text = "LEADERBOARD"
 label_settings = ExtResource("8_i52f4")
 
 [node name="Statistics" type="RichTextLabel" parent="Leaderboard"]
+layout_mode = 0
 offset_left = 305.0
 offset_top = 405.0
 offset_right = 1072.0
@@ -450,6 +451,7 @@ bbcode_enabled = true
 
 [node name="MainMenuReturn" type="TextureButton" parent="Leaderboard"]
 texture_filter = 1
+layout_mode = 0
 offset_left = 24.0
 offset_top = 946.0
 offset_right = 347.0

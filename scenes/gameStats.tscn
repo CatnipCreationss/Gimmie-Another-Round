@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://qslnskn1nyvs"]
+[gd_scene load_steps=21 format=3 uid="uid://qslnskn1nyvs"]
 
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_etnpx"]
 [ext_resource type="Texture2D" uid="uid://cd58qnwtksuob" path="res://assets/board-background.png" id="2_a0dbt"]
@@ -12,6 +12,16 @@
 [ext_resource type="PackedScene" uid="uid://l0grraw0kyyy" path="res://scenes/mainMenu.tscn" id="10_4witt"]
 [ext_resource type="AudioStream" uid="uid://cstp7ybeqg0cm" path="res://assets/button_click.ogg" id="11_oy57u"]
 [ext_resource type="LabelSettings" uid="uid://cgefk3043q2w3" path="res://assets/title_label.tres" id="12_edbfb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6cmmf"]
+font = ExtResource("1_etnpx")
+font_size = 210
+font_color = Color(0, 0, 0, 0.588235)
+
+[sub_resource type="LabelSettings" id="LabelSettings_011mi"]
+font = ExtResource("1_etnpx")
+font_size = 210
+font_color = Color(0, 0, 0, 0.588235)
 
 [sub_resource type="LabelSettings" id="LabelSettings_opk7n"]
 font = ExtResource("1_etnpx")
@@ -73,6 +83,26 @@ offset_bottom = 1028.0
 texture = ExtResource("2_a0dbt")
 expand_mode = 1
 stretch_mode = 4
+
+[node name="Accent1" type="Label" parent="Background"]
+offset_left = 1089.0
+offset_top = 411.0
+offset_right = 1404.0
+offset_bottom = 625.0
+rotation = -0.261799
+text = "<"
+label_settings = SubResource("LabelSettings_6cmmf")
+vertical_alignment = 2
+
+[node name="Accent 2" type="Label" parent="Background"]
+offset_left = -9.0
+offset_top = 342.0
+offset_right = 306.0
+offset_bottom = 552.0
+rotation = 0.261799
+text = ">"
+label_settings = SubResource("LabelSettings_011mi")
+vertical_alignment = 2
 
 [node name="BackBoard" type="CanvasLayer" parent="."]
 layer = -2

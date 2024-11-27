@@ -361,23 +361,33 @@ func save_to_leaderboard():
 		if file.get_as_text() != "":
 			leaderboard = JSON.parse_string(file.get_as_text())
 	
-	#if player already exists, check if we have to update their info
-	var updated := false
-	for i in range(len(leaderboard)):
-		if leaderboard[i]["Name"] == Globals.player_name:
-			if leaderboard[i]["Score"] < final_score:
-				leaderboard.remove_at(i)
-				leaderboard.insert(i,player_info)
-			updated = true
-			break
-	#if this is a new player we add it to the end of leaderboard
-	if not updated:
-		leaderboard.append(player_info)
+	# Use below code chunk instead of line 380 if want leaderboard to use UNIQUE players
+	#######################################################################
+	##if player already exists, check if we have to update their info
+	#var updated := false
+	#for i in range(len(leaderboard)):
+		#if leaderboard[i]["Name"] == Globals.player_name:
+			#if leaderboard[i]["Score"] < final_score:
+				#leaderboard.remove_at(i)
+				#leaderboard.insert(i,player_info)
+			#updated = true
+			#break
+	##if this is a new player we add it to the end of leaderboard
+	#if not updated:
+		#leaderboard.append(player_info)
+	#######################################################################
+		
+	leaderboard.append(player_info)
 	
 	#sort the leaderboard by score
 	leaderboard.sort_custom(_compare_scores)
 	
+	# Only store the top 10 names to save on memory!
+	if leaderboard.size() > 10:
+		leaderboard.remove_at(10) # remove the 11th item
+	
 	print("\nLEADERBOARD\n",leaderboard)
+	print("Leaderboard size: " + str(leaderboard.size()))
 	
 	file = FileAccess.open(leaderboard_path, FileAccess.WRITE)
 	file.store_string(JSON.stringify(leaderboard))

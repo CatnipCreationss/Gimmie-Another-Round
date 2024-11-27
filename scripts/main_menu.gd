@@ -3,6 +3,9 @@ class_name MainMenu
 
 @onready var button_sound_player = $ButtonSound
 @onready var name_field = $UI/NameField
+@onready var leaderboard = $Leaderboard/Statistics
+
+var leaderboard_path := "user://leaderboard.json"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -12,6 +15,10 @@ func _ready() -> void:
 	var mouse = Vector2(32, 32)
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
 	
+	# Populate all rich text bbcode
+	_display_leaderboard()
+	_write_credits_text()
+	_write_instructions_text()
 	
 	# Restore the last used player name and populate it in the name entry box if it was set
 	if (Globals.player_name == name_field.placeholder_text):
@@ -19,7 +26,6 @@ func _ready() -> void:
 	else:
 		name_field.text = Globals.player_name
 		
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -35,19 +41,8 @@ func _on_credits_button_pressed() -> void:
 	get_tree().current_scene.get_node("Credits").show()
 	get_tree().current_scene.get_node("BackBoard").show()
 	
-	# Fill the rich text label for the credits
-	_write_credits_text()
-	
 	button_sound_player.play()
-	
-
-func _on_credits_button_mouse_entered() -> void:
-	_enter_label($UI/CreditsButton/Label)
-
-
-func _on_credits_button_mouse_exited() -> void:
-	_exit_label($UI/CreditsButton/Label)
-	
+		
 	
 # Go to main menu	
 func _on_main_menu_return_pressed() -> void:
@@ -55,22 +50,15 @@ func _on_main_menu_return_pressed() -> void:
 	get_tree().current_scene.get_node("Graphics").show()
 	get_tree().current_scene.get_node("UI").show()
 	
-	# Hide credits elements (or instructions)
+	# Hide credits elements (or instructions/leaderboard, since uses same return button)
 	get_tree().current_scene.get_node("Credits").hide()
 	get_tree().current_scene.get_node("BackBoard").hide()
 	get_tree().current_scene.get_node("Instructions").hide()
-	get_tree().current_scene.get_node("BackBoard").hide()
+	get_tree().current_scene.get_node("Leaderboard").hide()
+
 	
 	button_sound_player.play()
-	
-	
-func _on_main_menu_return_mouse_entered() -> void:
-	_enter_label($Credits/MainMenuReturn/Label)
-
-
-func _on_main_menu_return_mouse_exited() -> void:
-	_exit_label($Credits/MainMenuReturn/Label)
-	
+		
 	
 func _on_instructions_button_pressed() -> void:
 	# Hide mainscreen elements
@@ -81,18 +69,29 @@ func _on_instructions_button_pressed() -> void:
 	get_tree().current_scene.get_node("Instructions").show()
 	get_tree().current_scene.get_node("BackBoard").show()
 	
-	# Fill the rich text label for the instructions
-	_write_instructions_text()
+	button_sound_player.play()
 	
+
+func _on_leaderboard_button_pressed() -> void:
+	# Hide mainscreen elements
+	get_tree().current_scene.get_node("Graphics").hide()
+	get_tree().current_scene.get_node("UI").hide()
+	
+	# Show instruction elements
+	get_tree().current_scene.get_node("Leaderboard").show()
+	get_tree().current_scene.get_node("BackBoard").show()
+		
 	button_sound_player.play()
 	
 	
-func _on_instructions_button_mouse_entered() -> void:
-	_enter_label($UI/InstructionsButton/Label)
-
-
-func _on_instructions_button_mouse_exited() -> void:
-	_exit_label($UI/InstructionsButton/Label)
+func _on_play_button_pressed() -> void:
+	# Set the player name to be passed to other scenes through Globals
+	if (name_field.text == ""):
+		Globals.set_player_name(name_field.placeholder_text)
+	else:
+		Globals.set_player_name(name_field.text)
+		
+	button_sound_player.play()
 
 
 # On mouse hover style for label buttons
@@ -102,8 +101,33 @@ func _enter_label(lb: Label) -> void:
 # On mouse exit style for label buttons
 func _exit_label(lb: Label) -> void:
 	lb.label_settings.font_color = Color.WHITE
+
+
+func _on_credits_button_mouse_entered() -> void:
+	_enter_label($UI/CreditsButton/Label)
+
+func _on_credits_button_mouse_exited() -> void:
+	_exit_label($UI/CreditsButton/Label)
+
+func _on_main_menu_return_mouse_entered() -> void:
+	_enter_label($Credits/MainMenuReturn/Label)
+
+func _on_main_menu_return_mouse_exited() -> void:
+	_exit_label($Credits/MainMenuReturn/Label)	
+
+func _on_instructions_button_mouse_entered() -> void:
+	_enter_label($UI/InstructionsButton/Label)
+
+func _on_instructions_button_mouse_exited() -> void:
+	_exit_label($UI/InstructionsButton/Label)
 	
-	
+func _on_leaderboard_button_mouse_entered() -> void:
+	_enter_label($UI/LeaderboardButton/Label)
+
+func _on_leaderboard_button_mouse_exited() -> void:
+	_exit_label($UI/LeaderboardButton/Label)
+
+
 func _write_credits_text() -> void:
 	var credit_text_dest = $Credits/CreditsText/RichTextLabel
 	var credit_text = ""
@@ -131,13 +155,53 @@ func _write_instructions_text() -> void:
 	credit_text += "[font_size=12][color=black]The difficuty gets harder the further you go. Oh, and be on the look out for special bottles![/color][/font_size]\n\n\n"
 	
 	credit_text_dest.parse_bbcode(credit_text)
-
-
-func _on_play_button_pressed() -> void:
-	# Set the player name to be passed to other scenes through Globals
-	if (name_field.text == ""):
-		Globals.set_player_name(name_field.placeholder_text)
-	else:
-		Globals.set_player_name(name_field.text)
+	
+	
+# Formats the text for each player line in leaderboard from a player dictionary
+func _construct_player_string(data_dict : Dictionary) -> String:
+	var accuracy = data_dict["Accuracy %"]
+	accuracy = round(accuracy * 100)
+	
+	var plr_name = data_dict["Name"]
+	var score = data_dict["Score"]
+	var rounds = data_dict["Total Rounds"]
+	
+	var r_txt = str(rounds)
+	var s_txt = str(score)
+	var a_txt = str(accuracy) + "%"
+	
+	# Calculate space offset between Player Name, Score, and Round Number, so these columns are aligned
+	# Must do this manually because bbcode doesn't have easy align support
+	
+	# Player name (calculate offset to align with all other player names in the table)
+	var space_offset = 15 - plr_name.length() + 1
+	var space_add = ""
+	for i in range (space_offset):
+		space_add += " "
 		
-	button_sound_player.play()
+	var player_substring = plr_name + space_add
+		
+	# Score, Round, and Accuracy stats of player (calculate offset to align them with other stats in table)	
+	var stats_string = "[color=#ffa000]" + s_txt + "[/color]" + "  RND: " + r_txt + " A: " + a_txt
+	
+	space_offset = 49 - stats_string.length()
+	space_add = ""
+	for i in range (space_offset):
+		space_add += " "
+		
+	return player_substring + "[color=black]" + space_add + stats_string + "[/color]"
+	
+	
+func _display_leaderboard() -> void:
+	# Read stored data from JSON file
+	var file_string = FileAccess.get_file_as_string(leaderboard_path)
+	var data_list = JSON.parse_string(file_string)
+				
+	for i in range(min(data_list.size(), 10)):
+		leaderboard.append_text(str(i+1) + ".  " + _construct_player_string(data_list[i]) + "\n")
+	
+	# Display missing entries if there are less than 10 entries in the dictionary
+	if (data_list.size() < 10):
+		var missing = 10 - data_list.size()
+		for i in range(missing):
+			leaderboard.append_text(str(11 - missing + i) + ".  " + "---" + "\n")

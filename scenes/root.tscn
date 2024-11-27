@@ -16,7 +16,7 @@
 [ext_resource type="Script" path="res://scenes/bg_music_ui.gd" id="13_x4apr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
-size = Vector2(1368, 1003)
+size = Vector2(1358, 1001)
 
 [sub_resource type="AudioStream" id="AudioStream_3tmw0"]
 
@@ -200,13 +200,13 @@ offset_top = -55.0
 offset_right = 130.0
 offset_bottom = 60.0
 mouse_filter = 2
-color = Color(0.611765, 0.352941, 0.235294, 1)
+color = Color(0.498039, 0.278431, 0.180392, 1)
 
 [node name="Label" type="Label" parent="Score"]
-offset_left = -126.0
-offset_top = -15.0
-offset_right = 125.0
-offset_bottom = 51.0
+offset_left = -137.0
+offset_top = -11.0
+offset_right = 140.0
+offset_bottom = 55.0
 theme_override_fonts/font = ExtResource("5_nmldb")
 theme_override_font_sizes/font_size = 34
 text = "0"
@@ -238,7 +238,7 @@ wait_time = 2.0
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(674, 491.5)
+position = Vector2(679, 500.5)
 shape = SubResource("RectangleShape2D_gtfxt")
 
 [node name="bottle" parent="." instance=ExtResource("2_40jd2")]
@@ -246,7 +246,7 @@ visible = false
 position = Vector2(1106, 276)
 
 [node name="Round" type="Node2D" parent="."]
-position = Vector2(1173, 255)
+position = Vector2(1186, 253)
 
 [node name="Border" type="ColorRect" parent="Round"]
 offset_left = -142.0
@@ -255,6 +255,7 @@ offset_right = 136.0
 offset_bottom = 14.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="Round"]
 offset_left = -136.0
@@ -262,7 +263,8 @@ offset_top = -55.0
 offset_right = 130.0
 offset_bottom = 8.0
 mouse_filter = 2
-color = Color(0.611765, 0.352941, 0.235294, 1)
+color = Color(0.498039, 0.278431, 0.180392, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="Round"]
 offset_left = -126.0
@@ -274,11 +276,12 @@ theme_override_font_sizes/font_size = 30
 text = "Round 1"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="BulletHoles" type="Node" parent="."]
 
 [node name="Streak" type="Node2D" parent="."]
-position = Vector2(1173, 333)
+position = Vector2(1186, 331)
 
 [node name="Border" type="ColorRect" parent="Streak"]
 offset_left = -142.0
@@ -287,6 +290,7 @@ offset_right = 136.0
 offset_bottom = 14.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="Streak"]
 offset_left = -136.0
@@ -294,18 +298,20 @@ offset_top = -55.0
 offset_right = 130.0
 offset_bottom = 8.0
 mouse_filter = 2
-color = Color(0.611765, 0.352941, 0.235294, 1)
+color = Color(0.498039, 0.278431, 0.180392, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="Streak"]
 offset_left = -126.0
-offset_top = -35.0
+offset_top = -39.0
 offset_right = 125.0
-offset_bottom = 22.0
+offset_bottom = 18.0
 theme_override_fonts/font = ExtResource("5_nmldb")
 theme_override_font_sizes/font_size = 24
 text = "x0"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="SoundEffects" type="AudioStreamPlayer2D" parent="."]
 stream = SubResource("AudioStream_3tmw0")
@@ -329,7 +335,7 @@ position = Vector2(625, 114)
 
 [node name="TimeUpDisplay" type="Control" parent="."]
 visible = false
-z_index = 2
+z_index = 4
 layout_mode = 3
 anchors_preset = 0
 offset_top = -3.0
@@ -356,7 +362,7 @@ vertical_alignment = 2
 
 [node name="GimmeAnotherRoundDisplay" type="Control" parent="."]
 visible = false
-z_index = 2
+z_index = 4
 layout_mode = 3
 anchors_preset = 0
 offset_top = -3.0

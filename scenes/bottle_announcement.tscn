@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://bi332d227phj6"]
+
+[ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_cuo2u"]
+[ext_resource type="Script" path="res://scripts/bottle_announcement.gd" id="2_ppxb0"]
+
+[node name="Score" type="Label"]
+offset_left = -20.0
+offset_top = -12.0
+offset_right = 20.0
+offset_bottom = 11.0
+theme_override_fonts/font = ExtResource("1_cuo2u")
+script = ExtResource("2_ppxb0")

@@ -6,6 +6,7 @@ var leaderboard_path := "user://leaderboard.json"
 var bottlescene = preload("res://scenes/bottle.tscn")
 
 var scorescene = preload("res://scenes/score.tscn")
+var announcementscene = preload("res://scenes/bottle_announcement.tscn")
 @export var gameStatsScene : PackedScene
 
 #var bonusTimer = bonusTimer.new()
@@ -130,7 +131,7 @@ func spawn_bottles(count):
 		if totalspawn.size() == 0:
 			return -1  # Stop if no more spawn points
 		
-		var bottle_type = Bottle.bottle_type.normal
+		var bottle_type = Bottle.bottle_type.time_inc
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
 		if round_number >= 7 and randi_range(0, 4) == 0:
 			bottle_instance.is_moving = true
@@ -216,11 +217,15 @@ func _on_bottle_bottle_hit(bottle_obj: Bottle) -> void:
 
 
 func _on_time_bottle_hit(bottle) -> void:
-	var tween_instance = scorescene.instantiate()
-	tween_instance.position = get_global_mouse_position()
-	$Tweens.add_child(tween_instance)
-	tween_instance.text = str("+time")
+	#var tween_instance = scorescene.instantiate()
+	#tween_instance.position = get_global_mouse_position()
+	#$Tweens.add_child(tween_instance)
+	#tween_instance.text = str("+time")
 	
+	var announcement_instance = announcementscene.instantiate()
+	announcement_instance.position = get_global_mouse_position()
+	$Tweens.add_child(announcement_instance)
+	announcement_instance.text = str("+time")
 	
 	$TimerBar.increase_time_time_bottle()
 	curr_bottles += 1 # neutralizes the extra bottleness

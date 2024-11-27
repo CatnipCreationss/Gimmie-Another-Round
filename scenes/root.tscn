@@ -282,7 +282,6 @@ stream = ExtResource("8_0bcjt")
 wait_time = 2.0
 
 [node name="Area2D" type="Area2D" parent="."]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(679, 500.5)

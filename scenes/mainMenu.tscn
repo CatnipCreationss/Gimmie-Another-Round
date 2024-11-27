@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://l0grraw0kyyy"]
+[gd_scene load_steps=21 format=3 uid="uid://l0grraw0kyyy"]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_2ahu4"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_l73e8"]
@@ -9,6 +9,7 @@
 [ext_resource type="LabelSettings" uid="uid://rjdnaduckheq" path="res://assets/button_label.tres" id="7_8f6dl"]
 [ext_resource type="FontFile" uid="uid://c74mumolj3qai" path="res://assets/PressStart2P.ttf" id="8_dytvi"]
 [ext_resource type="LabelSettings" uid="uid://cgefk3043q2w3" path="res://assets/title_label.tres" id="8_i52f4"]
+[ext_resource type="Texture2D" uid="uid://d0isyidkkkskc" path="res://assets/Rectangle_Backboard.png" id="9_op8qg"]
 [ext_resource type="AudioStream" uid="uid://bji1uahoi2q5o" path="res://assets/8-bit alternate track.mp3" id="10_y27q0"]
 [ext_resource type="AudioStream" uid="uid://cstp7ybeqg0cm" path="res://assets/button_click.ogg" id="11_tacvn"]
 
@@ -254,6 +255,7 @@ layer = -1
 visible = false
 
 [node name="Border" type="ColorRect" parent="BackBoard"]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -266,6 +268,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="ColorRect" type="ColorRect" parent="BackBoard"]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -276,6 +279,15 @@ offset_bottom = -188.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.498039, 0.278431, 0.180392, 1)
+
+[node name="TextureRect" type="TextureRect" parent="BackBoard"]
+offset_left = 239.0
+offset_top = 171.0
+offset_right = 1121.0
+offset_bottom = 822.0
+texture = ExtResource("9_op8qg")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="Credits" type="Control" parent="."]
 visible = false

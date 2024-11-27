@@ -1,9 +1,10 @@
-[gd_scene load_steps=21 format=3 uid="uid://qslnskn1nyvs"]
+[gd_scene load_steps=22 format=3 uid="uid://qslnskn1nyvs"]
 
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_etnpx"]
 [ext_resource type="Texture2D" uid="uid://cd58qnwtksuob" path="res://assets/board-background.png" id="2_a0dbt"]
 [ext_resource type="Script" path="res://scripts/game_stats.gd" id="2_huoe6"]
 [ext_resource type="FontFile" uid="uid://c74mumolj3qai" path="res://assets/PressStart2P.ttf" id="3_kcrra"]
+[ext_resource type="Texture2D" uid="uid://d0isyidkkkskc" path="res://assets/Rectangle_Backboard.png" id="4_k4tnd"]
 [ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="4_v2elu"]
 [ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="5_1dh4f"]
 [ext_resource type="Script" path="res://scripts/start_play_button.gd" id="6_4ul27"]
@@ -108,6 +109,7 @@ vertical_alignment = 2
 layer = -2
 
 [node name="Border" type="ColorRect" parent="BackBoard"]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -120,6 +122,7 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="ColorRect" type="ColorRect" parent="BackBoard"]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -130,6 +133,15 @@ offset_bottom = -267.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.496918, 0.27879, 0.179279, 1)
+
+[node name="TextureRect" type="TextureRect" parent="BackBoard"]
+offset_left = 239.0
+offset_top = 92.0
+offset_right = 1121.0
+offset_bottom = 743.0
+texture = ExtResource("4_k4tnd")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="GameOver" type="Control" parent="."]
 anchors_preset = 0

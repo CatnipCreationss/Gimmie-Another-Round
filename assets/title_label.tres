@@ -1,9 +1,9 @@
-[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://cgefk3043q2w3"]
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://bp0s8r1vm0v4e"]
 
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_5vo67"]
 
 [resource]
 font = ExtResource("1_5vo67")
-font_size = 60
+font_size = 46
 outline_size = 20
 outline_color = Color(0, 0, 0, 1)

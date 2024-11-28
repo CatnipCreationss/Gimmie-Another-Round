@@ -12,7 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://dmw2ey6m3iilk" path="res://assets/mainmenu2.mp3" id="10_4jql0"]
 [ext_resource type="PackedScene" uid="uid://l0grraw0kyyy" path="res://scenes/mainMenu.tscn" id="10_4witt"]
 [ext_resource type="AudioStream" uid="uid://cstp7ybeqg0cm" path="res://assets/button_click.ogg" id="11_oy57u"]
-[ext_resource type="LabelSettings" path="res://assets/title_label.tres" id="12_edbfb"]
+[ext_resource type="LabelSettings" uid="uid://bp0s8r1vm0v4e" path="res://assets/title_label.tres" id="12_edbfb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_6cmmf"]
 font = ExtResource("1_etnpx")

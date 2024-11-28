@@ -259,7 +259,27 @@ func _on_bonus_timer_timeout() -> void:
 func _combo_over():
 	bonus_combo = false
 
-
+func _on_random_bottle_hit(bottle_obj):
+	
+	var announcement_instance = announcementscene.instantiate()
+	announcement_instance.position = get_global_mouse_position()
+	$Tweens.add_child(announcement_instance)
+	announcement_instance.text = str("Randomized!")
+	
+	# Shuffle the alivebottles list to create a new shooting order
+	alivebottles.shuffle()
+	
+	# Reassign the order numbers
+	for i in range(alivebottles.size()):
+		var bottle = alivebottles[i]
+		var new_order = next_bottle_to_shoot + i  # Start numbering from next_bottle_to_shoot so it doesnt start from one
+		bottle.set("order", new_order)  # Set the new order for each bottle
+		var label = bottle.get_node("Label")
+		label.text = str(new_order)  # Update the displayed order on the bottle's label
+	
+	curr_bottles += 1
+	bonusbottles.remove_at(0)
+	_on_bottle_bottle_hit(bottle_obj)
 
 func _on_shrink_bottle_hit(bottle) -> void:
 	var announcement_instance = announcementscene.instantiate()
@@ -430,30 +450,6 @@ func save_to_leaderboard():
 #helper function to compare scores (tbt to cmpt280 <3)
 func _compare_scores(player1, player2):
 	return player1["Score"] > player2["Score"]
-	
-
-
-func _on_random_bottle_hit(bottle_obj):
-	
-	var announcement_instance = announcementscene.instantiate()
-	announcement_instance.position = get_global_mouse_position()
-	$Tweens.add_child(announcement_instance)
-	announcement_instance.text = str("Randomized!")
-	
-	# Shuffle the alivebottles list to create a new shooting order
-	alivebottles.shuffle()
-	
-	# Reassign the order numbers
-	for i in range(alivebottles.size()):
-		var bottle = alivebottles[i]
-		var new_order = next_bottle_to_shoot + i  # Start numbering from next_bottle_to_shoot so it doesnt start from one
-		bottle.set("order", new_order)  # Set the new order for each bottle
-		var label = bottle.get_node("Label")
-		label.text = str(new_order)  # Update the displayed order on the bottle's label
-	
-	curr_bottles += 1
-	bonusbottles.remove_at(0)
-	_on_bottle_bottle_hit(bottle_obj)
 	
 func _on_timer_bar_game_over() -> void:
 	$BGMusicUI/BGMusic.volume_db *= 1.8

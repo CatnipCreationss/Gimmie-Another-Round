@@ -1,7 +1,6 @@
-[gd_scene load_steps=21 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=20 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
-[ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
 [ext_resource type="Texture2D" uid="uid://rrcekp5h0x61" path="res://assets/backgroundv2.png" id="2_b3xdd"]
 [ext_resource type="PackedScene" uid="uid://qslnskn1nyvs" path="res://scenes/gameStats.tscn" id="2_l2xo5"]
 [ext_resource type="Script" path="res://scripts/score.gd" id="4_x5eu8"]
@@ -76,9 +75,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_b3xdd")
-
-[node name="Bottle" parent="." instance=ExtResource("2_40jd2")]
-position = Vector2(229, 1098)
 
 [node name="spawnpoints" type="Node" parent="."]
 
@@ -279,18 +275,13 @@ color = Color(0.462745, 0.32549, 0.223529, 1)
 stream = ExtResource("8_0bcjt")
 
 [node name="BonusTimer" type="Timer" parent="."]
-wait_time = 2.0
+wait_time = 5.0
 
 [node name="Area2D" type="Area2D" parent="."]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(679, 500.5)
 shape = SubResource("RectangleShape2D_gtfxt")
-
-[node name="bottle" parent="." instance=ExtResource("2_40jd2")]
-visible = false
-position = Vector2(1106, 276)
 
 [node name="Round" type="Node2D" parent="."]
 position = Vector2(1186, 253)
@@ -482,8 +473,6 @@ offset_top = -289.5
 offset_right = -32.548
 offset_bottom = -22.5
 
-[connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
-[connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
 [connection signal="game_over" from="TimerBar" to="." method="_on_timer_bar_game_over"]
 [connection signal="timeout" from="BonusTimer" to="." method="_on_bonus_timer_timeout"]
 [connection signal="timeout" from="BonusTimer" to="BonusTimer" method="_on_timeout"]

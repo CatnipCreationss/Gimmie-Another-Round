@@ -140,7 +140,7 @@ func spawn_bottles(count):
 		if totalspawn.size() == 0:
 			return -1  # Stop if no more spawn points
 		
-		var bottle_type = Bottle.bottle_type.normal
+		var bottle_type = Bottle.bottle_type.combo
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
 		if round_number >= 7 and randi_range(0, 4) == 0:
 			bottle_instance.is_moving = true

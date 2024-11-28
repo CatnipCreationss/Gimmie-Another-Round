@@ -140,7 +140,7 @@ func spawn_bottles(count):
 		if totalspawn.size() == 0:
 			return -1  # Stop if no more spawn points
 		
-		var bottle_type = Bottle.bottle_type.combo
+		var bottle_type = Bottle.bottle_type.normal
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
 		if round_number >= 7 and randi_range(0, 4) == 0:
 			bottle_instance.is_moving = true
@@ -256,7 +256,10 @@ func _on_combo_bottle_hit(bottle):
 func _on_bonus_timer_timeout() -> void:
 	bonus_combo = false # Replace with function body.
 	$Score/Label.set("theme_override_colors/font_color", Color.WHITE_SMOKE)
-	
+func _combo_over():
+	bonus_combo = false
+
+
 
 func _on_shrink_bottle_hit(bottle) -> void:
 	var announcement_instance = announcementscene.instantiate()
@@ -429,8 +432,6 @@ func _compare_scores(player1, player2):
 	return player1["Score"] > player2["Score"]
 	
 
-func _combo_over():
-	bonus_combo = 1
 
 func _on_random_bottle_hit(bottle_obj):
 	

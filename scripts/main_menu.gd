@@ -196,7 +196,7 @@ func _display_leaderboard() -> void:
 	# Read stored data from JSON file
 	var file_string = FileAccess.get_file_as_string(leaderboard_path)
 	var data_list = JSON.parse_string(file_string)
-				
+	
 	for i in range(min(data_list.size(), 10)):
 		leaderboard.append_text(str(i+1) + ".  " + _construct_player_string(data_list[i]) + "\n")
 	

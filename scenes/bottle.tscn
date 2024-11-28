@@ -72,11 +72,11 @@ shape = SubResource("RectangleShape2D_g665s")
 metadata/_edit_lock_ = true
 
 [node name="Label" type="Label" parent="."]
-z_index = 1
-offset_left = -113.333
-offset_top = -186.667
-offset_right = 110.667
-offset_bottom = -98.667
+z_index = 2
+offset_left = -110.0
+offset_top = 6.66667
+offset_right = 114.0
+offset_bottom = 94.6667
 theme_override_fonts/font = ExtResource("3_mfctv")
 theme_override_font_sizes/font_size = 64
 text = "Test"
@@ -86,7 +86,6 @@ vertical_alignment = 2
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_sao3g")
-animation = &"shrink"
 metadata/_edit_lock_ = true
 
 [node name="HealthBar" type="TextureProgressBar" parent="."]
@@ -99,6 +98,13 @@ value = 3.0
 nine_patch_stretch = true
 texture_progress = ExtResource("7_v4q6p")
 tint_progress = Color(0, 1, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -60.0
+offset_right = 57.0
+offset_bottom = 100.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.466667)
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="input_event" from="." to="." method="_on_input_event"]

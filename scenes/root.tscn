@@ -429,6 +429,13 @@ vertical_alignment = 2
 [node name="RoundFX" type="AudioStreamPlayer2D" parent="GimmeAnotherRoundDisplay"]
 script = ExtResource("11_ibyjd")
 
+[node name="BGMusic" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0.00134277, 0.00213623)
+scale = Vector2(1, 0.999999)
+stream = ExtResource("9_wm7dq")
+volume_db = -9.38
+autoplay = true
+
 [node name="OptionsMenuButton" type="TextureButton" parent="."]
 anchors_preset = -1
 anchor_left = 0.492
@@ -442,14 +449,9 @@ offset_bottom = 987.0
 texture_normal = ExtResource("12_kxogg")
 
 [node name="OptionsMenu" parent="." instance=ExtResource("12_w2l1r")]
-z_index = 6
-
-[node name="BGMusic" type="AudioStreamPlayer2D" parent="OptionsMenu"]
-position = Vector2(-479.999, -199.998)
-scale = Vector2(1, 0.999999)
-stream = ExtResource("9_wm7dq")
-volume_db = -9.38
-autoplay = true
+visible = false
+top_level = true
+z_index = 2
 
 [connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
 [connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
@@ -458,4 +460,4 @@ autoplay = true
 [connection signal="timeout" from="BonusTimer" to="BonusTimer" method="_on_timeout"]
 [connection signal="input_event" from="Area2D" to="." method="miss_bottle"]
 [connection signal="finished" from="GimmeAnotherRoundDisplay/RoundFX" to="." method="_on_round_fx_finished"]
-[connection signal="button_down" from="OptionsMenuButton" to="OptionsMenu" method="_on_options_menu_button_button_down"]
+[connection signal="button_down" from="OptionsMenuButton" to="." method="_on_options_menu_button_button_down"]

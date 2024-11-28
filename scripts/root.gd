@@ -45,6 +45,8 @@ var misses = float()
 var game_start_time : float = 0.0
 var game_end_time : float = 0.0
 
+var game_paused = false
+
 func _ready():
 	var custom_cursor = load("res://assets/target.png") # Variable for the mouse image
 	var mouse = Vector2(32, 32)  # This centers the target, might wanna make it smaller.... I already shrunk it from 494x494 to 64x64 oop sorry Kate
@@ -194,7 +196,6 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 	
 
 func _on_bottle_bottle_hit(bottle_obj: Bottle) -> void:
-
 	var score_to_add = $Score.update_score(hit_streak * bonus_combo) # Score Update :0
 	var score_instance = scorescene.instantiate()
 	score_instance.position = get_global_mouse_position()
@@ -296,7 +297,7 @@ func _spawn_new_round() -> void:
 	_clear_bullet_holes()
 	
 	if round_number % 2 == 0:
-		$OptionsMenu/BGMusic.pitch_scale += 0.025
+		$BGMusic.pitch_scale += 0.025
 
 func miss_bottle(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed:
@@ -449,7 +450,7 @@ func _on_random_bottle_hit(bottle_obj):
 	_on_bottle_bottle_hit(bottle_obj)
 	
 func _on_timer_bar_game_over() -> void:
-	$OptionsMenu/BGMusic.volume_db *= 1.8
+	$BGMusic.volume_db *= 1.8
 	sound_controller.play_sound("game_over")
 	game_end_time = Time.get_ticks_msec()
 	save_to_file()
@@ -480,3 +481,23 @@ func _update_streak_on_screen() -> void:
 func _on_bonus_timer_timeout() -> void:
 	bonus_combo = 1 # Replace with function body.
 	$Score/Label.set("theme_override_colors/font_color", Color.WHITE_SMOKE)
+
+
+#menu things
+
+func _on_options_menu_button_button_down() -> void:
+	$OptionsMenu.visible = true
+	$TimerBar.stop_time = true
+	game_paused = true
+
+func _on_options_menu_resume_game() -> void:
+	$OptionsMenu.visible = false
+	$TimerBar.stop_time = false
+	game_paused = false
+
+func _on_options_menu_check_music() -> void:
+	if $BGMusic.playing:
+		$BGMusic.stop() 
+	else:
+		if !$BGMusic.playing:
+			$BGMusic.play() # Replace with function body.

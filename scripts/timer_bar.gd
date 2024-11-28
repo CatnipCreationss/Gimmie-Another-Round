@@ -56,14 +56,14 @@ func add_time(_delta: float):
 		current_time  += (_delta * red_time_decrease_constant)
 		
 func decrease_missed_bottle_time() -> void:
-	var time_to_decrease = get_process_delta_time() * miss_value
-	
-	if current_time - time_to_decrease < min_time:
-		current_time = min_time
-		game_on = false
-		emit_signal("game_over")
-	else:
-		current_time -= time_to_decrease
+		var time_to_decrease = get_process_delta_time() * miss_value
+		
+		if current_time - time_to_decrease < min_time:
+			current_time = min_time
+			game_on = false
+			emit_signal("game_over")
+		else:
+			current_time -= time_to_decrease
 
 func increase_difficulty(round: int) -> void:
 

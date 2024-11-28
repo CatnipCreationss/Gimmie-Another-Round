@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://l0grraw0kyyy" path="res://scenes/mainMenu.tscn" id="2_213il"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="2_j8l6l"]
 [ext_resource type="Texture2D" uid="uid://be5jsi8bxtfrt" path="res://assets/blurry_background.png" id="3_8ejq6"]
-[ext_resource type="LabelSettings" uid="uid://bp0s8r1vm0v4e" path="res://assets/title_label.tres" id="4_g7bdk"]
 [ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="5_2p6b8"]
 [ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="6_7edro"]
 [ext_resource type="LabelSettings" uid="uid://cxgn05uyger3v" path="res://assets/button_label.tres" id="7_kaxkm"]
@@ -17,6 +16,12 @@
 
 [sub_resource type="FontVariation" id="FontVariation_of6xp"]
 base_font = ExtResource("2_j8l6l")
+
+[sub_resource type="LabelSettings" id="LabelSettings_j3ojs"]
+font = ExtResource("2_j8l6l")
+font_size = 49
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_fa80k"]
 font = ExtResource("2_j8l6l")
@@ -74,21 +79,21 @@ metadata/_edit_lock_ = true
 
 [node name="Pause" type="Label" parent="."]
 offset_left = 38.0
-offset_top = 85.0
+offset_top = 102.0
 offset_right = 368.0
-offset_bottom = 136.0
+offset_bottom = 153.0
 theme_override_fonts/font = SubResource("FontVariation_of6xp")
 theme_override_font_sizes/font_size = 24
 text = "PAUSE"
-label_settings = ExtResource("4_g7bdk")
+label_settings = SubResource("LabelSettings_j3ojs")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ResumeButton" type="TextureButton" parent="."]
-offset_left = 51.0
-offset_top = 153.0
-offset_right = 351.0
-offset_bottom = 253.0
+offset_left = 54.0
+offset_top = 181.0
+offset_right = 354.0
+offset_bottom = 281.0
 texture_normal = ExtResource("5_2p6b8")
 texture_hover = ExtResource("6_7edro")
 ignore_texture_size = true
@@ -107,63 +112,49 @@ label_settings = SubResource("LabelSettings_fa80k")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Sound" type="Label" parent="."]
-offset_left = 102.0
-offset_top = 397.0
-offset_right = 219.0
-offset_bottom = 435.0
-text = "Sound"
-label_settings = ExtResource("7_kaxkm")
-
 [node name="Music" type="Label" parent="."]
-offset_left = 103.0
-offset_top = 328.0
-offset_right = 220.0
-offset_bottom = 380.0
+offset_left = 114.0
+offset_top = 471.0
+offset_right = 231.0
+offset_bottom = 523.0
 text = "Music"
 label_settings = ExtResource("7_kaxkm")
 
-[node name="SoundButton" type="TextureButton" parent="."]
-offset_left = 265.0
-offset_top = 351.0
-offset_right = 329.0
-offset_bottom = 415.0
-texture_normal = ExtResource("9_gdsjw")
-
-[node name="SoundOn" type="Label" parent="SoundButton"]
-layout_mode = 0
-offset_left = -1.0
-offset_top = 18.0
-offset_right = 66.0
-offset_bottom = 75.0
-text = "{"
-label_settings = SubResource("LabelSettings_3qqof")
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="MusicButton" type="TextureButton" parent="."]
-offset_left = 265.0
-offset_top = 275.0
-offset_right = 329.0
-offset_bottom = 339.0
+offset_left = 264.0
+offset_top = 428.0
+offset_right = 328.0
+offset_bottom = 492.0
 texture_normal = ExtResource("9_gdsjw")
 
 [node name="MusicOn" type="Label" parent="MusicButton"]
 layout_mode = 0
-offset_left = -1.0
-offset_top = 19.0
-offset_right = 66.0
-offset_bottom = 76.0
+offset_left = -4.0
+offset_top = 21.0
+offset_right = 63.0
+offset_bottom = 78.0
 text = "{"
 label_settings = SubResource("LabelSettings_3qqof")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Warning" type="Label" parent="."]
+offset_left = 76.0
+offset_top = 204.0
+offset_right = 406.0
+offset_bottom = 255.0
+theme_override_fonts/font = SubResource("FontVariation_of6xp")
+theme_override_font_sizes/font_size = 24
+text = "PAUSE"
+label_settings = SubResource("LabelSettings_j3ojs")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="MainMenuButton" type="TextureButton" parent="."]
-offset_left = 56.0
-offset_top = 446.0
-offset_right = 356.0
-offset_bottom = 546.0
+offset_left = 59.0
+offset_top = 291.0
+offset_right = 359.0
+offset_bottom = 391.0
 texture_normal = ExtResource("5_2p6b8")
 texture_hover = ExtResource("6_7edro")
 ignore_texture_size = true
@@ -183,5 +174,4 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [connection signal="button_down" from="ResumeButton" to="." method="_on_resume_button_button_down"]
-[connection signal="button_down" from="SoundButton" to="." method="_on_sound_button_button_down"]
 [connection signal="button_down" from="MusicButton" to="." method="_on_music_button_button_down"]

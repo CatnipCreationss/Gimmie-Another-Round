@@ -1,0 +1,465 @@
+[gd_scene load_steps=18 format=3 uid="uid://yo58anw51o4i"]
+
+[ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
+[ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
+[ext_resource type="Texture2D" uid="uid://rrcekp5h0x61" path="res://assets/backgroundv2.png" id="2_b3xdd"]
+[ext_resource type="PackedScene" uid="uid://qslnskn1nyvs" path="res://scenes/gameStats.tscn" id="2_l2xo5"]
+[ext_resource type="Script" path="res://scripts/score.gd" id="4_x5eu8"]
+[ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="5_nmldb"]
+[ext_resource type="Script" path="res://scripts/timer_bar.gd" id="6_m68t7"]
+[ext_resource type="Script" path="res://scripts/sound_effects.gd" id="7_tla1y"]
+[ext_resource type="AudioStream" uid="uid://lg7n5ginchkg" path="res://assets/tickingsound.mp3" id="8_0bcjt"]
+[ext_resource type="PackedScene" uid="uid://cowloxckdpha7" path="res://scenes/bottle_wall.tscn" id="8_xgmky"]
+[ext_resource type="AudioStream" uid="uid://c65d2njranjrq" path="res://assets/gamemusic.ogg" id="9_wm7dq"]
+[ext_resource type="Script" path="res://scripts/round_fx.gd" id="11_ibyjd"]
+[ext_resource type="Texture2D" uid="uid://eu3vh5wsdesj" path="res://assets/checkbox.png" id="12_kxogg"]
+[ext_resource type="PackedScene" uid="uid://bigqt27q6ie3" path="res://scenes/options_menu.tscn" id="12_w2l1r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
+size = Vector2(1358, 1001)
+
+[sub_resource type="AudioStream" id="AudioStream_3tmw0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_icqu7"]
+font = ExtResource("5_nmldb")
+font_size = 60
+font_color = Color(0.701961, 0.0156863, 0.0117647, 1)
+outline_size = 25
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+
+[node name="Root" type="Node2D"]
+script = ExtResource("1_lt8k8")
+gameStatsScene = ExtResource("2_l2xo5")
+
+[node name="on_click_score" type="Label" parent="."]
+offset_top = -42.0
+offset_right = 40.0
+offset_bottom = -19.0
+theme_override_fonts/font = ExtResource("5_nmldb")
+text = "0"
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="Background"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_b3xdd")
+
+[node name="Bottle" parent="." instance=ExtResource("2_40jd2")]
+position = Vector2(229, 1098)
+
+[node name="spawnpoints" type="Node" parent="."]
+
+[node name="left" type="Node" parent="spawnpoints"]
+
+[node name="markerL11" type="Marker2D" parent="spawnpoints/left"]
+position = Vector2(63, 458)
+
+[node name="markerL12" type="Marker2D" parent="spawnpoints/left"]
+position = Vector2(146, 458)
+
+[node name="markerL13" type="Marker2D" parent="spawnpoints/left"]
+position = Vector2(240, 458)
+
+[node name="markerL21" type="Marker2D" parent="spawnpoints/left"]
+position = Vector2(65, 537)
+
+[node name="markerL22" type="Marker2D" parent="spawnpoints/left"]
+position = Vector2(148, 537)
+
+[node name="markerL23" type="Marker2D" parent="spawnpoints/left"]
+position = Vector2(242, 537)
+
+[node name="markerL31" type="Marker2D" parent="spawnpoints/left"]
+position = Vector2(68, 616)
+
+[node name="markerL32" type="Marker2D" parent="spawnpoints/left"]
+position = Vector2(151, 616)
+
+[node name="markerL33" type="Marker2D" parent="spawnpoints/left"]
+position = Vector2(245, 616)
+
+[node name="right" type="Node" parent="spawnpoints"]
+
+[node name="markerR11" type="Marker2D" parent="spawnpoints/right"]
+position = Vector2(688, 458)
+
+[node name="markerR12" type="Marker2D" parent="spawnpoints/right"]
+position = Vector2(771, 458)
+
+[node name="markerR13" type="Marker2D" parent="spawnpoints/right"]
+position = Vector2(865, 458)
+
+[node name="markerR21" type="Marker2D" parent="spawnpoints/right"]
+position = Vector2(687, 537)
+
+[node name="markerR22" type="Marker2D" parent="spawnpoints/right"]
+position = Vector2(770, 537)
+
+[node name="markerR23" type="Marker2D" parent="spawnpoints/right"]
+position = Vector2(864, 537)
+
+[node name="markerR31" type="Marker2D" parent="spawnpoints/right"]
+position = Vector2(690, 616)
+
+[node name="markerR32" type="Marker2D" parent="spawnpoints/right"]
+position = Vector2(773, 616)
+
+[node name="markerR33" type="Marker2D" parent="spawnpoints/right"]
+position = Vector2(867, 616)
+
+[node name="centre" type="Node" parent="spawnpoints"]
+
+[node name="markerC11" type="Marker2D" parent="spawnpoints/centre"]
+position = Vector2(326, 458)
+
+[node name="markerC12" type="Marker2D" parent="spawnpoints/centre"]
+position = Vector2(409, 458)
+
+[node name="markerC13" type="Marker2D" parent="spawnpoints/centre"]
+position = Vector2(503, 458)
+
+[node name="markerC21" type="Marker2D" parent="spawnpoints/centre"]
+position = Vector2(325, 537)
+
+[node name="markerC22" type="Marker2D" parent="spawnpoints/centre"]
+position = Vector2(408, 537)
+
+[node name="markerC23" type="Marker2D" parent="spawnpoints/centre"]
+position = Vector2(502, 537)
+
+[node name="markerC31" type="Marker2D" parent="spawnpoints/centre"]
+position = Vector2(328, 616)
+
+[node name="markerC32" type="Marker2D" parent="spawnpoints/centre"]
+position = Vector2(411, 616)
+
+[node name="markerC33" type="Marker2D" parent="spawnpoints/centre"]
+position = Vector2(505, 616)
+
+[node name="markerC14" type="Marker2D" parent="spawnpoints/centre"]
+position = Vector2(596, 458)
+
+[node name="markerC24" type="Marker2D" parent="spawnpoints/centre"]
+position = Vector2(595, 537)
+
+[node name="markerC34" type="Marker2D" parent="spawnpoints/centre"]
+position = Vector2(598, 616)
+
+[node name="seats" type="Node" parent="spawnpoints"]
+
+[node name="markerS" type="Marker2D" parent="spawnpoints/seats"]
+position = Vector2(166, 721)
+
+[node name="markerS1" type="Marker2D" parent="spawnpoints/seats"]
+position = Vector2(368, 721)
+
+[node name="markerS2" type="Marker2D" parent="spawnpoints/seats"]
+position = Vector2(560, 721)
+
+[node name="markerS3" type="Marker2D" parent="spawnpoints/seats"]
+position = Vector2(762, 721)
+
+[node name="top" type="Node" parent="spawnpoints"]
+
+[node name="markerT1" type="Marker2D" parent="spawnpoints/top"]
+position = Vector2(63, 341)
+
+[node name="markerT2" type="Marker2D" parent="spawnpoints/top"]
+position = Vector2(146, 341)
+
+[node name="markerT3" type="Marker2D" parent="spawnpoints/top"]
+position = Vector2(240, 341)
+
+[node name="markerT4" type="Marker2D" parent="spawnpoints/top"]
+position = Vector2(688, 341)
+
+[node name="markerT5" type="Marker2D" parent="spawnpoints/top"]
+position = Vector2(771, 341)
+
+[node name="markerT6" type="Marker2D" parent="spawnpoints/top"]
+position = Vector2(865, 341)
+
+[node name="markerT7" type="Marker2D" parent="spawnpoints/top"]
+position = Vector2(326, 341)
+
+[node name="markerT8" type="Marker2D" parent="spawnpoints/top"]
+position = Vector2(409, 341)
+
+[node name="markerT9" type="Marker2D" parent="spawnpoints/top"]
+position = Vector2(503, 341)
+
+[node name="markerT10" type="Marker2D" parent="spawnpoints/top"]
+position = Vector2(596, 341)
+
+[node name="Bottles" type="Node" parent="."]
+
+[node name="Tweens" type="Node" parent="."]
+
+[node name="Score" type="Node2D" parent="."]
+position = Vector2(1185, 85)
+script = ExtResource("4_x5eu8")
+
+[node name="Border" type="ColorRect" parent="Score"]
+offset_left = -142.0
+offset_top = -61.0
+offset_right = 136.0
+offset_bottom = 66.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Score"]
+offset_left = -136.0
+offset_top = -55.0
+offset_right = 130.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.498039, 0.278431, 0.180392, 1)
+
+[node name="Label" type="Label" parent="Score"]
+offset_left = -137.0
+offset_top = -11.0
+offset_right = 140.0
+offset_bottom = 55.0
+theme_override_fonts/font = ExtResource("5_nmldb")
+theme_override_font_sizes/font_size = 34
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerBar" type="Line2D" parent="."]
+position = Vector2(4, 24)
+points = PackedVector2Array(30, 62, 990, 62)
+width = 80.0
+default_color = Color(1, 0.8, 0.2, 1)
+script = ExtResource("6_m68t7")
+
+[node name="ColorRect" type="ColorRect" parent="TimerBar"]
+z_index = -1
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 1000.0
+offset_bottom = 116.0
+mouse_filter = 2
+color = Color(0.462745, 0.32549, 0.223529, 1)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TimerBar"]
+stream = ExtResource("8_0bcjt")
+
+[node name="BonusTimer" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(679, 500.5)
+shape = SubResource("RectangleShape2D_gtfxt")
+
+[node name="bottle" parent="." instance=ExtResource("2_40jd2")]
+visible = false
+position = Vector2(1106, 276)
+
+[node name="Round" type="Node2D" parent="."]
+position = Vector2(1186, 253)
+
+[node name="Border" type="ColorRect" parent="Round"]
+offset_left = -142.0
+offset_top = -61.0
+offset_right = 136.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Round"]
+offset_left = -136.0
+offset_top = -55.0
+offset_right = 130.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.498039, 0.278431, 0.180392, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Round"]
+offset_left = -126.0
+offset_top = -37.0
+offset_right = 125.0
+offset_bottom = 20.0
+theme_override_fonts/font = ExtResource("5_nmldb")
+theme_override_font_sizes/font_size = 30
+text = "Round 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="BulletHoles" type="Node" parent="."]
+
+[node name="Streak" type="Node2D" parent="."]
+position = Vector2(1186, 331)
+
+[node name="Border" type="ColorRect" parent="Streak"]
+offset_left = -142.0
+offset_top = -61.0
+offset_right = 136.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="Streak"]
+offset_left = -136.0
+offset_top = -55.0
+offset_right = 130.0
+offset_bottom = 8.0
+mouse_filter = 2
+color = Color(0.498039, 0.278431, 0.180392, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Streak"]
+offset_left = -126.0
+offset_top = -39.0
+offset_right = 125.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("5_nmldb")
+theme_override_font_sizes/font_size = 24
+text = "x0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="SoundEffects" type="AudioStreamPlayer2D" parent="."]
+stream = SubResource("AudioStream_3tmw0")
+volume_db = 0.99
+attenuation = 2.82842
+script = ExtResource("7_tla1y")
+
+[node name="BottleWalls" type="Node" parent="."]
+
+[node name="BottleWallL" parent="BottleWalls" instance=ExtResource("8_xgmky")]
+position = Vector2(12, 160)
+
+[node name="BottleWallR" parent="BottleWalls" instance=ExtResource("8_xgmky")]
+position = Vector2(901, 207)
+
+[node name="BottleWallLC" parent="BottleWalls" instance=ExtResource("8_xgmky")]
+position = Vector2(276, 398)
+
+[node name="BottleWallRC" parent="BottleWalls" instance=ExtResource("8_xgmky")]
+position = Vector2(625, 397)
+
+[node name="BottleWallBC" parent="BottleWalls" instance=ExtResource("8_xgmky")]
+position = Vector2(416, 685)
+scale = Vector2(3.8, 0.95)
+
+[node name="BottleWallBCL" parent="BottleWalls" instance=ExtResource("8_xgmky")]
+position = Vector2(218, 685)
+scale = Vector2(3.95, 0.95)
+
+[node name="BottleWallBL" parent="BottleWalls" instance=ExtResource("8_xgmky")]
+position = Vector2(18, 688)
+scale = Vector2(3.95, 0.95)
+
+[node name="BottleWallBCR" parent="BottleWalls" instance=ExtResource("8_xgmky")]
+position = Vector2(610, 679)
+scale = Vector2(3.95, 0.95)
+
+[node name="BottleWallBR" parent="BottleWalls" instance=ExtResource("8_xgmky")]
+position = Vector2(810, 687)
+scale = Vector2(3.95, 0.95)
+
+[node name="TimeUpDisplay" type="Control" parent="."]
+visible = false
+z_index = 4
+layout_mode = 3
+anchors_preset = 0
+offset_top = -3.0
+offset_right = 1360.0
+offset_bottom = 998.0
+
+[node name="TimeUp" type="Label" parent="TimeUpDisplay"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -249.5
+offset_top = -32.0
+offset_right = 249.5
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "TIME'S UP!"
+label_settings = SubResource("LabelSettings_icqu7")
+vertical_alignment = 2
+
+[node name="GimmeAnotherRoundDisplay" type="Control" parent="."]
+visible = false
+z_index = 4
+layout_mode = 3
+anchors_preset = 0
+offset_top = -3.0
+offset_right = 1360.0
+offset_bottom = 998.0
+
+[node name="Label" type="Label" parent="GimmeAnotherRoundDisplay"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -249.5
+offset_top = -32.0
+offset_right = 249.5
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "GIMME ANOTHER ROUND!"
+label_settings = SubResource("LabelSettings_icqu7")
+vertical_alignment = 2
+
+[node name="RoundFX" type="AudioStreamPlayer2D" parent="GimmeAnotherRoundDisplay"]
+script = ExtResource("11_ibyjd")
+
+[node name="BGMusic" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0.00134277, 0.00213623)
+scale = Vector2(1, 0.999999)
+stream = ExtResource("9_wm7dq")
+volume_db = -9.38
+autoplay = true
+
+[node name="OptionsMenuButton" type="TextureButton" parent="."]
+anchors_preset = -1
+anchor_left = 0.492
+anchor_top = 0.5
+anchor_right = 0.492
+anchor_bottom = 0.5
+offset_left = 1199.0
+offset_top = 875.0
+offset_right = 1330.0
+offset_bottom = 987.0
+texture_normal = ExtResource("12_kxogg")
+
+[node name="OptionsMenu" parent="." instance=ExtResource("12_w2l1r")]
+visible = false
+top_level = true
+z_index = 2
+
+[connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
+[connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
+[connection signal="game_over" from="TimerBar" to="." method="_on_timer_bar_game_over"]
+[connection signal="timeout" from="BonusTimer" to="." method="_on_bonus_timer_timeout"]
+[connection signal="timeout" from="BonusTimer" to="BonusTimer" method="_on_timeout"]
+[connection signal="input_event" from="Area2D" to="." method="miss_bottle"]
+[connection signal="finished" from="GimmeAnotherRoundDisplay/RoundFX" to="." method="_on_round_fx_finished"]
+[connection signal="button_down" from="OptionsMenuButton" to="." method="_on_options_menu_button_button_down"]
+[connection signal="check_music" from="OptionsMenu" to="." method="_on_options_menu_check_music"]
+[connection signal="check_sound" from="OptionsMenu" to="." method="_on_options_menu_check_sound"]

@@ -461,3 +461,6 @@ z_index = 2
 [connection signal="input_event" from="Area2D" to="." method="miss_bottle"]
 [connection signal="finished" from="GimmeAnotherRoundDisplay/RoundFX" to="." method="_on_round_fx_finished"]
 [connection signal="button_down" from="OptionsMenuButton" to="." method="_on_options_menu_button_button_down"]
+[connection signal="check_music" from="OptionsMenu" to="." method="_on_options_menu_check_music"]
+[connection signal="check_sound" from="OptionsMenu" to="." method="_on_options_menu_check_sound"]
+[connection signal="resume_game" from="OptionsMenu" to="." method="_on_options_menu_resume_game"]

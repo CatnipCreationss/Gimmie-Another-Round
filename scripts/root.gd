@@ -500,4 +500,4 @@ func _on_options_menu_check_music() -> void:
 		$BGMusic.stop() 
 	else:
 		if !$BGMusic.playing:
-			$BGMusic.play() # Replace with function body.
+			$BGMusic.play()

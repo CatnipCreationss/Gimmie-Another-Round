@@ -6,6 +6,7 @@ var combo_bottle = preload("res://assets/bonus_bottle.mp3")
 var game_over = preload("res://assets/game_over.mp3")
 var bonus_time = preload("res://assets/bonus_time.mp3")
 
+var sounds_playing = true
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.

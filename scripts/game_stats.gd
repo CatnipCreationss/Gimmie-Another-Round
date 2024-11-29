@@ -23,8 +23,11 @@ func _ready() -> void:
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
-	
+	if !Globals.music_on:
+		$BGMusicEND.playing = false
+	else:
+		if !$BGMusicEND.playing:
+			$BGMusicEND.playing = true
 	
 func _display_stats() -> void:
 	# Read stored data from JSON file

@@ -6,8 +6,6 @@ extends Node2D
 signal check_music
 signal resume_game
 
-
-var music_playing = true
 var sounds_playing = true
 
 func _ready() -> void:
@@ -15,13 +13,16 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if Globals.music_on:
+		$MusicButton/MusicOn.visible = true
+	else:
+		$MusicButton/MusicOn.visible = false
 
 func _on_music_button_button_down() -> void:
-	
 	button_sound_player.play()
-	music_playing = not music_playing
-	if music_playing:
+	
+	Globals.music_on = not Globals.music_on
+	if Globals.music_on:
 		$MusicButton/MusicOn.visible = true
 	else:
 		$MusicButton/MusicOn.visible = false

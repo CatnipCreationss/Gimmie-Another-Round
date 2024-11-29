@@ -95,6 +95,11 @@ func _process(_delta: float) -> void:
 	_update_streak_on_screen()
 	_update_multiplier_on_screen()
 	
+	if !Globals.music_on:
+		$BGMusic.playing = false
+	else:
+		if !$BGMusic.playing:
+			$BGMusic.playing = true
 	#print(clicks)
 	#print(max_streak)
 	#print(hit_streak)
@@ -305,21 +310,23 @@ func _on_shrink_bottle_hit(bottle) -> void:
 	_on_bottle_bottle_hit(bottle)
 
 func _on_bottle_bottle_miss() -> void:
-	score_current_time_on_screen = 0
-	var score_instance = scorescene.instantiate()
-	score_instance.position = get_global_mouse_position()
-	$Tweens.add_child(score_instance)
-	score_instance.text = str("-time") 
-	#on_click_score.position = get_global_mouse_position()
 	
-	$TimerBar.decrease_missed_bottle_time() 
-	hit_streak = 0
-	clicks += 1
-	misses += 1
-	
-	_spawn_bullet_hole()
-	sound_controller.play_sound("gunshot")
-	_emit_shoot_particles()
+	if !Globals.game_paused:
+		score_current_time_on_screen = 0
+		var score_instance = scorescene.instantiate()
+		score_instance.position = get_global_mouse_position()
+		$Tweens.add_child(score_instance)
+		score_instance.text = str("-time") 
+		#on_click_score.position = get_global_mouse_position()
+		
+		$TimerBar.decrease_missed_bottle_time() 
+		hit_streak = 0
+		clicks += 1
+		misses += 1
+		
+		_spawn_bullet_hole()
+		sound_controller.play_sound("gunshot")
+		_emit_shoot_particles()
 	
 var stop_pos := 0.0
 func _spawn_new_round() -> void:
@@ -497,12 +504,12 @@ func _on_options_menu_button_button_down() -> void:
 	$SoundEffects.play_sound("click")
 	$OptionsMenu.visible = true
 	$TimerBar.stop_time = true
-	game_paused = true
+	Globals.game_paused = true
 
 func _on_options_menu_resume_game() -> void:
 	$OptionsMenu.visible = false
 	$TimerBar.stop_time = false
-	game_paused = false
+	Globals.game_paused = false
 
 func _on_options_menu_check_music() -> void:
 	if $BGMusic.playing:

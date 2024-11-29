@@ -13,7 +13,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if Globals.music_on:
+		$MusicButton/MusicOn.visible = true
+	else:
+		$MusicButton/MusicOn.visible = false
 
 func _on_music_button_button_down() -> void:
 	button_sound_player.play()

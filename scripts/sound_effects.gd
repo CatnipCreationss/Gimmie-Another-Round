@@ -19,7 +19,7 @@ func _process(_delta: float) -> void:
 func play_sound(sound_name) -> void:
 	if sound_name == "gunshot":
 		self.stream = gunshot_sound
-		self.pitch_scale = randf_range(0.9, 1.1)
+		self.pitch_scale = randf_range(0.7, 1.5)
 		self.play()
 	elif sound_name == "break_bottle":
 		self.stream = bottle_break_sound

@@ -477,6 +477,7 @@ label_settings = SubResource("LabelSettings_a0j7q")
 vertical_alignment = 2
 
 [node name="RoundFX" type="AudioStreamPlayer2D" parent="GimmeAnotherRoundDisplay"]
+volume_db = -2.0
 script = ExtResource("11_ibyjd")
 
 [node name="BGMusicUI" type="AnimatedSprite2D" parent="."]

@@ -250,7 +250,7 @@ func _on_combo_bottle_hit(bottle):
 	
 	curr_bottles += 1 # neutralizes the extra bottleness
 	$BonusTimer.start()
-	$ScoreMultiplier/Label.set("theme_override_colors/font_color", Color.ROYAL_BLUE)
+	$ScoreMultiplier/Label.set("theme_override_colors/font_color", Color.AQUA)
 	bonusbottles.remove_at(0)
 	_on_bottle_bottle_hit(bottle)
 	bonus_combo = true
@@ -454,7 +454,7 @@ func _compare_scores(player1, player2):
 	return player1["Score"] > player2["Score"]
 	
 func _on_timer_bar_game_over() -> void:
-	$BGMusicUI/BGMusic.volume_db *= 1.8
+	#$BGMusicUI/BGMusic.volume_db *= 1.8
 	sound_controller.play_sound("game_over")
 	game_end_time = Time.get_ticks_msec()
 	save_to_file()

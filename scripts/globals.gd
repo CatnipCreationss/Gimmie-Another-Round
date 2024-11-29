@@ -2,6 +2,9 @@ extends Node
 
 var player_name = ""
 var number_of_bottles := 5
+var game_paused = false
+var music_on := true
+
 
 func set_player_name(name: String):
 	player_name = name

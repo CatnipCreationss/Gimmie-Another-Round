@@ -480,7 +480,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="OptionsMenu" parent="." instance=ExtResource("12_w2l1r")]
 visible = false
-top_level = true
 z_index = 3
 
 [connection signal="game_over" from="TimerBar" to="." method="_on_timer_bar_game_over"]

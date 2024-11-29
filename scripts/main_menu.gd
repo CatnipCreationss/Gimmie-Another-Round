@@ -27,10 +27,19 @@ func _ready() -> void:
 	else:
 		name_field.text = Globals.player_name
 		
+	if Globals.music_on:
+		$MusicOption/Label.visible = true
+	else:
+		$MusicOption/Label.visible = false
+		
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	pass
+	if !Globals.music_on:
+		$AudioStreamPlayer2D.playing = false
+	else:
+		if !$AudioStreamPlayer2D.playing:
+			$AudioStreamPlayer2D.playing = true
 
 # Go to credits
 func _on_credits_button_pressed() -> void:
@@ -215,3 +224,8 @@ func _display_leaderboard() -> void:
 		var missing = 10 - data_list.size()
 		for i in range(missing):
 			leaderboard.append_text(str(11 - missing + i) + ".  " + "---" + "\n")
+
+
+func _on_options_menu_button_button_down() -> void:
+	$ButtonSound.play()
+	Globals.music_on = not Globals.music_on

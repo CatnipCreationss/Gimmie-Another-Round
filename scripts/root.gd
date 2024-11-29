@@ -94,6 +94,11 @@ func _process(_delta: float) -> void:
 	_update_streak_on_screen()
 	_update_multiplier_on_screen()
 	
+	if !Globals.music_on:
+		$BGMusic.playing = false
+	else:
+		if !$BGMusic.playing:
+			$BGMusic.playing = true
 	#print(clicks)
 	#print(max_streak)
 	#print(hit_streak)

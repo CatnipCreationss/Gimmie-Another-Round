@@ -13,6 +13,7 @@ var announcementscene = preload("res://scenes/bottle_announcement.tscn")
 
 var bullet_hole_scene = preload("res://scenes/bullethole.tscn")
 @onready var sound_controller = $SoundEffects
+@onready var shoot_particles = $ShootParticles
 
 @onready var on_click_score = $on_click_score
 
@@ -318,6 +319,7 @@ func _on_bottle_bottle_miss() -> void:
 	
 	_spawn_bullet_hole()
 	sound_controller.play_sound("gunshot")
+	_emit_shoot_particles()
 	
 var stop_pos := 0.0
 func _spawn_new_round() -> void:
@@ -508,3 +510,7 @@ func _on_options_menu_check_music() -> void:
 	else:
 		if !$BGMusic.playing:
 			$BGMusic.play()
+			
+func _emit_shoot_particles() -> void:
+		shoot_particles.global_position = get_global_mouse_position()
+		shoot_particles.restart()

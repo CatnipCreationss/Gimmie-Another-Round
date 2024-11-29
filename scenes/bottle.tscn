@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dv648qr7ltv82" path="res://assets/beerbottle.png" id="4_xkudn"]
 [ext_resource type="Texture2D" uid="uid://d06hy8nkfpsvh" path="res://assets/darkbottle.png" id="5_ped48"]
 [ext_resource type="Texture2D" uid="uid://bywekfw0j2op4" path="res://assets/greybottle.png" id="7_u2ovu"]
-[ext_resource type="Texture2D" path="res://assets/green.tres" id="7_v4q6p"]
+[ext_resource type="Texture2D" uid="uid://dt1y7v353jl4h" path="res://assets/green.tres" id="7_v4q6p"]
 [ext_resource type="Texture2D" uid="uid://se6r4d4gcytg" path="res://assets/greenbottle.png" id="8_kp6fp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g665s"]

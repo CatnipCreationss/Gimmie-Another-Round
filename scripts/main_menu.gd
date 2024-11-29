@@ -4,6 +4,7 @@ class_name MainMenu
 @onready var button_sound_player = $ButtonSound
 @onready var name_field = $UI/NameField
 @onready var leaderboard = $Leaderboard/Statistics
+@onready var button_particles = $ButtonParticles
 
 var leaderboard_path := "user://leaderboard.json"
 
@@ -42,6 +43,7 @@ func _on_credits_button_pressed() -> void:
 	get_tree().current_scene.get_node("BackBoard").show()
 	
 	button_sound_player.play()
+	_emit_button_particles($UI/CreditsButton)
 		
 	
 # Go to main menu	
@@ -58,6 +60,7 @@ func _on_main_menu_return_pressed() -> void:
 
 	
 	button_sound_player.play()
+	_emit_button_particles($Credits/MainMenuReturn)
 		
 	
 func _on_instructions_button_pressed() -> void:
@@ -70,6 +73,7 @@ func _on_instructions_button_pressed() -> void:
 	get_tree().current_scene.get_node("BackBoard").show()
 	
 	button_sound_player.play()
+	_emit_button_particles($UI/InstructionsButton)
 	
 
 func _on_leaderboard_button_pressed() -> void:
@@ -82,6 +86,7 @@ func _on_leaderboard_button_pressed() -> void:
 	get_tree().current_scene.get_node("BackBoard").show()
 		
 	button_sound_player.play()
+	_emit_button_particles($UI/LeaderboardButton)
 	
 	
 func _on_play_button_pressed() -> void:
@@ -126,6 +131,11 @@ func _on_leaderboard_button_mouse_entered() -> void:
 
 func _on_leaderboard_button_mouse_exited() -> void:
 	_exit_label($UI/LeaderboardButton/Label)
+	
+	
+func _emit_button_particles(b: TextureButton) -> void:
+		button_particles.global_position = Vector2(b.global_position.x + b.size.x / 2, b.global_position.y + b.size.y / 2)
+		button_particles.restart()
 
 
 func _write_credits_text() -> void:

@@ -5,6 +5,7 @@ var gunshot_sound = preload("res://assets/gunshot.mp3")
 var combo_bottle = preload("res://assets/bonus_bottle.mp3")
 var game_over = preload("res://assets/game_over.mp3")
 var bonus_time = preload("res://assets/bonus_time.mp3")
+var mouse_click = preload("res://assets/button_click.ogg")
 
 var sounds_playing = true
 # Called when the node enters the scene tree for the first time.
@@ -33,4 +34,7 @@ func play_sound(sound_name) -> void:
 		self.play()
 	elif sound_name == "game_over":
 		self.stream = game_over
+		self.play()
+	elif sound_name == "click":
+		self.stream = mouse_click
 		self.play()

@@ -486,6 +486,7 @@ func _on_bonus_timer_timeout() -> void:
 #menu things
 
 func _on_options_menu_button_button_down() -> void:
+	$SoundEffects.play_sound("click")
 	$OptionsMenu.visible = true
 	$TimerBar.stop_time = true
 	game_paused = true

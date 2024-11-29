@@ -257,7 +257,7 @@ func _on_combo_bottle_hit(bottle):
 	
 func _on_bonus_timer_timeout() -> void:
 	bonus_combo = false # Replace with function body.
-	$ScoreMultiplier/Label.set("theme_override_colors/font_color", Color.WHITE_SMOKE)
+	$ScoreMultiplier/Label.set("theme_override_colors/font_color", Color.WHITE)
 func _combo_over():
 	bonus_combo = false
 

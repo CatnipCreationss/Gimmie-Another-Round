@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=23 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
 [ext_resource type="Texture2D" uid="uid://rrcekp5h0x61" path="res://assets/backgroundv2.png" id="2_b3xdd"]
@@ -22,15 +22,25 @@ font_color = Color(0, 0, 0, 0.588235)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
 size = Vector2(1358, 1001)
 
+[sub_resource type="LabelSettings" id="LabelSettings_6o6j7"]
+font_size = 40
+
 [sub_resource type="AudioStream" id="AudioStream_3tmw0"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_icqu7"]
 font = ExtResource("5_nmldb")
 font_size = 60
-font_color = Color(0.701961, 0.0156863, 0.0117647, 1)
+font_color = Color(0.948775, 0.302774, 0, 1)
 outline_size = 25
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_a0j7q"]
+font = ExtResource("5_nmldb")
+font_size = 60
+font_color = Color(1, 0.627451, 0, 1)
+outline_size = 25
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pjg7b"]
 atlas = ExtResource("13_f0oq0")
@@ -305,16 +315,16 @@ vertical_alignment = 2
 position = Vector2(1186, 253)
 
 [node name="Label" type="Label" parent="Round"]
-offset_left = -127.0
-offset_top = 645.0
-offset_right = 124.0
-offset_bottom = 702.0
+texture_filter = 1
+offset_left = -140.0
+offset_top = 621.0
+offset_right = 135.0
+offset_bottom = 678.0
 theme_override_fonts/font = ExtResource("5_nmldb")
-theme_override_font_sizes/font_size = 40
 text = "Round 1"
+label_settings = SubResource("LabelSettings_6o6j7")
 horizontal_alignment = 1
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
+vertical_alignment = 2
 
 [node name="Score" type="Node2D" parent="."]
 position = Vector2(1185, 85)
@@ -458,20 +468,12 @@ offset_bottom = 998.0
 
 [node name="Label" type="Label" parent="GimmeAnotherRoundDisplay"]
 texture_filter = 1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -249.5
-offset_top = -32.0
-offset_right = 249.5
-offset_bottom = 64.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_left = 79.0
+offset_top = 476.0
+offset_right = 1279.0
+offset_bottom = 567.0
 text = "GIMME ANOTHER ROUND!"
-label_settings = SubResource("LabelSettings_icqu7")
+label_settings = SubResource("LabelSettings_a0j7q")
 vertical_alignment = 2
 
 [node name="RoundFX" type="AudioStreamPlayer2D" parent="GimmeAnotherRoundDisplay"]

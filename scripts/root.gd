@@ -250,14 +250,14 @@ func _on_combo_bottle_hit(bottle):
 	
 	curr_bottles += 1 # neutralizes the extra bottleness
 	$BonusTimer.start()
-	$Score/Label.set("theme_override_colors/font_color", Color.ROYAL_BLUE)
+	$ScoreMultiplier/Label.set("theme_override_colors/font_color", Color.ROYAL_BLUE)
 	bonusbottles.remove_at(0)
 	_on_bottle_bottle_hit(bottle)
 	bonus_combo = true
 	
 func _on_bonus_timer_timeout() -> void:
 	bonus_combo = false # Replace with function body.
-	$Score/Label.set("theme_override_colors/font_color", Color.WHITE_SMOKE)
+	$ScoreMultiplier/Label.set("theme_override_colors/font_color", Color.WHITE_SMOKE)
 func _combo_over():
 	bonus_combo = false
 
@@ -486,4 +486,4 @@ func _update_multiplier_on_screen() -> void:
 	
 	if bonus_combo:
 		multiplier = multiplier * 2
-	$ScoreMultiplier/Label.text = "Multiplier: "+str(multiplier)
+	$ScoreMultiplier/Label.text = "x"+str(multiplier)

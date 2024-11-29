@@ -5,9 +5,13 @@ extends Control
 @onready var leaderboard = $Leaderboard/Statistics
 @onready var button_sound_player = $ButtonSound
 @onready var button_particles = $ButtonParticles
+@onready var shoot_particles = $ShootParticles
+@onready var gunshot_audio = $ShootSound
 
 var game_data := "user://game-stats.json"
 var leaderboard_path := "user://leaderboard.json"
+var bullet_hole_scene = preload("res://scenes/bullethole.tscn")
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -106,6 +110,7 @@ func _display_leaderboard() -> void:
 # Executes when any button on this page is pressed
 func _on_button_pressed() -> void:
 	button_sound_player.play()
+	_clear_bullet_holes()
 
 # Colour changing of label buttons
 func _on_leaderboard_button_mouse_entered() -> void:
@@ -156,3 +161,53 @@ func _on_return_game_stats_pressed() -> void:
 
 func _on_main_menu_return_pressed() -> void:
 	_emit_button_particles($MainMenuReturn)
+
+
+# Deal wih spawning bullets on background for this scene
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		if _is_hit_on_background(event):
+			_spawn_bullet_hole()
+			_emit_shoot_particles()
+			
+			gunshot_audio.pitch_scale = randf_range(0.9, 1.1)
+			gunshot_audio.play()
+		
+func _spawn_bullet_hole() -> void: 
+	var bullethole = bullet_hole_scene.instantiate()
+	bullethole.position = get_global_mouse_position()
+	$BulletHoles.add_child(bullethole)
+	
+func _clear_bullet_holes() -> void:
+	for bullethole in $BulletHoles.get_children():
+		bullethole.queue_free()
+		
+func _emit_shoot_particles() -> void:
+		shoot_particles.global_position = get_global_mouse_position()
+		shoot_particles.restart()
+		
+# Ensure hit is not on a button in the UI		
+func _is_hit_on_background(event: InputEventMouse) -> bool:
+	var check_buttons
+	if $GameOver.is_visible_in_tree():
+		check_buttons = [$GameOver/PlayButton, $GameOver/LeaderboardButton, $MainMenuReturn]
+	else:
+		check_buttons = [$Leaderboard/ReturnGameStats, $MainMenuReturn]
+		
+	for b in check_buttons:
+		var ex = event.global_position.x
+		var ey = event.global_position.y
+		
+		var bx = b.position.x
+		var by = b.position.y
+		var bw = b.size.x
+		var bh = b.size.y
+		
+		if ex >= bx and ex <= bx + bw and ey >= by and ey <= by + by:
+			print("on button")
+			return false
+
+	return true
+		
+		

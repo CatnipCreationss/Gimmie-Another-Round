@@ -3,6 +3,7 @@ extends Control
 @onready var game_stats = $GameOver/BackBoardText/Stats/Statistics
 @onready var best_game_stats = $GameOver/BackBoardText/Stats/BestStatistics
 @onready var leaderboard = $Leaderboard/Statistics
+@onready var gametips_label = $Leaderboard/GameTip
 @onready var button_sound_player = $ButtonSound
 @onready var button_particles = $ButtonParticles
 @onready var shoot_particles = $ShootParticles
@@ -17,6 +18,7 @@ var bullet_hole_scene = preload("res://scenes/bullethole.tscn")
 func _ready() -> void:
 	_display_stats()
 	_display_leaderboard()
+	_display_gametip()
 	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -105,6 +107,20 @@ func _display_leaderboard() -> void:
 		var missing = 10 - data_list.size()
 		for i in range(missing):
 			leaderboard.append_text(str(11 - missing + i) + ".  " + "---" + "\n")
+			
+			
+func _display_gametip() -> void:
+	
+	var gametips = [
+		"Not good at math? Shoot a RANDOMIZE bonus bottle to get rid of those icky equations!",
+		"Shooting a bonus bottle will score you points just like any regular numbered bottle.",
+		"In a time crunch? Shoot a TIME bonus bottle to gain some extra seconds!",
+		"Have a high streak? Shoot a COMBO bonus bottle to really rack up the points!",
+		"Bonus bottles can be shot at any time, but will disappear once there are no more regular bottles."
+	]
+	
+	var tip_string_i = randi_range(0, gametips.size() - 1)
+	gametips_label.bbcode_text = "[center][color=#ffa000]! GAMETIP: [/color]" + gametips[tip_string_i] + "[/center]"
 
 	
 # Executes when any button on this page is pressed

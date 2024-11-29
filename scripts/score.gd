@@ -13,8 +13,9 @@ func _process(_delta: float) -> void:
 
 func update_score(streak, multiplier_divisor, bonus: bool) -> int:
 	var score_to_add = score_value
-	if streak >= 10: # This conditional is kinda useless rn, but later on I assume we will want to control the streak point combination further
-		score_to_add = score_value*(floor(streak/multiplier_divisor))
+
+	score_to_add = score_value*(floor(streak/multiplier_divisor) + 1)
+	
 	if bonus == true:
 		score_to_add *= 2
 	current_score += score_to_add

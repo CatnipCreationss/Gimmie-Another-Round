@@ -28,7 +28,7 @@ var bonusbottles = []
 
 var next_bottle_to_shoot = 1 # For the shooitng order system
 var bonus_combo = false
-var multiplier_divisor = 5 #how many to shoot until next score multiplier increase
+var multiplier_divisor = 10 #how many to shoot until next score multiplier increase
 var score_time_on_screen = 15
 var score_current_time_on_screen = score_time_on_screen
 var num_bottles = 5 # How many bottles to spawn
@@ -482,7 +482,8 @@ func _update_streak_on_screen() -> void:
 	$Streak/Label.text = "Streak: "+str(hit_streak)
 	
 func _update_multiplier_on_screen() -> void:
-	var multiplier = floor(hit_streak/multiplier_divisor)
-	if (bonus_combo):
+	var multiplier = floor(hit_streak/multiplier_divisor) + 1
+	
+	if bonus_combo:
 		multiplier = multiplier * 2
 	$ScoreMultiplier/Label.text = "Multiplier: "+str(multiplier)

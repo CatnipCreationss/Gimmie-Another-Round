@@ -24,6 +24,8 @@ size = Vector2(1358, 1001)
 
 [sub_resource type="LabelSettings" id="LabelSettings_6o6j7"]
 font_size = 40
+outline_size = 17
+outline_color = Color(0.000113828, 0.000113828, 0.000113828, 1)
 
 [sub_resource type="AudioStream" id="AudioStream_3tmw0"]
 
@@ -93,9 +95,9 @@ texture = ExtResource("2_b3xdd")
 
 [node name="Accent1" type="Label" parent="Background"]
 offset_left = 993.0
-offset_top = 890.0
+offset_top = 876.0
 offset_right = 1368.0
-offset_bottom = 1104.0
+offset_bottom = 1090.0
 rotation = -0.261799
 text = "<"
 label_settings = SubResource("LabelSettings_fatx4")

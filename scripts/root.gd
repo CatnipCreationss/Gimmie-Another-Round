@@ -28,6 +28,7 @@ var bonusbottles = []
 
 var next_bottle_to_shoot = 1 # For the shooitng order system
 var bonus_combo = false
+var multiplier_divisor = 5 #how many to shoot until next score multiplier increase
 var score_time_on_screen = 15
 var score_current_time_on_screen = score_time_on_screen
 var num_bottles = 5 # How many bottles to spawn
@@ -89,6 +90,7 @@ func _process(_delta: float) -> void:
 		on_click_score.visible = false
 		
 	_update_streak_on_screen()
+	_update_multiplier_on_screen()
 	
 	#print(clicks)
 	#print(max_streak)
@@ -194,7 +196,7 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 	
 
 func _on_bottle_bottle_hit(bottle_obj: Bottle) -> void:
-	var score_to_add = $Score.update_score(hit_streak, bonus_combo) # Score Update :0
+	var score_to_add = $Score.update_score(hit_streak, multiplier_divisor, bonus_combo) # Score Update :0
 	var score_instance = scorescene.instantiate()
 	score_instance.position = get_global_mouse_position()
 	$Tweens.add_child(score_instance)
@@ -479,3 +481,8 @@ func _clear_bullet_holes() -> void:
 func _update_streak_on_screen() -> void:
 	$Streak/Label.text = "Streak: "+str(hit_streak)
 	
+func _update_multiplier_on_screen() -> void:
+	var multiplier = floor(hit_streak/multiplier_divisor)
+	if (bonus_combo):
+		multiplier = multiplier * 2
+	$ScoreMultiplier/Label.text = "Multiplier: "+str(multiplier)

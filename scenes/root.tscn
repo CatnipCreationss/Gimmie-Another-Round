@@ -442,10 +442,10 @@ anchor_left = 0.492
 anchor_top = 0.5
 anchor_right = 0.492
 anchor_bottom = 0.5
-offset_left = 1223.0
-offset_top = 886.0
-offset_right = 1314.0
-offset_bottom = 969.0
+offset_left = 48.0
+offset_top = 883.0
+offset_right = 139.0
+offset_bottom = 966.0
 texture_normal = ExtResource("13_qeu2f")
 stretch_mode = 0
 

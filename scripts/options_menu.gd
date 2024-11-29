@@ -3,7 +3,6 @@ extends Node2D
 @export var dest_scene : PackedScene
 @onready var button_sound_player = $ButtonSound
 
-signal check_sound
 signal check_music
 signal resume_game
 

@@ -51,7 +51,7 @@ func _process(_delta: float) -> void:
 					current_time  -= (_delta * time_decrease_constant)
 
 func add_time(_delta: float):
-	default_color = Color.BLUE
+	default_color = Color.AQUA
 	if (current_time  + (_delta * red_time_decrease_constant) <= full_time):
 		current_time  += (_delta * red_time_decrease_constant)
 		
@@ -89,7 +89,7 @@ func restart_timer() -> void:
 	current_time = full_time
 
 func play_ticking_sound():
-	if (default_color == Color.ORANGE_RED or default_color == Color.BLUE) and !$AudioStreamPlayer2D.playing:
+	if (default_color == Color.ORANGE_RED or default_color == Color.AQUA) and !$AudioStreamPlayer2D.playing:
 		$AudioStreamPlayer2D.play()
 	elif default_color != Color.ORANGE_RED:
 		$AudioStreamPlayer2D.stop()

@@ -8,8 +8,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	self.scale += Vector2(delta, delta)*20
+	self.scale += Vector2(delta, delta)*10
 	time += delta
-	print(time)
+	#print(time)
 	if time >= 0.5:
 		self.queue_free()

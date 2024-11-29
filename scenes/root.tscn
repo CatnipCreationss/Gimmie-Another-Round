@@ -1,7 +1,6 @@
-[gd_scene load_steps=18 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=20 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
-[ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="2_40jd2"]
 [ext_resource type="Texture2D" uid="uid://rrcekp5h0x61" path="res://assets/backgroundv2.png" id="2_b3xdd"]
 [ext_resource type="PackedScene" uid="uid://qslnskn1nyvs" path="res://scenes/gameStats.tscn" id="2_l2xo5"]
 [ext_resource type="Script" path="res://scripts/score.gd" id="4_x5eu8"]
@@ -12,21 +11,38 @@
 [ext_resource type="PackedScene" uid="uid://cowloxckdpha7" path="res://scenes/bottle_wall.tscn" id="8_xgmky"]
 [ext_resource type="AudioStream" uid="uid://c65d2njranjrq" path="res://assets/gamemusic.ogg" id="9_wm7dq"]
 [ext_resource type="Script" path="res://scripts/round_fx.gd" id="11_ibyjd"]
-[ext_resource type="PackedScene" path="res://scenes/options_menu.tscn" id="12_w2l1r"]
+[ext_resource type="PackedScene" uid="uid://dgoks7i3tpxsi" path="res://scenes/options_menu.tscn" id="12_w2l1r"]
 [ext_resource type="Texture2D" uid="uid://bbt04sy4yvxce" path="res://assets/pause.png" id="13_qeu2f"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fatx4"]
+font = ExtResource("5_nmldb")
+font_size = 250
+font_color = Color(0, 0, 0, 0.588235)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gtfxt"]
 size = Vector2(1358, 1001)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6o6j7"]
+font_size = 40
+outline_size = 17
+outline_color = Color(0.000113828, 0.000113828, 0.000113828, 1)
 
 [sub_resource type="AudioStream" id="AudioStream_3tmw0"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_icqu7"]
 font = ExtResource("5_nmldb")
 font_size = 60
-font_color = Color(0.701961, 0.0156863, 0.0117647, 1)
+font_color = Color(0.948775, 0.302774, 0, 1)
 outline_size = 25
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_a0j7q"]
+font = ExtResource("5_nmldb")
+font_size = 60
+font_color = Color(1, 0.627451, 0, 1)
+outline_size = 25
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Root" type="Node2D"]
 script = ExtResource("1_lt8k8")
@@ -50,8 +66,15 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_b3xdd")
 
-[node name="Bottle" parent="." instance=ExtResource("2_40jd2")]
-position = Vector2(229, 1098)
+[node name="Accent1" type="Label" parent="Background"]
+offset_left = 993.0
+offset_top = 876.0
+offset_right = 1368.0
+offset_bottom = 1090.0
+rotation = -0.261799
+text = "<"
+label_settings = SubResource("LabelSettings_fatx4")
+vertical_alignment = 2
 
 [node name="spawnpoints" type="Node" parent="."]
 
@@ -201,6 +224,83 @@ position = Vector2(596, 341)
 
 [node name="Tweens" type="Node" parent="."]
 
+[node name="TimerBar" type="Line2D" parent="."]
+position = Vector2(4, 24)
+points = PackedVector2Array(30, 62, 990, 62)
+width = 80.0
+default_color = Color(1, 0.8, 0.2, 1)
+script = ExtResource("6_m68t7")
+
+[node name="ColorRect" type="ColorRect" parent="TimerBar"]
+z_index = -1
+offset_left = 20.0
+offset_top = 10.0
+offset_right = 1000.0
+offset_bottom = 116.0
+mouse_filter = 2
+color = Color(0.462745, 0.32549, 0.223529, 1)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TimerBar"]
+stream = ExtResource("8_0bcjt")
+
+[node name="BonusTimer" type="Timer" parent="."]
+wait_time = 5.0
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(679, 500.5)
+shape = SubResource("RectangleShape2D_gtfxt")
+
+[node name="BulletHoles" type="Node" parent="."]
+
+[node name="ScoreMultiplier" type="Node2D" parent="."]
+
+[node name="Border" type="ColorRect" parent="ScoreMultiplier"]
+offset_left = 1044.0
+offset_top = 192.0
+offset_right = 1322.0
+offset_bottom = 267.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="ScoreMultiplier"]
+offset_left = 1050.0
+offset_top = 198.0
+offset_right = 1316.0
+offset_bottom = 261.0
+mouse_filter = 2
+color = Color(0.498039, 0.278431, 0.180392, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="ScoreMultiplier"]
+texture_filter = 1
+offset_left = 1051.0
+offset_top = 203.0
+offset_right = 1315.0
+offset_bottom = 249.0
+theme_override_fonts/font = ExtResource("5_nmldb")
+theme_override_font_sizes/font_size = 30
+text = "x"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="Round" type="Node2D" parent="."]
+position = Vector2(1186, 253)
+
+[node name="Label" type="Label" parent="Round"]
+texture_filter = 1
+offset_left = -140.0
+offset_top = 621.0
+offset_right = 135.0
+offset_bottom = 678.0
+theme_override_fonts/font = ExtResource("5_nmldb")
+text = "Round 1"
+label_settings = SubResource("LabelSettings_6o6j7")
+horizontal_alignment = 1
+vertical_alignment = 2
+
 [node name="Score" type="Node2D" parent="."]
 position = Vector2(1185, 85)
 script = ExtResource("4_x5eu8")
@@ -227,77 +327,10 @@ offset_top = -11.0
 offset_right = 140.0
 offset_bottom = 55.0
 theme_override_fonts/font = ExtResource("5_nmldb")
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 32
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="TimerBar" type="Line2D" parent="."]
-position = Vector2(4, 24)
-points = PackedVector2Array(30, 62, 990, 62)
-width = 80.0
-default_color = Color(1, 0.8, 0.2, 1)
-script = ExtResource("6_m68t7")
-
-[node name="ColorRect" type="ColorRect" parent="TimerBar"]
-z_index = -1
-offset_left = 20.0
-offset_top = 10.0
-offset_right = 1000.0
-offset_bottom = 116.0
-mouse_filter = 2
-color = Color(0.462745, 0.32549, 0.223529, 1)
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TimerBar"]
-stream = ExtResource("8_0bcjt")
-
-[node name="BonusTimer" type="Timer" parent="."]
-wait_time = 2.0
-
-[node name="Area2D" type="Area2D" parent="."]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(679, 500.5)
-shape = SubResource("RectangleShape2D_gtfxt")
-
-[node name="bottle" parent="." instance=ExtResource("2_40jd2")]
-visible = false
-position = Vector2(1106, 276)
-
-[node name="Round" type="Node2D" parent="."]
-position = Vector2(1186, 253)
-
-[node name="Border" type="ColorRect" parent="Round"]
-offset_left = -142.0
-offset_top = -61.0
-offset_right = 136.0
-offset_bottom = 14.0
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="ColorRect" type="ColorRect" parent="Round"]
-offset_left = -136.0
-offset_top = -55.0
-offset_right = 130.0
-offset_bottom = 8.0
-mouse_filter = 2
-color = Color(0.498039, 0.278431, 0.180392, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="Label" type="Label" parent="Round"]
-offset_left = -126.0
-offset_top = -37.0
-offset_right = 125.0
-offset_bottom = 20.0
-theme_override_fonts/font = ExtResource("5_nmldb")
-theme_override_font_sizes/font_size = 30
-text = "Round 1"
-horizontal_alignment = 1
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="BulletHoles" type="Node" parent="."]
 
 [node name="Streak" type="Node2D" parent="."]
 position = Vector2(1186, 331)
@@ -321,10 +354,10 @@ color = Color(0.498039, 0.278431, 0.180392, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="Streak"]
-offset_left = -126.0
-offset_top = -39.0
-offset_right = 125.0
-offset_bottom = 18.0
+offset_left = -129.0
+offset_top = -40.0
+offset_right = 122.0
+offset_bottom = 17.0
 theme_override_fonts/font = ExtResource("5_nmldb")
 theme_override_font_sizes/font_size = 24
 text = "x0"
@@ -410,52 +443,46 @@ offset_bottom = 998.0
 
 [node name="Label" type="Label" parent="GimmeAnotherRoundDisplay"]
 texture_filter = 1
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -249.5
-offset_top = -32.0
-offset_right = 249.5
-offset_bottom = 64.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_left = 79.0
+offset_top = 476.0
+offset_right = 1279.0
+offset_bottom = 567.0
 text = "GIMME ANOTHER ROUND!"
-label_settings = SubResource("LabelSettings_icqu7")
+label_settings = SubResource("LabelSettings_a0j7q")
 vertical_alignment = 2
 
 [node name="RoundFX" type="AudioStreamPlayer2D" parent="GimmeAnotherRoundDisplay"]
+volume_db = -2.0
 script = ExtResource("11_ibyjd")
 
 [node name="BGMusic" type="AudioStreamPlayer2D" parent="."]
-position = Vector2(0.00134277, 0.00213623)
+position = Vector2(-1166, 2.00214)
 scale = Vector2(1, 0.999999)
 stream = ExtResource("9_wm7dq")
-volume_db = -9.38
+volume_db = 10.0
 autoplay = true
 
 [node name="OptionsMenuButton" type="TextureButton" parent="."]
+texture_filter = 1
 anchors_preset = -1
 anchor_left = 0.492
 anchor_top = 0.5
 anchor_right = 0.492
 anchor_bottom = 0.5
-offset_left = 48.0
-offset_top = 883.0
-offset_right = 139.0
-offset_bottom = 966.0
+offset_left = 30.0
+offset_top = 850.0
+offset_right = 130.0
+offset_bottom = 950.0
 texture_normal = ExtResource("13_qeu2f")
 stretch_mode = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="OptionsMenu" parent="." instance=ExtResource("12_w2l1r")]
 visible = false
 top_level = true
-z_index = 2
+z_index = 3
 
-[connection signal="bottle_hit" from="Bottle" to="." method="_on_bottle_bottle_hit"]
-[connection signal="bottle_miss" from="Bottle" to="." method="_on_bottle_bottle_miss"]
 [connection signal="game_over" from="TimerBar" to="." method="_on_timer_bar_game_over"]
 [connection signal="timeout" from="BonusTimer" to="." method="_on_bonus_timer_timeout"]
 [connection signal="timeout" from="BonusTimer" to="BonusTimer" method="_on_timeout"]
@@ -463,5 +490,4 @@ z_index = 2
 [connection signal="finished" from="GimmeAnotherRoundDisplay/RoundFX" to="." method="_on_round_fx_finished"]
 [connection signal="button_down" from="OptionsMenuButton" to="." method="_on_options_menu_button_button_down"]
 [connection signal="check_music" from="OptionsMenu" to="." method="_on_options_menu_check_music"]
-[connection signal="check_sound" from="OptionsMenu" to="." method="_on_options_menu_check_sound"]
 [connection signal="resume_game" from="OptionsMenu" to="." method="_on_options_menu_resume_game"]

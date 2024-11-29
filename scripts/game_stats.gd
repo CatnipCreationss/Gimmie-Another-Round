@@ -4,6 +4,8 @@ extends Control
 @onready var best_game_stats = $GameOver/BackBoardText/Stats/BestStatistics
 @onready var leaderboard = $Leaderboard/Statistics
 @onready var button_sound_player = $ButtonSound
+@onready var button_particles = $ButtonParticles
+
 var game_data := "user://game-stats.json"
 var leaderboard_path := "user://leaderboard.json"
 
@@ -119,6 +121,10 @@ func _on_return_game_stats_mouse_exited() -> void:
 	_exit_label($Leaderboard/ReturnGameStats/Label)
 	
 	
+func _emit_button_particles(b: TextureButton) -> void:
+		button_particles.global_position = Vector2(b.global_position.x + b.size.x / 2, b.global_position.y + b.size.y / 2)
+		button_particles.restart()
+	
 # On mouse hover style for label buttons
 func _enter_label(lb: Label) -> void:
 	lb.label_settings.font_color = Color("FFA000")
@@ -134,6 +140,8 @@ func _on_leaderboard_button_pressed() -> void:
 	
 	# Show leaderboard elements
 	get_tree().current_scene.get_node("Leaderboard").show()
+	
+	_emit_button_particles($GameOver/LeaderboardButton)
 
 
 func _on_return_game_stats_pressed() -> void:
@@ -143,3 +151,8 @@ func _on_return_game_stats_pressed() -> void:
 	# Show gamestats page elements
 	get_tree().current_scene.get_node("GameOver").show()
 	
+	_emit_button_particles($Leaderboard/ReturnGameStats)
+	
+
+func _on_main_menu_return_pressed() -> void:
+	_emit_button_particles($MainMenuReturn)

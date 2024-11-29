@@ -27,7 +27,8 @@ var alivebottles = []
 var bonusbottles = []
 
 var next_bottle_to_shoot = 1 # For the shooitng order system
-var bonus_combo = 1
+var bonus_combo = false
+var multiplier_divisor = 10 #how many to shoot until next score multiplier increase
 var score_time_on_screen = 15
 var score_current_time_on_screen = score_time_on_screen
 var num_bottles = 5 # How many bottles to spawn
@@ -91,6 +92,7 @@ func _process(_delta: float) -> void:
 		on_click_score.visible = false
 		
 	_update_streak_on_screen()
+	_update_multiplier_on_screen()
 	
 	#print(clicks)
 	#print(max_streak)
@@ -196,7 +198,7 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 	
 
 func _on_bottle_bottle_hit(bottle_obj: Bottle) -> void:
-	var score_to_add = $Score.update_score(hit_streak * bonus_combo) # Score Update :0
+	var score_to_add = $Score.update_score(hit_streak, multiplier_divisor, bonus_combo) # Score Update :0
 	var score_instance = scorescene.instantiate()
 	score_instance.position = get_global_mouse_position()
 	$Tweens.add_child(score_instance)
@@ -241,6 +243,47 @@ func _on_time_bottle_hit(bottle) -> void:
 	curr_bottles += 1 # neutralizes the extra bottleness
 	bonusbottles.remove_at(0)
 	_on_bottle_bottle_hit(bottle)
+
+func _on_combo_bottle_hit(bottle):
+	var announcement_instance = announcementscene.instantiate()
+	announcement_instance.position = get_global_mouse_position()
+	$Tweens.add_child(announcement_instance)
+	announcement_instance.text = str("+Combo")
+	
+	curr_bottles += 1 # neutralizes the extra bottleness
+	$BonusTimer.start()
+	$ScoreMultiplier/Label.set("theme_override_colors/font_color", Color.AQUA)
+	bonusbottles.remove_at(0)
+	_on_bottle_bottle_hit(bottle)
+	bonus_combo = true
+	
+func _on_bonus_timer_timeout() -> void:
+	bonus_combo = false # Replace with function body.
+	$ScoreMultiplier/Label.set("theme_override_colors/font_color", Color.WHITE)
+func _combo_over():
+	bonus_combo = false
+
+func _on_random_bottle_hit(bottle_obj):
+	
+	var announcement_instance = announcementscene.instantiate()
+	announcement_instance.position = get_global_mouse_position()
+	$Tweens.add_child(announcement_instance)
+	announcement_instance.text = str("Randomized!")
+	
+	# Shuffle the alivebottles list to create a new shooting order
+	alivebottles.shuffle()
+	
+	# Reassign the order numbers
+	for i in range(alivebottles.size()):
+		var bottle = alivebottles[i]
+		var new_order = next_bottle_to_shoot + i  # Start numbering from next_bottle_to_shoot so it doesnt start from one
+		bottle.set("order", new_order)  # Set the new order for each bottle
+		var label = bottle.get_node("Label")
+		label.text = str(new_order)  # Update the displayed order on the bottle's label
+	
+	curr_bottles += 1
+	bonusbottles.remove_at(0)
+	_on_bottle_bottle_hit(bottle_obj)
 
 func _on_shrink_bottle_hit(bottle) -> void:
 	var announcement_instance = announcementscene.instantiate()
@@ -411,44 +454,6 @@ func save_to_leaderboard():
 func _compare_scores(player1, player2):
 	return player1["Score"] > player2["Score"]
 	
-func _on_combo_bottle_hit(bottle):
-	var announcement_instance = announcementscene.instantiate()
-	announcement_instance.position = get_global_mouse_position()
-	$Tweens.add_child(announcement_instance)
-	announcement_instance.text = str("+Combo")
-	
-	bonus_combo = 2
-	curr_bottles += 1 # neutralizes the extra bottleness
-	$BonusTimer.start()
-	$Score/Label.set("theme_override_colors/font_color", Color.ROYAL_BLUE)
-	bonusbottles.remove_at(0)
-	_on_bottle_bottle_hit(bottle)
-	
-func _combo_over():
-	bonus_combo = 1
-
-func _on_random_bottle_hit(bottle_obj):
-	
-	var announcement_instance = announcementscene.instantiate()
-	announcement_instance.position = get_global_mouse_position()
-	$Tweens.add_child(announcement_instance)
-	announcement_instance.text = str("Randomized!")
-	
-	# Shuffle the alivebottles list to create a new shooting order
-	alivebottles.shuffle()
-	
-	# Reassign the order numbers
-	for i in range(alivebottles.size()):
-		var bottle = alivebottles[i]
-		var new_order = next_bottle_to_shoot + i  # Start numbering from next_bottle_to_shoot so it doesnt start from one
-		bottle.set("order", new_order)  # Set the new order for each bottle
-		var label = bottle.get_node("Label")
-		label.text = str(new_order)  # Update the displayed order on the bottle's label
-	
-	curr_bottles += 1
-	bonusbottles.remove_at(0)
-	_on_bottle_bottle_hit(bottle_obj)
-	
 func _on_timer_bar_game_over() -> void:
 	$BGMusic.volume_db *= 1.8
 	sound_controller.play_sound("game_over")
@@ -477,11 +482,12 @@ func _clear_bullet_holes() -> void:
 func _update_streak_on_screen() -> void:
 	$Streak/Label.text = "Streak: "+str(hit_streak)
 	
-
-func _on_bonus_timer_timeout() -> void:
-	bonus_combo = 1 # Replace with function body.
-	$Score/Label.set("theme_override_colors/font_color", Color.WHITE_SMOKE)
-
+func _update_multiplier_on_screen() -> void:
+	var multiplier = floor(hit_streak/multiplier_divisor) + 1
+	
+	if bonus_combo:
+		multiplier = multiplier * 2
+	$ScoreMultiplier/Label.text = "x"+str(multiplier)
 
 #menu things
 

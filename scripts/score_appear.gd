@@ -6,7 +6,7 @@ func _ready() -> void:
 	var tween = get_tree().create_tween()
 
 	# Animate the position to move up
-	tween.tween_property(self, "position", Vector2(position.x, position.y-100), .75).set_trans(Tween.TRANS_BACK)
+	tween.tween_property(self, "position", Vector2(position.x, position.y-100), 1).set_trans(Tween.TRANS_BACK)
 
 	# Animate the modulate property to fade out (assuming modulate is fully opaque initially)
 	tween.tween_property(self, "modulate", Color(1, 1, 1, 0), 1.0)

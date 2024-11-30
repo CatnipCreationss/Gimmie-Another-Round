@@ -34,6 +34,7 @@ var score_current_time_on_screen = score_time_on_screen
 var num_bottles = 5 # How many bottles to spawn
 var curr_bottles = 0 #How many bottles currently in the scene
 var round_transition = false
+var shrink = false
 
 # For stats and streaks
 var clicks = float()
@@ -298,10 +299,10 @@ func _on_shrink_bottle_hit(bottle) -> void:
 	
 	for bot in alivebottles:
 		bot.scale *= .5
-		bot.position -= Vector2(0,-20)
+		bot.position -= Vector2(0,-19)
 	for bot in bonusbottles:
 		bot.scale *= .5
-		bot.position -= Vector2(0,-20)
+		bot.position -= Vector2(0,-19)
 	
 	
 	curr_bottles += 1 # neutralizes the extra bottleness
@@ -328,7 +329,7 @@ func _on_bottle_bottle_miss() -> void:
 	
 var stop_pos := 0.0
 func _spawn_new_round() -> void:
-	
+	shrink = false
 	#Round Transition!!
 	$GimmeAnotherRoundDisplay/RoundFX.play_sound() 
 	$GimmeAnotherRoundDisplay.visible = true

@@ -13,6 +13,8 @@ var order = 0  # Sets the order on which it has to get shot
 var is_moving = false
 var is_math = false
 var has_health = false
+var chaos = false
+
 
 
 signal bottle_hit #Bottle hit signal

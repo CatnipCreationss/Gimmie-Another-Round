@@ -226,7 +226,7 @@ func _on_bottle_bottle_hit(bottle_obj: Bottle) -> void:
 	
 	
 	# If no bottles left, start new round
-	if curr_bottles == 0:
+	if curr_bottles == 0 and bottle_obj.chaos == false:
 		for bottle in bonusbottles:
 			bonusbottles.erase(bottle)
 			bottle.queue_free()

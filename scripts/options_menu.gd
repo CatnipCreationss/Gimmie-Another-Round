@@ -72,5 +72,6 @@ func _on_yes_button_down() -> void:
 
 func _on_no_button_down() -> void:
 	button_sound_player.play()
+	Globals.game_paused = false
 	await get_tree().create_timer(0.2).timeout
 	get_tree().change_scene_to_packed(dest_scene)

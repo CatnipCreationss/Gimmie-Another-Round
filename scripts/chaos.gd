@@ -15,7 +15,11 @@ func spawn_bottles(count):
 		totalspawn += topspawn
 	if round_number >= 21:
 		totalspawn += seatspawn
-
+	if round_number % 5 == 0:
+		num_bottles += 1
+		Globals.update_number_of_bottles(num_bottles)
+		count += 1 
+	$TimerBar.increase_difficulty(round_number) 
 	# Iterate and spawn only bonus bottles
 	for i in range(count):
 		if totalspawn.size() == 0:
@@ -25,16 +29,16 @@ func spawn_bottles(count):
 		var bottle_type = Bottle.bottle_type.random
 		match randi_range(1, 4): # if 4 nothing happens so the default is shrink to make it harder haha
 			1:
-				bottle_type = Bottle.bottle_type.random
+				bottle_type = Bottle.bottle_type.time_inc
 			2:
-				bottle_type = Bottle.bottle_type.random
+				bottle_type = Bottle.bottle_type.combo
 			3:
-				bottle_type = Bottle.bottle_type.random
+				bottle_type = Bottle.bottle_type.shrink
 		
 		# Create a bottle instance with the selected type
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
 		$Bottles.add_child(bottle_instance)
-		alivebottles.append(bottle_instance)
+		#alivebottles.append(bottle_instance)
 		var label = bottle_instance.get_node("Label")
 		label.text = str(i + 1)
 		bottle_instance.set("order", i + 1)
@@ -77,25 +81,25 @@ func _on_bottle_bottle_hit(bottle_obj: Bottle) -> void:
 	var score_instance = scorescene.instantiate()
 	score_instance.position = get_global_mouse_position()
 	$Tweens.add_child(score_instance)
-
+	
 	if bottle_obj.type == Bottle.bottle_type.combo:
 		sound_controller.play_sound("combo_bottle")
 	elif bottle_obj.type == Bottle.bottle_type.time_inc:
 		sound_controller.play_sound("bonus_time")
 	else:
 		sound_controller.play_sound("break_bottle")
-
+		
 	score_instance.text = "+" + str(score_to_add)
-
+	
 	# Handle bottle state updates
 	curr_bottles -= 1
 	clicks += 1
 	hit_streak += 1
-
+	
 	# Safely remove the bottle from alivebottles
 	if bottle_obj in alivebottles:
 		alivebottles.erase(bottle_obj)
-
+		
 	if curr_bottles == 0:
 		_spawn_new_round()
 
@@ -136,20 +140,28 @@ func _combo_over():
 
 func _on_random_bottle_hit(bottle_obj):
 	
+	for i in alivebottles:
+		print(i.order)
+		print(888)
+	
 	var announcement_instance = announcementscene.instantiate()
 	announcement_instance.position = get_global_mouse_position()
 	$Tweens.add_child(announcement_instance)
 	announcement_instance.text = str("Randomized!")
 	
 	# Shuffle the alivebottles list to create a new shooting order
-	alivebottles.shuffle()
 	
 	_on_bottle_bottle_hit(bottle_obj)
+	
+	# Filter alivebottles to include only valid, active bottles
+	alivebottles.shuffle()
+	
 	# Reassign the order numbers
 	for i in range(alivebottles.size()):
+		#print(i)
 		var bottle = alivebottles[i]
-		var new_order = next_bottle_to_shoot + i  # Start numbering from next_bottle_to_shoot so it doesnt start from one
-		bottle_obj.set("order", new_order)  # Set the new order for each bottle
+		var new_order = next_bottle_to_shoot + i+1  # Start numbering from next_bottle_to_shoot so it doesnt start from one
+		bottle.set("order", new_order)  # Set the new order for each bottle
 		var label = bottle.get_node("Label")
 		label.text = str(new_order)  # Update the displayed order on the bottle's label
 	
@@ -161,20 +173,20 @@ func _on_shrink_bottle_hit(bottle) -> void:
 	announcement_instance.position = get_global_mouse_position()
 	$Tweens.add_child(announcement_instance)
 	announcement_instance.text = str("Shrink!")
-
+	
 	_on_bottle_bottle_hit(bottle)
-
+	
 	if shrink == false:
 		shrink = true
 		for i in range(alivebottles.size()):
 			var bot = alivebottles[i]
 			if bot and bot.is_inside_tree(): # Ensure the bottle is valid and still in the scene
-				bot.scale *= .6
-				bot.position -= Vector2(0, -12)
+				bot.scale *= .5
+				bot.position -= Vector2(0, -20)
 	else:
 		shrink = false
 		for i in range(alivebottles.size()):
 			var bot = alivebottles[i]
 			if bot and bot.is_inside_tree():
-				bot.scale /= .6
-				bot.position += Vector2(0, -12)
+				bot.scale /= .5
+				bot.position += Vector2(0, -20)

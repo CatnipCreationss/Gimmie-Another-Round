@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://uagnsdasj2ca"]
 
 [ext_resource type="PackedScene" uid="uid://yo58anw51o4i" path="res://scenes/root.tscn" id="1_7dkqr"]
-[ext_resource type="Script" path="res://scenes/chaos.gd" id="2_ite1e"]
+[ext_resource type="Script" path="res://scripts/chaos.gd" id="2_ite1e"]
 
 [node name="Chaos" instance=ExtResource("1_7dkqr")]
 script = ExtResource("2_ite1e")

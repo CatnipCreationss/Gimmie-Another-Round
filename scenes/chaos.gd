@@ -6,8 +6,7 @@ func _ready():
 	var chaos = true
 	print(1)
 	bottlescene = preload("res://scenes/chaos_bottle.tscn")
-	#super() # I just want one change, this calls the rest of the function from the inherited script
-	super._ready()
+	super._ready() # I just want one change, this calls the rest of the function from the inherited script
 # Override the spawn_bottles method to spawn only bonus bottles.
 func spawn_bottles(count):
 	var totalspawn = leftspawn + centerspawn + rightspawn

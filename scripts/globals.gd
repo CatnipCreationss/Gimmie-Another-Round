@@ -4,6 +4,8 @@ var player_name = ""
 var number_of_bottles := 5
 var game_paused = false
 var music_on := true
+enum GameModes {NORMAL, CHAOS}
+var game_mode := GameModes.NORMAL
 
 
 func set_player_name(name: String):
@@ -11,3 +13,4 @@ func set_player_name(name: String):
 
 func update_number_of_bottles(n: int):
 	number_of_bottles = n
+	

@@ -1,7 +1,6 @@
 extends Node2D
 
 var path := "user://game-stats.json"
-var leaderboard_path := "user://leaderboard.json"
 
 var bottlescene = preload("res://scenes/bottle.tscn")
 
@@ -49,6 +48,7 @@ var game_start_time : float = 0.0
 var game_end_time : float = 0.0
 
 var game_paused = false
+var game_mode = Globals.game_mode
 
 func _ready():
 	var custom_cursor = load("res://assets/target.png") # Variable for the mouse image
@@ -410,7 +410,13 @@ func save_to_file():
 	file.close()
 	
 func save_to_leaderboard():
+	var leaderboard_path := ""
 	
+	if game_mode == Globals.GameModes.NORMAL:
+		leaderboard_path = "user://normal_leaderboard.json"
+	elif game_mode == Globals.GameModes.CHAOS:
+		leaderboard_path = "user://chaos_leaderboard.json"
+		
 	var final_score := int($Score/Label.text)
 	var player_info= {
 		"Name" : Globals.player_name,

@@ -6,7 +6,6 @@ class_name MainMenu
 @onready var leaderboard = $Leaderboard/Statistics
 @onready var button_particles = $ButtonParticles
 
-var leaderboard_path := "user://leaderboard.json"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -214,18 +213,26 @@ func _construct_player_string(data_dict : Dictionary) -> String:
 	
 	
 func _display_leaderboard() -> void:
+	var leaderboard_path := ""
+	
+	if Globals.game_mode == Globals.GameModes.NORMAL:
+		leaderboard_path = "user://normal_leaderboard.json"
+	elif Globals.game_mode == Globals.GameModes.CHAOS:
+		leaderboard_path = "user://chaos_leaderboard.json"
+		
 	# Read stored data from JSON file
 	var file_string = FileAccess.get_file_as_string(leaderboard_path)
 	var data_list = JSON.parse_string(file_string)
 	
-	for i in range(min(data_list.size(), 10)):
-		leaderboard.append_text(str(i+1) + ".  " + _construct_player_string(data_list[i]) + "\n")
-	
-	# Display missing entries if there are less than 10 entries in the dictionary
-	if (data_list.size() < 10):
-		var missing = 10 - data_list.size()
-		for i in range(missing):
-			leaderboard.append_text(str(11 - missing + i) + ".  " + "---" + "\n")
+	if data_list != null:
+		for i in range(min(data_list.size(), 10)):
+			leaderboard.append_text(str(i+1) + ".  " + _construct_player_string(data_list[i]) + "\n")
+		
+		# Display missing entries if there are less than 10 entries in the dictionary
+		if (data_list.size() < 10):
+			var missing = 10 - data_list.size()
+			for i in range(missing):
+				leaderboard.append_text(str(11 - missing + i) + ".  " + "---" + "\n")
 
 
 func _on_options_menu_button_button_down() -> void:

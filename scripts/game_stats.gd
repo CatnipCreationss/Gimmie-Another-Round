@@ -10,7 +10,6 @@ extends Control
 @onready var gunshot_audio = $ShootSound
 
 var game_data := "user://game-stats.json"
-var leaderboard_path := "user://leaderboard.json"
 var bullet_hole_scene = preload("res://scenes/bullethole.tscn")
 
 
@@ -98,6 +97,13 @@ func _construct_player_string(data_dict : Dictionary) -> String:
 	
 	
 func _display_leaderboard() -> void:
+	var leaderboard_path := ""
+	
+	if Globals.game_mode == Globals.GameModes.NORMAL:
+		leaderboard_path = "user://normal_leaderboard.json"
+	elif Globals.game_mode == Globals.GameModes.CHAOS:
+		leaderboard_path = "user://chaos_leaderboard.json"
+		
 	# Read stored data from JSON file
 	var file_string = FileAccess.get_file_as_string(leaderboard_path)
 	var data_list = JSON.parse_string(file_string)

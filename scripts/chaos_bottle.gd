@@ -10,13 +10,12 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 			if order == get_parent().get_parent().get("next_bottle_to_shoot"):
 				$HealthBar.value -= 1
 			else:
-				print(777)
 				emit_signal("bottle_miss")
 			#$HealthBar
 			#print(get_parent().get_parent().get("next_bottle_to_shoot"))
 			if $HealthBar.value <= 0:
 				if type == bottle_type.normal and order == get_parent().get_parent().get("next_bottle_to_shoot"): # Goes to the parent node, the root/main scene. Checks if the bottle "order" is the scene "order" so ensure the right bottle is deleted and the others aren't
-					print("Correct bottle: " + str(order)) # Debugging
+					#print("Correct bottle: " + str(order)) # Debugging
 					get_parent().get_parent().set("next_bottle_to_shoot", order + 1)  # Increment the next bottle number pn the root node
 					queue_free()  # Despawn the bottle
 					
@@ -40,4 +39,4 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 					queue_free()
 				else:
 					emit_signal("bottle_miss")
-					print("Wrong bottle: " + str(order)) # Debugging
+					#print("Wrong bottle: " + str(order)) # Debugging

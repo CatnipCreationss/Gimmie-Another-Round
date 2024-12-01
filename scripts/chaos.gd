@@ -4,7 +4,7 @@ extends "res://scripts/root.gd"
 
 func _ready():
 	var chaos = true
-	print(1)
+	#print(1)
 	bottlescene = preload("res://scenes/chaos_bottle.tscn")
 	super._ready() # I just want one change, this calls the rest of the function from the inherited script
 # Override the spawn_bottles method to spawn only bonus bottles.
@@ -154,10 +154,9 @@ func _combo_over():
 
 func _on_random_bottle_hit(bottle_obj):
 	
-	for i in alivebottles:
-		print(i.order)
-		print(888)
-	
+	#for i in alivebottles:
+		##print(i.order)
+		#print(888)
 	var announcement_instance = announcementscene.instantiate()
 	announcement_instance.position = get_global_mouse_position()
 	$Tweens.add_child(announcement_instance)

@@ -37,10 +37,20 @@ func spawn_bottles(count):
 		
 		# Create a bottle instance with the selected type
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
+		if round_number >= 2 and randi_range(0, 4) == 0:
+			bottle_instance.is_math = true
+		if round_number >= 3 and randi_range(0, 4) == 0:
+			bottle_instance.is_math = true
+		if round_number >= 4 and randi_range(0, 4) == 0:
+			bottle_instance.is_math = true
 		$Bottles.add_child(bottle_instance)
 		#alivebottles.append(bottle_instance)
 		var label = bottle_instance.get_node("Label")
 		label.text = str(i + 1)
+		if bottle_instance.is_math:
+			var curr_num = int(label.text)
+			var random_num = randi_range(1, int(label.text))
+			label.text = (str(curr_num-random_num) + " + " + str(random_num))
 		bottle_instance.set("order", i + 1)
 		curr_bottles += 1
 	# Log that only bonus bottles were spawned

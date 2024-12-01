@@ -37,11 +37,11 @@ func spawn_bottles(count):
 		
 		# Create a bottle instance with the selected type
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
-		if round_number >= 2 and randi_range(0, 4) == 0:
-			bottle_instance.is_math = true
-		if round_number >= 3 and randi_range(0, 4) == 0:
-			bottle_instance.is_math = true
-		if round_number >= 4 and randi_range(0, 4) == 0:
+		if round_number >= 5 and randi_range(0, 4) == 0:
+			bottle_instance.is_moving = true
+		if round_number >= 10 and randi_range(0, 4) == 0:
+			bottle_instance.has_health = true
+		if round_number >= 15 and randi_range(0, 4) == 0:
 			bottle_instance.is_math = true
 		$Bottles.add_child(bottle_instance)
 		#alivebottles.append(bottle_instance)
@@ -71,15 +71,19 @@ func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) 
 		alivebottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.time_inc:
 		bottle_instance.connect("time_inc", _on_time_bottle_hit.bind(bottle_instance))
+		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss)
 		alivebottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.combo:
 		bottle_instance.connect("combo", _on_combo_bottle_hit.bind(bottle_instance))
+		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss)
 		alivebottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.random:
 		bottle_instance.connect("random", _on_random_bottle_hit.bind(bottle_instance))
+		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss)
 		alivebottles.append(bottle_instance)
 	elif bottle_type == Bottle.bottle_type.shrink:
 		bottle_instance.connect("shrink", _on_shrink_bottle_hit.bind(bottle_instance))
+		bottle_instance.connect("bottle_miss", _on_bottle_bottle_miss)
 		alivebottles.append(bottle_instance)
 	
 	return bottle_instance

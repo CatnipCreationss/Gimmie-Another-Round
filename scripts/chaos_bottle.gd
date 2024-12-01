@@ -1,18 +1,16 @@
 extends "res://scripts/bottle.gd"
 
 func _ready() -> void:
-	var chaos = true
-	print(2)
 	super._ready()
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if !Globals.game_paused:
 		if event is InputEventMouseButton and event.pressed:
-			print(999)
 			# Check if this is the correct bottle to shoot\
-			if order == get_parent().get_parent().get("next_bottle_to_shoot") or type != bottle_type.normal:
+			if order == get_parent().get_parent().get("next_bottle_to_shoot"):
 				$HealthBar.value -= 1
 			else:
+				print(777)
 				emit_signal("bottle_miss")
 			#$HealthBar
 			#print(get_parent().get_parent().get("next_bottle_to_shoot"))

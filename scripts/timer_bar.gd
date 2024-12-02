@@ -74,8 +74,7 @@ func increase_difficulty(round: int) -> void:
 
 func increase_time_time_bottle() -> void:
 	flip_timer = true
-	await get_tree().create_timer(2.5).timeout
-	flip_timer = false
+	$TimeTimer.start()
 		
 func stop_timer() -> void:
 	stop_time = true
@@ -85,6 +84,9 @@ func restart_timer() -> void:
 	var game_on = true
 	var red_time_decrease_constant := time_decrease_constant * 0.70 #have to recalculate bc time_decrease_constant changes in root.gd as rounds go up
 	current_time = full_time
+	$TimeTimer.stop() # Makes it so the timer inc doesnt go between rounds
+	$TimeTimer.wait_time = 2.5
+	_on_time_timer_timeout()
 
 func play_ticking_sound():
 	if (default_color == Color.ORANGE_RED or default_color == Color.AQUA) and !$AudioStreamPlayer2D.playing:
@@ -92,3 +94,7 @@ func play_ticking_sound():
 	elif default_color != Color.ORANGE_RED:
 		$AudioStreamPlayer2D.stop()
 	
+
+
+func _on_time_timer_timeout() -> void:
+	flip_timer = false

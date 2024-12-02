@@ -262,6 +262,9 @@ color = Color(0.462745, 0.32549, 0.223529, 1)
 stream = ExtResource("8_0bcjt")
 bus = &"Sound"
 
+[node name="TimeTimer" type="Timer" parent="TimerBar"]
+wait_time = 2.5
+
 [node name="BonusTimer" type="Timer" parent="."]
 wait_time = 5.0
 
@@ -504,6 +507,7 @@ visible = false
 z_index = 3
 
 [connection signal="game_over" from="TimerBar" to="." method="_on_timer_bar_game_over"]
+[connection signal="timeout" from="TimerBar/TimeTimer" to="TimerBar" method="_on_time_timer_timeout"]
 [connection signal="timeout" from="BonusTimer" to="." method="_on_bonus_timer_timeout"]
 [connection signal="timeout" from="BonusTimer" to="BonusTimer" method="_on_timeout"]
 [connection signal="input_event" from="Area2D" to="." method="miss_bottle"]

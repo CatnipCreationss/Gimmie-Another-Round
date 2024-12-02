@@ -267,8 +267,8 @@ func _on_combo_bottle_hit(bottle):
 func _on_bonus_timer_timeout() -> void:
 	bonus_combo = false # Replace with function body.
 	$ScoreMultiplier/Label.set("theme_override_colors/font_color", Color.WHITE)
-func _combo_over():
-	bonus_combo = false
+#func _combo_over():
+	#bonus_combo = false
 
 func _on_random_bottle_hit(bottle_obj):
 	
@@ -333,6 +333,13 @@ var stop_pos := 0.0
 func _spawn_new_round() -> void:
 	shrink = false
 	#Round Transition!!
+	
+	$BonusTimer.stop()
+	$BonusTimer.wait_time = 5
+	_on_bonus_timer_timeout()
+	
+	
+	
 	$GimmeAnotherRoundDisplay/RoundFX.play_sound() 
 	$GimmeAnotherRoundDisplay.visible = true
 	$TimerBar.stop_timer()

@@ -19,10 +19,12 @@ func _process(delta: float) -> void:
 		$MusicButton/MusicOn.visible = true
 	else:
 		$MusicButton/MusicOn.visible = false
+		
 	if Globals.sound_on:
 		$SoundButton/SoundOn.visible = true
 	else:
 		$SoundButton/SoundOn.visible = false
+	emit_signal("check_sound")
 
 
 func _on_music_button_button_down() -> void:

@@ -554,4 +554,7 @@ func _emit_shoot_particles() -> void:
 		shoot_particles.restart()
 
 func _on_options_menu_check_sound() -> void:
-	AudioServer.set_bus_mute(Globals.sound_bus, not AudioServer.is_bus_mute(Globals.sound_bus)) 
+	if Globals.sound_on:
+		AudioServer.set_bus_mute(Globals.sound_bus, false) 
+	else:
+		AudioServer.set_bus_mute(Globals.sound_bus, true) 

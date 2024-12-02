@@ -222,17 +222,21 @@ func _display_leaderboard() -> void:
 		
 	# Read stored data from JSON file
 	var file_string = FileAccess.get_file_as_string(leaderboard_path)
-	var data_list = JSON.parse_string(file_string)
 	
-	if data_list != null:
-		for i in range(min(data_list.size(), 10)):
-			leaderboard.append_text(str(i+1) + ".  " + _construct_player_string(data_list[i]) + "\n")
+	if  file_string != null and file_string != "":
+		var data_list = JSON.parse_string(file_string)
 		
-		# Display missing entries if there are less than 10 entries in the dictionary
-		if (data_list.size() < 10):
-			var missing = 10 - data_list.size()
-			for i in range(missing):
-				leaderboard.append_text(str(11 - missing + i) + ".  " + "---" + "\n")
+		if data_list != null:
+			for i in range(min(data_list.size(), 10)):
+				leaderboard.append_text(str(i+1) + ".  " + _construct_player_string(data_list[i]) + "\n")
+			
+			# Display missing entries if there are less than 10 entries in the dictionary
+			if (data_list.size() < 10):
+				var missing = 10 - data_list.size()
+				for i in range(missing):
+					leaderboard.append_text(str(11 - missing + i) + ".  " + "---" + "\n")
+	else:
+		leaderboard.append_text("[center][color=black]Looks like no one has played a game yet...[/color][center]")
 
 
 func _on_options_menu_button_button_down() -> void:

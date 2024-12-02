@@ -1,14 +1,15 @@
 extends TextureButton
 
 @export var dest_scene : PackedScene
+#var dest_scene := preload("res://scenes/mainMenu.tscn")
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	assert(dest_scene)
-	
 	# Must reload the scene in case it was previously unloaded (in which it would have no children)
 	dest_scene = ResourceLoader.load(dest_scene.resource_path)
+	#var dest_scene = load("res://scenes/mainMenu.tscn")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -230,7 +230,6 @@ func _is_hit_on_background(event: InputEventMouse) -> bool:
 		var bh = b.size.y
 		
 		if ex >= bx and ex <= bx + bw and ey >= by and ey <= by + by:
-			print("on button")
 			return false
 
 	return true

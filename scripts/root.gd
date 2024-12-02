@@ -380,7 +380,8 @@ func save_to_file():
 	
 	#Saves current game stats and checks if we beat our prev score. If we did it updates our best game stats.
 	#File is saved in user folder. To find it follow Project->Open user data folder
-
+	var game_mode = Globals.GameModes.keys()[Globals.game_mode]
+	
 	var current_game_stats = {
 		"Score" : int($Score/Label.text),
 		"Total Clicks" : clicks,
@@ -390,20 +391,32 @@ func save_to_file():
 		"Total Misses" : misses
 	} 
 	
-	var game_stats = {
+	var game_mode_stats = {
 		"Last Game" : current_game_stats,
 		"Best Game" : current_game_stats
 	}
 	
+	var game_stats = {}
+	
+	if Globals.game_mode == Globals.GameModes.NORMAL:
+		game_stats["NORMAL"] = game_mode_stats
+	else:
+		game_stats["CHAOS"] = game_mode_stats
+	
+	
 	var file = FileAccess.open(path, FileAccess.READ)
 	#if file exists and has data in it, read existing stats and store them in game_stats
+	print( game_stats[game_mode].size())
 	if file != null and file.get_as_text() != "":
 		game_stats = JSON.parse_string(file.get_as_text())
-		#update Best Game stats if the score is higher
-		if game_stats["Best Game"]["Score"] < current_game_stats["Score"]:
-				game_stats["Best Game"] = current_game_stats
-		game_stats["Last Game"] = current_game_stats 
-				
+		if game_mode not in game_stats.keys():
+			game_stats[game_mode] = game_mode_stats
+		else:
+			#update Best Game stats if the score is higher
+			if game_stats[game_mode]["Best Game"]["Score"] < current_game_stats["Score"]:
+				game_stats[game_mode]["Best Game"] = current_game_stats
+			game_stats[game_mode]["Last Game"] = current_game_stats
+
 	#We open the file in WRITE mode (we will overwrite)
 	file = FileAccess.open(path, FileAccess.WRITE)
 	file.store_string(JSON.stringify(game_stats))

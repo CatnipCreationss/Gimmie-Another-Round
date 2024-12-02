@@ -31,7 +31,8 @@ func _process(delta: float) -> void:
 func _display_stats() -> void:
 	# Read stored data from JSON file
 	var file_string = FileAccess.get_file_as_string(game_data)
-	var data_dict = JSON.parse_string(file_string)
+	var game_data =  JSON.parse_string(file_string)
+	var data_dict = game_data[Globals.GameModes.keys()[Globals.game_mode]]
 	
 	# Output last game stats
 	var game_stat_str = _construct_dict_string(data_dict["Last Game"])

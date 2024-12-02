@@ -64,7 +64,11 @@ func _ready():
 	print("Player Name: " + Globals.player_name)
 	game_start_time = Time.get_ticks_msec()
 	
-
+	#manually setting the bus
+	$TimerBar/AudioStreamPlayer2D.bus = "Sound"
+	$SoundEffects.bus = "Sound"
+	$GimmeAnotherRoundDisplay/RoundFX.bus = "Sound"
+	
 
 # Organize spawn points!
 func initialize_spawn_points():

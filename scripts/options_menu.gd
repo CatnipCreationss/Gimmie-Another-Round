@@ -11,7 +11,8 @@ var sounds_playing = true
 
 func _ready() -> void:
 	self.visible = false
-
+	$ButtonSound.bus = "Sound"
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if Globals.music_on:

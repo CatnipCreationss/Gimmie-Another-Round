@@ -26,6 +26,8 @@ func _ready() -> void:
 	else:
 		name_field.text = Globals.player_name
 		
+	#manually setting bus
+	$ButtonSound.bus = "Sound"
 	
 		
 

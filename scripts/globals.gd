@@ -8,7 +8,7 @@ var sound_on := true
 var sound_bus := AudioServer.get_bus_index("Sound")
 enum GameModes {NORMAL, CHAOS}
 var game_mode := GameModes.NORMAL
-	
+
 func set_player_name(name: String):
 	player_name = name
 

@@ -250,7 +250,6 @@ func _display_leaderboard(leaderboard_path : String) -> void:
 func _on_options_menu_button_button_down() -> void:
 	$ButtonSound.play()
 	Globals.music_on = not Globals.music_on
-	
 
 func _on_classic_button_mouse_entered() -> void:
 	_enter_label($UI/ClassicButton/ClassicModeLabel)

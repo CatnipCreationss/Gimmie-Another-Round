@@ -138,10 +138,10 @@ metadata/_edit_use_anchors_ = true
 [node name="UI" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 86.0
-offset_top = 14.0
-offset_right = 1445.0
-offset_bottom = 1014.0
+offset_left = -1.0
+offset_top = 1.0
+offset_right = 1358.0
+offset_bottom = 1001.0
 focus_mode = 2
 metadata/_edit_use_anchors_ = true
 
@@ -628,7 +628,6 @@ autoplay = true
 stream = ExtResource("11_tacvn")
 volume_db = 3.0
 pitch_scale = 1.4
-bus = &"Sound"
 
 [node name="ButtonParticles" type="CPUParticles2D" parent="."]
 emitting = false

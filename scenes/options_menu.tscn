@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://bkp4kd4iax7r0"]
+[gd_scene load_steps=21 format=3 uid="uid://dgoks7i3tpxsi"]
 
 [ext_resource type="Texture2D" uid="uid://cd58qnwtksuob" path="res://assets/board-background.png" id="1_ks7oy"]
 [ext_resource type="Script" path="res://scripts/options_menu.gd" id="1_rqahf"]
@@ -293,7 +293,6 @@ autowrap_mode = 1
 
 [node name="ButtonSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("10_i8s3d")
-bus = &"Sound"
 
 [connection signal="button_down" from="ResumeButton" to="." method="_on_resume_button_button_down"]
 [connection signal="button_down" from="SoundButton" to="." method="_on_sound_button_button_down"]

@@ -4,6 +4,7 @@ extends Node2D
 @onready var button_sound_player = $ButtonSound
 
 signal check_music
+signal check_sound
 signal resume_game
 
 var sounds_playing = true
@@ -17,6 +18,11 @@ func _process(delta: float) -> void:
 		$MusicButton/MusicOn.visible = true
 	else:
 		$MusicButton/MusicOn.visible = false
+	if Globals.sound_on:
+		$SoundButton/SoundOn.visible = true
+	else:
+		$SoundButton/SoundOn.visible = false
+
 
 func _on_music_button_button_down() -> void:
 	button_sound_player.play()
@@ -35,11 +41,13 @@ func _on_resume_button_button_down() -> void:
 
 func _on_sound_button_button_down() -> void:
 	button_sound_player.play()
-	sounds_playing = not sounds_playing
-	if sounds_playing:
+	
+	Globals.sound_on = not Globals.sound_on
+	if Globals.sound_on:
 		$SoundButton/SoundOn.visible = true
 	else:
 		$SoundButton/SoundOn.visible = false
+	emit_signal("check_sound")
 
 
 func _on_main_menu_button_button_down() -> void:
@@ -49,6 +57,8 @@ func _on_main_menu_button_button_down() -> void:
 	$Music.visible = false
 	$MainMenuButton.visible = false
 	$Pause.visible = false
+	$Sound.visible = false
+	$SoundButton.visible = false
 	
 	$Warning.visible= true
 	$Warning/Label.visible = true
@@ -63,6 +73,8 @@ func _on_yes_button_down() -> void:
 	$Music.visible = true
 	$MainMenuButton.visible = true
 	$Pause.visible = true
+	$Sound.visible = true
+	$SoundButton.visible = true
 	
 	$Warning.visible= false
 	$Warning/Label.visible = false

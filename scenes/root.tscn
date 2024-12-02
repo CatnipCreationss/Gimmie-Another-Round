@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cowloxckdpha7" path="res://scenes/bottle_wall.tscn" id="8_xgmky"]
 [ext_resource type="AudioStream" uid="uid://c65d2njranjrq" path="res://assets/gamemusic.ogg" id="9_wm7dq"]
 [ext_resource type="Script" path="res://scripts/round_fx.gd" id="11_ibyjd"]
-[ext_resource type="PackedScene" uid="uid://dgoks7i3tpxsi" path="res://scenes/options_menu.tscn" id="12_w2l1r"]
+[ext_resource type="PackedScene" uid="uid://bkp4kd4iax7r0" path="res://scenes/options_menu.tscn" id="12_w2l1r"]
 [ext_resource type="Texture2D" uid="uid://bbt04sy4yvxce" path="res://assets/pause.png" id="13_qeu2f"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fatx4"]
@@ -260,6 +260,7 @@ color = Color(0.462745, 0.32549, 0.223529, 1)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TimerBar"]
 stream = ExtResource("8_0bcjt")
+bus = &"Sound"
 
 [node name="BonusTimer" type="Timer" parent="."]
 wait_time = 5.0
@@ -387,6 +388,7 @@ metadata/_edit_use_anchors_ = true
 stream = SubResource("AudioStream_3tmw0")
 volume_db = 0.99
 attenuation = 2.82842
+bus = &"Sound"
 script = ExtResource("7_tla1y")
 
 [node name="BottleWalls" type="Node" parent="."]
@@ -472,6 +474,7 @@ vertical_alignment = 2
 
 [node name="RoundFX" type="AudioStreamPlayer2D" parent="GimmeAnotherRoundDisplay"]
 volume_db = -2.0
+bus = &"Sound"
 script = ExtResource("11_ibyjd")
 
 [node name="BGMusic" type="AudioStreamPlayer2D" parent="."]
@@ -507,4 +510,5 @@ z_index = 3
 [connection signal="finished" from="GimmeAnotherRoundDisplay/RoundFX" to="." method="_on_round_fx_finished"]
 [connection signal="button_down" from="OptionsMenuButton" to="." method="_on_options_menu_button_button_down"]
 [connection signal="check_music" from="OptionsMenu" to="." method="_on_options_menu_check_music"]
+[connection signal="check_sound" from="OptionsMenu" to="." method="_on_options_menu_check_sound"]
 [connection signal="resume_game" from="OptionsMenu" to="." method="_on_options_menu_resume_game"]

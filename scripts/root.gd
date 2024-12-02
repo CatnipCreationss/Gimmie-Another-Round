@@ -528,3 +528,6 @@ func _on_options_menu_check_music() -> void:
 func _emit_shoot_particles() -> void:
 		shoot_particles.global_position = get_global_mouse_position()
 		shoot_particles.restart()
+
+func _on_options_menu_check_sound() -> void:
+	AudioServer.set_bus_mute(Globals.sound_bus, not AudioServer.is_bus_mute(Globals.sound_bus)) 

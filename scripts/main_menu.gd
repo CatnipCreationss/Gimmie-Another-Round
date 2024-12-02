@@ -41,6 +41,11 @@ func _process(_delta: float) -> void:
 		$MusicOption/Label.visible = true
 	else:
 		$MusicOption/Label.visible = false
+		
+	if Globals.sound_on:
+		$SoundOption/Label.visible = true
+	else:
+		$SoundOption/Label.visible = false
 
 # Go to credits
 func _on_credits_button_pressed() -> void:
@@ -320,3 +325,10 @@ func _on_leaderboard_classic_button_pressed() -> void:
 	
 	_exit_label($Leaderboard/LeaderboardChaosButton/ChaosModeLabel)
 	$Leaderboard/LeaderboardChaosButton/ChaosSelect.hide()
+
+
+func _on_sound_option_button_down() -> void:
+	$ButtonSound.play()
+	Globals.sound_on = not Globals.sound_on
+	AudioServer.set_bus_mute(Globals.sound_bus, not AudioServer.is_bus_mute(Globals.sound_bus)) 
+	

@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://l0grraw0kyyy"]
+[gd_scene load_steps=26 format=3 uid="uid://l0grraw0kyyy"]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_2ahu4"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_l73e8"]
@@ -66,6 +66,15 @@ expand_margin_bottom = 20.0
 font = ExtResource("1_l73e8")
 font_size = 20
 
+[sub_resource type="LabelSettings" id="LabelSettings_ptvo2"]
+font = ExtResource("8_dytvi")
+font_size = 20
+font_color = Color(1, 0.627451, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2kxyt"]
+font = ExtResource("8_dytvi")
+font_size = 20
+
 [sub_resource type="LabelSettings" id="LabelSettings_mcnfs"]
 font = ExtResource("1_l73e8")
 font_size = 40
@@ -104,14 +113,16 @@ offset_bottom = 1028.0
 texture = ExtResource("2_r4rlf")
 expand_mode = 1
 stretch_mode = 4
+metadata/_edit_use_anchors_ = true
 
 [node name="Graphics" type="Node2D" parent="."]
 
 [node name="Label" type="Label" parent="Graphics"]
 texture_filter = 1
 offset_left = -1.0
+offset_top = -83.0
 offset_right = 1357.0
-offset_bottom = 850.0
+offset_bottom = 767.0
 text = "<   GIMME   > 
 
 
@@ -123,6 +134,7 @@ ANOTHER ROUND!"
 label_settings = SubResource("LabelSettings_obhl3")
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="UI" type="Control" parent="."]
 layout_mode = 3
@@ -130,14 +142,15 @@ anchors_preset = 0
 offset_right = 1359.0
 offset_bottom = 1000.0
 focus_mode = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="PlayButton" type="TextureButton" parent="UI"]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.405
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 0.405
 offset_left = -151.5
 offset_top = 83.5
 offset_right = 151.5
@@ -150,15 +163,16 @@ texture_hover = ExtResource("3_eppf4")
 ignore_texture_size = true
 stretch_mode = 4
 script = ExtResource("2_gwqs7")
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="UI"]
 texture_filter = 1
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = -1
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 0.405
 anchor_right = 0.5
-anchor_bottom = 0.5
+anchor_bottom = 0.405
 offset_left = -145.5
 offset_top = 146.0
 offset_right = 145.5
@@ -169,6 +183,7 @@ text = "PLAY"
 label_settings = SubResource("LabelSettings_s2htw")
 horizontal_alignment = 1
 vertical_alignment = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="CreditsButton" type="TextureButton" parent="UI"]
 layout_mode = 0
@@ -211,7 +226,11 @@ text = "< How to Play"
 label_settings = SubResource("LabelSettings_iprid")
 
 [node name="PlayerNameLabel" type="Label" parent="UI"]
-layout_mode = 0
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.095
+anchor_bottom = -0.095
 offset_left = 346.0
 offset_top = 777.0
 offset_right = 666.0
@@ -219,9 +238,13 @@ offset_bottom = 846.0
 text = "ENTER YOUR NAME:"
 label_settings = SubResource("LabelSettings_37up1")
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="NameField" type="LineEdit" parent="UI"]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.095
+anchor_bottom = -0.095
 offset_left = 701.0
 offset_top = 796.0
 offset_right = 955.0
@@ -235,6 +258,7 @@ max_length = 15
 context_menu_enabled = false
 drag_and_drop_selection_enabled = false
 caret_blink = true
+metadata/_edit_use_anchors_ = true
 
 [node name="LeaderboardButton" type="TextureButton" parent="UI"]
 layout_mode = 0
@@ -259,6 +283,70 @@ grow_horizontal = 2
 grow_vertical = 0
 text = "< Leaderboard"
 label_settings = SubResource("LabelSettings_b8ifn")
+
+[node name="GameModelLabel" type="Label" parent="UI"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -0.003
+anchor_right = 0.0147167
+anchor_bottom = -0.003
+offset_left = 346.0
+offset_top = 777.0
+offset_right = 666.0
+offset_bottom = 846.0
+text = "SELECT GAME MODE:"
+label_settings = SubResource("LabelSettings_37up1")
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ClassicButton" type="TextureButton" parent="UI"]
+layout_mode = 0
+offset_left = 711.0
+offset_top = 796.0
+offset_right = 853.0
+offset_bottom = 818.0
+
+[node name="ClassicModeLabel" type="Label" parent="UI/ClassicButton"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 142.0
+offset_bottom = 25.0
+text = "CLASSIC"
+label_settings = SubResource("LabelSettings_ptvo2")
+
+[node name="ClassicSelect" type="ColorRect" parent="UI/ClassicButton"]
+offset_left = 2.0
+offset_top = 29.0
+offset_right = 142.0
+offset_bottom = 33.0
+color = Color(1, 0.627451, 0, 1)
+
+[node name="ChaosButton" type="TextureButton" parent="UI"]
+layout_mode = 0
+offset_left = 890.0
+offset_top = 797.0
+offset_right = 990.0
+offset_bottom = 818.0
+
+[node name="ChaosModeLabel" type="Label" parent="UI/ChaosButton"]
+texture_filter = 1
+layout_mode = 0
+offset_top = 2.0
+offset_right = 100.0
+offset_bottom = 25.0
+text = "CHAOS
+"
+label_settings = SubResource("LabelSettings_2kxyt")
+
+[node name="ChaosSelect" type="ColorRect" parent="UI/ChaosButton"]
+visible = false
+offset_top = 28.0
+offset_right = 100.0
+offset_bottom = 32.0
+color = Color(1, 0.627451, 0, 1)
 
 [node name="BackBoard" type="CanvasLayer" parent="."]
 layer = -1
@@ -528,6 +616,7 @@ text = "Music"
 label_settings = SubResource("LabelSettings_sudeg")
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="MusicOption"]
 layout_mode = 0
@@ -538,6 +627,7 @@ text = "["
 label_settings = SubResource("LabelSettings_pbf5q")
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="UI/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="UI/PlayButton" to="UI/PlayButton" method="_on_pressed"]
@@ -550,6 +640,12 @@ vertical_alignment = 1
 [connection signal="mouse_entered" from="UI/LeaderboardButton" to="." method="_on_leaderboard_button_mouse_entered"]
 [connection signal="mouse_exited" from="UI/LeaderboardButton" to="." method="_on_leaderboard_button_mouse_exited"]
 [connection signal="pressed" from="UI/LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]
+[connection signal="mouse_entered" from="UI/ClassicButton" to="." method="_on_classic_button_mouse_entered"]
+[connection signal="mouse_exited" from="UI/ClassicButton" to="." method="_on_classic_button_mouse_exited"]
+[connection signal="pressed" from="UI/ClassicButton" to="." method="_on_classic_button_pressed"]
+[connection signal="mouse_entered" from="UI/ChaosButton" to="." method="_on_chaos_button_mouse_entered"]
+[connection signal="mouse_exited" from="UI/ChaosButton" to="." method="_on_chaos_button_mouse_exited"]
+[connection signal="pressed" from="UI/ChaosButton" to="." method="_on_chaos_button_pressed"]
 [connection signal="mouse_entered" from="Credits/MainMenuReturn" to="." method="_on_main_menu_return_mouse_entered"]
 [connection signal="mouse_exited" from="Credits/MainMenuReturn" to="." method="_on_main_menu_return_mouse_exited"]
 [connection signal="pressed" from="Credits/MainMenuReturn" to="." method="_on_main_menu_return_pressed"]

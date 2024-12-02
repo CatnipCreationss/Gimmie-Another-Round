@@ -243,3 +243,40 @@ func _on_options_menu_button_button_down() -> void:
 	$ButtonSound.play()
 	Globals.music_on = not Globals.music_on
 	
+	
+
+func _on_classic_button_mouse_entered() -> void:
+	_enter_label($UI/ClassicButton/ClassicModeLabel)
+
+
+func _on_classic_button_mouse_exited() -> void:
+	_exit_label($UI/ClassicButton/ClassicModeLabel)
+
+
+func _on_classic_button_pressed() -> void:
+	button_sound_player.play()
+	Globals.game_mode = Globals.GameModes.NORMAL
+	
+	_enter_label($UI/ClassicButton/ClassicModeLabel)
+	$UI/ClassicButton/ClassicSelect.show()
+	
+	_exit_label($UI/ChaosButton/ChaosModeLabel)
+	$UI/ChaosButton/ChaosSelect.hide()
+
+func _on_chaos_button_mouse_entered() -> void:
+	_enter_label($UI/ChaosButton/ChaosModeLabel)
+
+
+func _on_chaos_button_mouse_exited() -> void:
+	_exit_label($UI/ChaosButton/ChaosModeLabel)
+
+
+func _on_chaos_button_pressed() -> void:
+	button_sound_player.play()
+	Globals.game_mode = Globals.GameModes.CHAOS
+	
+	_enter_label($UI/ChaosButton/ChaosModeLabel)
+	$UI/ChaosButton/ChaosSelect.show()
+
+	_exit_label($UI/ClassicButton/ClassicModeLabel)
+	$UI/ClassicButton/ClassicSelect.hide()

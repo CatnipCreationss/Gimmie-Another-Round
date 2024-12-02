@@ -301,9 +301,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="ClassicButton" type="TextureButton" parent="UI"]
 layout_mode = 0
-offset_left = 711.0
+offset_left = 701.0
 offset_top = 796.0
-offset_right = 853.0
+offset_right = 843.0
 offset_bottom = 818.0
 
 [node name="ClassicModeLabel" type="Label" parent="UI/ClassicButton"]
@@ -325,9 +325,9 @@ color = Color(1, 0.627451, 0, 1)
 
 [node name="ChaosButton" type="TextureButton" parent="UI"]
 layout_mode = 0
-offset_left = 890.0
+offset_left = 880.0
 offset_top = 797.0
-offset_right = 990.0
+offset_right = 980.0
 offset_bottom = 818.0
 
 [node name="ChaosModeLabel" type="Label" parent="UI/ChaosButton"]

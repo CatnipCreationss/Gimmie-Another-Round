@@ -16,7 +16,7 @@ func _ready() -> void:
 	Input.set_custom_mouse_cursor(custom_cursor, Input.CURSOR_ARROW, mouse)
 	
 	# Populate all rich text bbcode
-	_display_leaderboard()
+	_display_leaderboard("user://normal_leaderboard.json")
 	_write_credits_text()
 	_write_instructions_text()
 	
@@ -212,13 +212,15 @@ func _construct_player_string(data_dict : Dictionary) -> String:
 	return player_substring + "[color=black]" + space_add + stats_string + "[/color]"
 	
 	
-func _display_leaderboard() -> void:
-	var leaderboard_path := ""
-	
-	if Globals.game_mode == Globals.GameModes.NORMAL:
-		leaderboard_path = "user://normal_leaderboard.json"
-	elif Globals.game_mode == Globals.GameModes.CHAOS:
-		leaderboard_path = "user://chaos_leaderboard.json"
+func _display_leaderboard(leaderboard_path : String) -> void:
+	#var leaderboard_path := ""
+	#
+	#if Globals.game_mode == Globals.GameModes.NORMAL:
+		#leaderboard_path = "user://normal_leaderboard.json"
+	#elif Globals.game_mode == Globals.GameModes.CHAOS:
+		#leaderboard_path = "user://chaos_leaderboard.json"
+		
+	var leaderboard_text = ""
 		
 	# Read stored data from JSON file
 	var file_string = FileAccess.get_file_as_string(leaderboard_path)
@@ -228,21 +230,21 @@ func _display_leaderboard() -> void:
 		
 		if data_list != null:
 			for i in range(min(data_list.size(), 10)):
-				leaderboard.append_text(str(i+1) + ".  " + _construct_player_string(data_list[i]) + "\n")
+				leaderboard_text += str(i+1) + ".  " + _construct_player_string(data_list[i]) + "\n"
 			
 			# Display missing entries if there are less than 10 entries in the dictionary
 			if (data_list.size() < 10):
 				var missing = 10 - data_list.size()
 				for i in range(missing):
-					leaderboard.append_text(str(11 - missing + i) + ".  " + "---" + "\n")
+					leaderboard_text += str(11 - missing + i) + ".  " + "---" + "\n"
 	else:
-		leaderboard.append_text("[center][color=black]Looks like no one has played a game yet...[/color][center]")
-
+		leaderboard_text += "[center][color=black]Looks like no one has played a game yet...[/color][center]"
+	
+	leaderboard.parse_bbcode(leaderboard_text)
 
 func _on_options_menu_button_button_down() -> void:
 	$ButtonSound.play()
 	Globals.music_on = not Globals.music_on
-	
 	
 
 func _on_classic_button_mouse_entered() -> void:
@@ -280,3 +282,41 @@ func _on_chaos_button_pressed() -> void:
 
 	_exit_label($UI/ClassicButton/ClassicModeLabel)
 	$UI/ClassicButton/ClassicSelect.hide()
+
+
+func _on_leaderboard_chaos_button_mouse_entered() -> void:
+	_enter_label($Leaderboard/LeaderboardChaosButton/ChaosModeLabel)
+
+
+func _on_leaderboard_chaos_button_mouse_exited() -> void:
+	_exit_label($Leaderboard/LeaderboardChaosButton/ChaosModeLabel)
+
+
+func _on_leaderboard_chaos_button_pressed() -> void:
+	button_sound_player.play()
+	_display_leaderboard("user://chaos_leaderboard.json")
+	
+	_enter_label($Leaderboard/LeaderboardChaosButton/ChaosModeLabel)
+	$Leaderboard/LeaderboardChaosButton/ChaosSelect.show()
+
+	_exit_label($Leaderboard/LeaderboardClassicButton/ClassicModeLabel)
+	$Leaderboard/LeaderboardClassicButton/ClassicSelect.hide()
+
+
+func _on_leaderboard_classic_button_mouse_entered() -> void:
+	_enter_label($Leaderboard/LeaderboardClassicButton/ClassicModeLabel)
+
+
+func _on_leaderboard_classic_button_mouse_exited() -> void:
+	_exit_label($Leaderboard/LeaderboardClassicButton/ClassicModeLabel)
+
+
+func _on_leaderboard_classic_button_pressed() -> void:
+	button_sound_player.play()
+	_display_leaderboard("user://normal_leaderboard.json")
+	
+	_enter_label($Leaderboard/LeaderboardClassicButton/ClassicModeLabel)
+	$Leaderboard/LeaderboardClassicButton/ClassicSelect.show()
+	
+	_exit_label($Leaderboard/LeaderboardChaosButton/ChaosModeLabel)
+	$Leaderboard/LeaderboardChaosButton/ChaosSelect.hide()

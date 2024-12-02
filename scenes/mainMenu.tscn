@@ -563,6 +563,56 @@ text = "< Back to Main Menu
 "
 label_settings = ExtResource("7_8f6dl")
 
+[node name="LeaderboardChaosButton" type="TextureButton" parent="Leaderboard"]
+layout_mode = 0
+offset_left = 708.0
+offset_top = 845.0
+offset_right = 809.0
+offset_bottom = 870.0
+
+[node name="ChaosModeLabel" type="Label" parent="Leaderboard/LeaderboardChaosButton"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = 102.0
+offset_bottom = 27.0
+text = "CHAOS
+"
+label_settings = SubResource("LabelSettings_2kxyt")
+
+[node name="ChaosSelect" type="ColorRect" parent="Leaderboard/LeaderboardChaosButton"]
+visible = false
+offset_left = 2.0
+offset_top = 30.0
+offset_right = 102.0
+offset_bottom = 34.0
+color = Color(1, 0.627451, 0, 1)
+
+[node name="LeaderboardClassicButton" type="TextureButton" parent="Leaderboard"]
+layout_mode = 0
+offset_left = 532.0
+offset_top = 846.0
+offset_right = 673.0
+offset_bottom = 867.0
+
+[node name="ClassicModeLabel" type="Label" parent="Leaderboard/LeaderboardClassicButton"]
+texture_filter = 1
+layout_mode = 0
+offset_left = 1.0
+offset_top = 2.0
+offset_right = 141.0
+offset_bottom = 25.0
+text = "CLASSIC"
+label_settings = SubResource("LabelSettings_ptvo2")
+
+[node name="ClassicSelect" type="ColorRect" parent="Leaderboard/LeaderboardClassicButton"]
+offset_left = 1.0
+offset_top = 29.0
+offset_right = 141.0
+offset_bottom = 33.0
+color = Color(1, 0.627451, 0, 1)
+
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("10_y27q0")
 volume_db = -8.0
@@ -654,4 +704,10 @@ metadata/_edit_use_anchors_ = true
 [connection signal="mouse_entered" from="Leaderboard/MainMenuReturn" to="." method="_on_main_menu_return_mouse_entered"]
 [connection signal="mouse_exited" from="Leaderboard/MainMenuReturn" to="." method="_on_main_menu_return_mouse_exited"]
 [connection signal="pressed" from="Leaderboard/MainMenuReturn" to="." method="_on_main_menu_return_pressed"]
+[connection signal="mouse_entered" from="Leaderboard/LeaderboardChaosButton" to="." method="_on_leaderboard_chaos_button_mouse_entered"]
+[connection signal="mouse_exited" from="Leaderboard/LeaderboardChaosButton" to="." method="_on_leaderboard_chaos_button_mouse_exited"]
+[connection signal="pressed" from="Leaderboard/LeaderboardChaosButton" to="." method="_on_leaderboard_chaos_button_pressed"]
+[connection signal="mouse_entered" from="Leaderboard/LeaderboardClassicButton" to="." method="_on_leaderboard_classic_button_mouse_entered"]
+[connection signal="mouse_exited" from="Leaderboard/LeaderboardClassicButton" to="." method="_on_leaderboard_classic_button_mouse_exited"]
+[connection signal="pressed" from="Leaderboard/LeaderboardClassicButton" to="." method="_on_leaderboard_classic_button_pressed"]
 [connection signal="button_down" from="MusicOption" to="." method="_on_options_menu_button_button_down"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://l0grraw0kyyy"]
+[gd_scene load_steps=27 format=3 uid="uid://l0grraw0kyyy"]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_2ahu4"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="1_l73e8"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="2_h7qca"]
 [ext_resource type="Texture2D" uid="uid://cd58qnwtksuob" path="res://assets/board-background.png" id="2_r4rlf"]
 [ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="3_eppf4"]
+[ext_resource type="Texture2D" uid="uid://b0jy0yf7ls78h" path="res://assets/mainscreenBGv2.jpg" id="3_mkga5"]
 [ext_resource type="LabelSettings" uid="uid://rjdnaduckheq" path="res://assets/button_label.tres" id="7_8f6dl"]
 [ext_resource type="FontFile" uid="uid://c74mumolj3qai" path="res://assets/PressStart2P.ttf" id="8_dytvi"]
 [ext_resource type="LabelSettings" uid="uid://cgefk3043q2w3" path="res://assets/title_label.tres" id="8_i52f4"]
@@ -16,9 +17,11 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_obhl3"]
 font = ExtResource("1_l73e8")
-font_size = 75
+font_size = 68
 outline_size = 25
 outline_color = Color(0.0346994, 0.0130567, 0.00477797, 1)
+shadow_size = 80
+shadow_color = Color(0, 0, 0, 0.176471)
 
 [sub_resource type="LabelSettings" id="LabelSettings_s2htw"]
 font = ExtResource("1_l73e8")
@@ -90,6 +93,7 @@ font_size = 27
 font_color = Color(0.00566115, 0.00566115, 0.00566115, 1)
 
 [node name="MainMenu" type="Node2D"]
+position = Vector2(13, 20)
 script = ExtResource("1_2ahu4")
 
 [node name="Background" type="CanvasLayer" parent="."]
@@ -105,57 +109,61 @@ color = Color(0.239216, 0.141176, 0.0745098, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="Background"]
-offset_left = -183.0
-offset_top = -21.0
-offset_right = 1558.0
-offset_bottom = 1028.0
+visible = false
+anchors_preset = -1
+anchor_right = 0.0326209
+anchor_bottom = 0.036
+offset_left = -9.0
+offset_top = -48.0
+offset_right = 1732.0
+offset_bottom = 1001.0
 texture = ExtResource("2_r4rlf")
 expand_mode = 1
 stretch_mode = 4
 metadata/_edit_use_anchors_ = true
 
+[node name="NewBackground" type="TextureRect" parent="Background"]
+offset_left = -7.0
+offset_top = -3.0
+offset_right = 1783.0
+offset_bottom = 1003.0
+texture = ExtResource("3_mkga5")
+expand_mode = 1
+stretch_mode = 4
+
 [node name="Graphics" type="Node2D" parent="."]
 
 [node name="Label" type="Label" parent="Graphics"]
 texture_filter = 1
-offset_left = -1.0
-offset_top = -83.0
-offset_right = 1357.0
-offset_bottom = 767.0
-text = "<   GIMME   > 
-
-
-
-
-
-
-ANOTHER ROUND!"
+offset_left = -11.0
+offset_top = -23.0
+offset_right = 1766.0
+offset_bottom = 979.0
+text = "< GIMME  ANOTHER ROUND! >"
 label_settings = SubResource("LabelSettings_obhl3")
 horizontal_alignment = 1
 vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
 
 [node name="UI" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 2.0
-offset_top = 14.0
-offset_right = 1361.0
-offset_bottom = 1014.0
+offset_left = -16.0
+offset_top = -21.0
+offset_right = 1769.0
+offset_bottom = 980.0
 focus_mode = 2
-metadata/_edit_use_anchors_ = true
 
 [node name="PlayButton" type="TextureButton" parent="UI"]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 0.405
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.405
+anchor_bottom = 0.5
 offset_left = -151.5
-offset_top = 83.5
+offset_top = 60.5
 offset_right = 151.5
-offset_bottom = 236.5
+offset_bottom = 213.5
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("2_h7qca")
@@ -164,20 +172,19 @@ texture_hover = ExtResource("3_eppf4")
 ignore_texture_size = true
 stretch_mode = 4
 script = ExtResource("2_gwqs7")
-metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="UI"]
 texture_filter = 1
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 0.405
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.405
+anchor_bottom = 0.5
 offset_left = -145.5
-offset_top = 146.0
+offset_top = 123.0
 offset_right = 145.5
-offset_bottom = 174.0
+offset_bottom = 151.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "PLAY"
@@ -188,10 +195,10 @@ metadata/_edit_use_anchors_ = true
 
 [node name="CreditsButton" type="TextureButton" parent="UI"]
 layout_mode = 0
-offset_left = 24.0
-offset_top = 946.0
-offset_right = 223.0
-offset_bottom = 976.0
+offset_left = 1559.0
+offset_top = 62.0
+offset_right = 1715.0
+offset_bottom = 92.0
 
 [node name="Label" type="Label" parent="UI/CreditsButton"]
 texture_filter = 1
@@ -205,17 +212,14 @@ label_settings = ExtResource("7_8f6dl")
 
 [node name="InstructionsButton" type="TextureButton" parent="UI"]
 layout_mode = 1
-anchors_preset = 3
+anchors_preset = 1
 anchor_left = 1.0
-anchor_top = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -253.0
-offset_top = -58.0
-offset_right = -33.0
-offset_bottom = -29.0
+offset_left = -771.0
+offset_top = 62.0
+offset_right = -551.0
+offset_bottom = 91.0
 grow_horizontal = 0
-grow_vertical = 0
 
 [node name="Label" type="Label" parent="UI/InstructionsButton"]
 texture_filter = 1
@@ -230,12 +234,14 @@ label_settings = SubResource("LabelSettings_iprid")
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
-anchor_top = -0.095
-anchor_bottom = -0.095
+anchor_left = -0.059944
+anchor_top = -0.00799201
+anchor_right = -0.059944
+anchor_bottom = -0.00799201
 offset_left = 346.0
-offset_top = 777.0
+offset_top = 825.0
 offset_right = 666.0
-offset_bottom = 846.0
+offset_bottom = 894.0
 text = "ENTER YOUR NAME:"
 label_settings = SubResource("LabelSettings_37up1")
 vertical_alignment = 1
@@ -244,12 +250,14 @@ metadata/_edit_use_anchors_ = true
 [node name="NameField" type="LineEdit" parent="UI"]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = -0.095
-anchor_bottom = -0.095
+anchor_left = -0.059944
+anchor_top = -0.00799201
+anchor_right = -0.059944
+anchor_bottom = -0.00799201
 offset_left = 701.0
-offset_top = 796.0
+offset_top = 844.0
 offset_right = 955.0
-offset_bottom = 826.0
+offset_bottom = 874.0
 theme_override_colors/font_placeholder_color = Color(1, 1, 1, 0.329412)
 theme_override_fonts/font = ExtResource("8_dytvi")
 theme_override_styles/focus = SubResource("StyleBoxFlat_2mp20")
@@ -263,10 +271,10 @@ metadata/_edit_use_anchors_ = true
 
 [node name="LeaderboardButton" type="TextureButton" parent="UI"]
 layout_mode = 0
-offset_left = 561.0
-offset_top = 943.0
-offset_right = 795.0
-offset_bottom = 971.0
+offset_left = 1280.0
+offset_top = 62.0
+offset_right = 1514.0
+offset_bottom = 90.0
 
 [node name="Label" type="Label" parent="UI/LeaderboardButton"]
 texture_filter = 1
@@ -292,10 +300,10 @@ anchors_preset = -1
 anchor_top = -0.003
 anchor_right = 0.0147167
 anchor_bottom = -0.003
-offset_left = 346.0
-offset_top = 777.0
-offset_right = 666.0
-offset_bottom = 846.0
+offset_left = 923.0
+offset_top = 820.003
+offset_right = 1243.0
+offset_bottom = 889.003
 text = "SELECT GAME MODE:"
 label_settings = SubResource("LabelSettings_37up1")
 vertical_alignment = 1
@@ -303,10 +311,10 @@ metadata/_edit_use_anchors_ = true
 
 [node name="ClassicButton" type="TextureButton" parent="UI"]
 layout_mode = 0
-offset_left = 701.0
-offset_top = 796.0
-offset_right = 843.0
-offset_bottom = 818.0
+offset_left = 1278.0
+offset_top = 839.003
+offset_right = 1420.0
+offset_bottom = 861.003
 
 [node name="ClassicModeLabel" type="Label" parent="UI/ClassicButton"]
 texture_filter = 1
@@ -328,10 +336,10 @@ color = Color(1, 0.627451, 0, 1)
 
 [node name="ChaosButton" type="TextureButton" parent="UI"]
 layout_mode = 0
-offset_left = 880.0
-offset_top = 797.0
-offset_right = 980.0
-offset_bottom = 818.0
+offset_left = 1457.0
+offset_top = 840.003
+offset_right = 1557.0
+offset_bottom = 861.003
 
 [node name="ChaosModeLabel" type="Label" parent="UI/ChaosButton"]
 texture_filter = 1
@@ -382,9 +390,9 @@ grow_vertical = 2
 color = Color(0.498039, 0.278431, 0.180392, 1)
 
 [node name="TextureRect" type="TextureRect" parent="BackBoard"]
-offset_left = 239.0
+offset_left = 444.0
 offset_top = 171.0
-offset_right = 1121.0
+offset_right = 1326.0
 offset_bottom = 822.0
 texture = ExtResource("9_op8qg")
 expand_mode = 1
@@ -411,9 +419,9 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -217.0
+offset_left = -12.0
 offset_top = 240.0
-offset_right = 218.0
+offset_right = 423.0
 offset_bottom = 326.0
 grow_horizontal = 2
 text = "CREDITS"
@@ -428,9 +436,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -383.0
+offset_left = -178.0
 offset_top = -125.0
-offset_right = 383.0
+offset_right = 588.0
 offset_bottom = 275.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -441,10 +449,10 @@ bbcode_enabled = true
 [node name="MainMenuReturn" type="TextureButton" parent="Credits"]
 texture_filter = 1
 layout_mode = 0
-offset_left = 24.0
-offset_top = 946.0
-offset_right = 347.0
-offset_bottom = 976.0
+offset_left = 1373.0
+offset_top = 41.0
+offset_right = 1696.0
+offset_bottom = 71.0
 
 [node name="Label" type="Label" parent="Credits/MainMenuReturn"]
 layout_mode = 0
@@ -474,9 +482,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -341.5
+offset_left = -136.5
 offset_top = -272.0
-offset_right = 341.5
+offset_right = 546.5
 offset_bottom = -202.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -493,9 +501,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -384.0
+offset_left = -179.0
 offset_top = -138.0
-offset_right = 382.0
+offset_right = 587.0
 offset_bottom = 314.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -506,10 +514,10 @@ bbcode_enabled = true
 [node name="MainMenuReturn" type="TextureButton" parent="Instructions"]
 texture_filter = 1
 layout_mode = 0
-offset_left = 24.0
-offset_top = 946.0
-offset_right = 347.0
-offset_bottom = 976.0
+offset_left = 1373.0
+offset_top = 41.0
+offset_right = 1696.0
+offset_bottom = 71.0
 
 [node name="Label" type="Label" parent="Instructions/MainMenuReturn"]
 layout_mode = 0
@@ -532,9 +540,9 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -379.0
+offset_left = -174.0
 offset_top = 310.0
-offset_right = 379.0
+offset_right = 584.0
 offset_bottom = 333.0
 grow_horizontal = 2
 text = "LEADERBOARD"
@@ -542,9 +550,9 @@ label_settings = ExtResource("8_i52f4")
 
 [node name="Statistics" type="RichTextLabel" parent="Leaderboard"]
 layout_mode = 0
-offset_left = 305.0
+offset_left = 510.0
 offset_top = 405.0
-offset_right = 1072.0
+offset_right = 1277.0
 offset_bottom = 795.0
 theme_override_constants/line_separation = 20
 theme_override_fonts/normal_font = ExtResource("8_dytvi")
@@ -553,10 +561,10 @@ bbcode_enabled = true
 [node name="MainMenuReturn" type="TextureButton" parent="Leaderboard"]
 texture_filter = 1
 layout_mode = 0
-offset_left = 24.0
-offset_top = 946.0
-offset_right = 347.0
-offset_bottom = 976.0
+offset_left = 1373.0
+offset_top = 41.0
+offset_right = 1696.0
+offset_bottom = 71.0
 
 [node name="Label" type="Label" parent="Leaderboard/MainMenuReturn"]
 layout_mode = 0
@@ -569,9 +577,9 @@ label_settings = ExtResource("7_8f6dl")
 
 [node name="LeaderboardChaosButton" type="TextureButton" parent="Leaderboard"]
 layout_mode = 0
-offset_left = 708.0
+offset_left = 913.0
 offset_top = 845.0
-offset_right = 809.0
+offset_right = 1014.0
 offset_bottom = 870.0
 
 [node name="ChaosModeLabel" type="Label" parent="Leaderboard/LeaderboardChaosButton"]
@@ -586,7 +594,6 @@ text = "CHAOS
 label_settings = SubResource("LabelSettings_2kxyt")
 
 [node name="ChaosSelect" type="ColorRect" parent="Leaderboard/LeaderboardChaosButton"]
-visible = false
 layout_mode = 0
 offset_left = 2.0
 offset_top = 30.0
@@ -596,9 +603,9 @@ color = Color(1, 0.627451, 0, 1)
 
 [node name="LeaderboardClassicButton" type="TextureButton" parent="Leaderboard"]
 layout_mode = 0
-offset_left = 532.0
+offset_left = 737.0
 offset_top = 846.0
-offset_right = 673.0
+offset_right = 878.0
 offset_bottom = 867.0
 
 [node name="ClassicModeLabel" type="Label" parent="Leaderboard/LeaderboardClassicButton"]

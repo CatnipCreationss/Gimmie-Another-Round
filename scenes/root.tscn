@@ -273,7 +273,6 @@ wait_time = 2.5
 wait_time = 5.0
 
 [node name="Area2D" type="Area2D" parent="."]
-visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(890.5, 500.5)
@@ -405,43 +404,34 @@ script = ExtResource("7_tla1y")
 [node name="BottleWalls" type="Node" parent="."]
 
 [node name="BottleWallL" parent="BottleWalls" instance=ExtResource("8_xgmky")]
-visible = false
 position = Vector2(84, 177)
 
 [node name="BottleWallR" parent="BottleWalls" instance=ExtResource("8_xgmky")]
-visible = false
 position = Vector2(1161, 194)
 
 [node name="BottleWallLC" parent="BottleWalls" instance=ExtResource("8_xgmky")]
-visible = false
 position = Vector2(400, 381)
 
 [node name="BottleWallRC" parent="BottleWalls" instance=ExtResource("8_xgmky")]
-visible = false
 position = Vector2(825, 396)
 
 [node name="BottleWallBC" parent="BottleWalls" instance=ExtResource("8_xgmky")]
-visible = false
 position = Vector2(582, 707)
 scale = Vector2(3.8, 0.95)
 
 [node name="BottleWallBCL" parent="BottleWalls" instance=ExtResource("8_xgmky")]
-visible = false
 position = Vector2(342, 692)
 scale = Vector2(3.95, 0.95)
 
 [node name="BottleWallBL" parent="BottleWalls" instance=ExtResource("8_xgmky")]
-visible = false
 position = Vector2(101, 689)
 scale = Vector2(3.95, 0.95)
 
 [node name="BottleWallBCR" parent="BottleWalls" instance=ExtResource("8_xgmky")]
-visible = false
 position = Vector2(816, 699)
 scale = Vector2(3.95, 0.95)
 
 [node name="BottleWallBR" parent="BottleWalls" instance=ExtResource("8_xgmky")]
-visible = false
 position = Vector2(1050, 707)
 scale = Vector2(3.95, 0.95)
 
@@ -462,14 +452,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -249.5
-offset_top = -32.0
-offset_right = 249.5
-offset_bottom = 64.0
+offset_left = -679.0
+offset_top = -31.5
+offset_right = 1099.0
+offset_bottom = 64.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "TIME'S UP!"
 label_settings = SubResource("LabelSettings_icqu7")
+horizontal_alignment = 1
 vertical_alignment = 2
 
 [node name="GimmeAnotherRoundDisplay" type="Control" parent="."]
@@ -484,12 +475,13 @@ offset_bottom = 998.0
 [node name="Label" type="Label" parent="GimmeAnotherRoundDisplay"]
 texture_filter = 1
 layout_mode = 0
-offset_left = 79.0
+offset_left = 2.0
 offset_top = 476.0
-offset_right = 1279.0
+offset_right = 1781.0
 offset_bottom = 567.0
 text = "GIMME ANOTHER ROUND!"
 label_settings = SubResource("LabelSettings_a0j7q")
+horizontal_alignment = 1
 vertical_alignment = 2
 
 [node name="RoundFX" type="AudioStreamPlayer2D" parent="GimmeAnotherRoundDisplay"]

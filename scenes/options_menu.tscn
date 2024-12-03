@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/options_menu.gd" id="1_rqahf"]
 [ext_resource type="PackedScene" uid="uid://l0grraw0kyyy" path="res://scenes/mainMenu.tscn" id="2_213il"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="2_j8l6l"]
-[ext_resource type="Texture2D" uid="uid://be5jsi8bxtfrt" path="res://assets/blurry_background.png" id="3_8ejq6"]
+[ext_resource type="Texture2D" uid="uid://bxux3u2fsnmc8" path="res://assets/blurry_extended_background.png" id="3_p8fja"]
 [ext_resource type="Texture2D" uid="uid://bbhxqxmgjsr45" path="res://assets/button1_ready.png" id="5_2p6b8"]
 [ext_resource type="Texture2D" uid="uid://bu8xn6pq3i16q" path="res://assets/button1_hover.png" id="6_7edro"]
 [ext_resource type="LabelSettings" uid="uid://rjdnaduckheq" path="res://assets/button_label.tres" id="7_kaxkm"]
@@ -62,7 +62,7 @@ font_color = Color(0, 0, 0, 1)
 
 [node name="OptionsMenu" type="Node2D"]
 top_level = true
-position = Vector2(480, 200)
+position = Vector2(693, 200)
 script = ExtResource("1_rqahf")
 dest_scene = ExtResource("2_213il")
 
@@ -71,13 +71,13 @@ material = SubResource("ShaderMaterial_0lcef")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -477.0
+offset_left = -693.0
 offset_top = -200.0
-offset_right = 878.0
-offset_bottom = 807.0
+offset_right = 1085.0
+offset_bottom = 801.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_8ejq6")
+texture = ExtResource("3_p8fja")
 expand_mode = 2
 
 [node name="ColorRect" type="ColorRect" parent="."]
@@ -116,6 +116,7 @@ text = "PAUSE"
 label_settings = SubResource("LabelSettings_j3ojs")
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="ResumeButton" type="TextureButton" parent="."]
 offset_left = 54.0
@@ -126,6 +127,7 @@ texture_normal = ExtResource("5_2p6b8")
 texture_hover = ExtResource("6_7edro")
 ignore_texture_size = true
 stretch_mode = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="Resume" type="Label" parent="ResumeButton"]
 layout_mode = 0
@@ -139,6 +141,7 @@ text = "Resume }"
 label_settings = SubResource("LabelSettings_lvyc8")
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Sound" type="Label" parent="."]
 offset_left = 120.0
@@ -147,6 +150,7 @@ offset_right = 237.0
 offset_bottom = 573.0
 text = "Sound"
 label_settings = ExtResource("7_kaxkm")
+metadata/_edit_use_anchors_ = true
 
 [node name="SoundButton" type="TextureButton" parent="."]
 offset_left = 265.0
@@ -154,6 +158,7 @@ offset_top = 476.0
 offset_right = 329.0
 offset_bottom = 540.0
 texture_normal = ExtResource("9_gdsjw")
+metadata/_edit_use_anchors_ = true
 
 [node name="SoundOn" type="Label" parent="SoundButton"]
 layout_mode = 0
@@ -164,6 +169,7 @@ text = "{"
 label_settings = SubResource("LabelSettings_3qqof")
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Music" type="Label" parent="."]
 offset_left = 123.0
@@ -172,6 +178,7 @@ offset_right = 240.0
 offset_bottom = 503.0
 text = "Music"
 label_settings = ExtResource("7_kaxkm")
+metadata/_edit_use_anchors_ = true
 
 [node name="MusicButton" type="TextureButton" parent="."]
 offset_left = 264.0
@@ -179,6 +186,7 @@ offset_top = 405.0
 offset_right = 328.0
 offset_bottom = 469.0
 texture_normal = ExtResource("9_gdsjw")
+metadata/_edit_use_anchors_ = true
 
 [node name="MusicOn" type="Label" parent="MusicButton"]
 layout_mode = 0
@@ -190,6 +198,7 @@ text = "{"
 label_settings = SubResource("LabelSettings_3qqof")
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Warning" type="Label" parent="."]
 visible = false
@@ -204,6 +213,7 @@ SURE?"
 label_settings = SubResource("LabelSettings_yq1wh")
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="Warning"]
 visible = false
@@ -216,6 +226,7 @@ text = "Your progress won't be saved."
 label_settings = SubResource("LabelSettings_b2mhy")
 horizontal_alignment = 1
 autowrap_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="MainMenuButton" type="TextureButton" parent="."]
 offset_left = 59.0
@@ -226,6 +237,7 @@ texture_normal = ExtResource("5_2p6b8")
 texture_hover = ExtResource("6_7edro")
 ignore_texture_size = true
 stretch_mode = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="Resume" type="Label" parent="MainMenuButton"]
 layout_mode = 0
@@ -239,6 +251,7 @@ text = "Main Menu"
 label_settings = SubResource("LabelSettings_i8fm1")
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Yes" type="TextureButton" parent="."]
 visible = false
@@ -250,6 +263,7 @@ texture_normal = ExtResource("5_2p6b8")
 texture_hover = ExtResource("6_7edro")
 ignore_texture_size = true
 stretch_mode = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="Yes" type="Label" parent="Yes"]
 layout_mode = 0
@@ -265,6 +279,7 @@ label_settings = SubResource("LabelSettings_fa80k")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="No" type="TextureButton" parent="."]
 visible = false
@@ -276,6 +291,7 @@ texture_normal = ExtResource("5_2p6b8")
 texture_hover = ExtResource("6_7edro")
 ignore_texture_size = true
 stretch_mode = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="No" type="Label" parent="No"]
 layout_mode = 0
@@ -290,6 +306,7 @@ label_settings = SubResource("LabelSettings_fa80k")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="ButtonSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("10_i8s3d")

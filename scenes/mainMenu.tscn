@@ -594,6 +594,7 @@ text = "CHAOS
 label_settings = SubResource("LabelSettings_2kxyt")
 
 [node name="ChaosSelect" type="ColorRect" parent="Leaderboard/LeaderboardChaosButton"]
+visible = false
 layout_mode = 0
 offset_left = 2.0
 offset_top = 30.0

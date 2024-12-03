@@ -78,18 +78,18 @@ grow_vertical = 2
 color = Color(0, 0, 0, 0.454902)
 
 [node name="TextureRect" type="TextureRect" parent="Background"]
-offset_left = -183.0
-offset_top = -21.0
-offset_right = 1558.0
-offset_bottom = 1028.0
+offset_left = -15.0
+offset_top = -57.0
+offset_right = 1802.0
+offset_bottom = 1033.0
 texture = ExtResource("2_a0dbt")
 expand_mode = 1
 stretch_mode = 4
 
 [node name="Accent1" type="Label" parent="Background"]
-offset_left = 1089.0
+offset_left = 1289.0
 offset_top = 411.0
-offset_right = 1404.0
+offset_right = 1604.0
 offset_bottom = 625.0
 rotation = -0.261799
 text = "<"
@@ -97,9 +97,9 @@ label_settings = SubResource("LabelSettings_6cmmf")
 vertical_alignment = 2
 
 [node name="Accent 2" type="Label" parent="Background"]
-offset_left = -9.0
+offset_left = 191.0
 offset_top = 342.0
-offset_right = 306.0
+offset_right = 506.0
 offset_bottom = 552.0
 rotation = 0.261799
 text = ">"
@@ -136,9 +136,9 @@ grow_vertical = 2
 color = Color(0.496918, 0.27879, 0.179279, 1)
 
 [node name="TextureRect" type="TextureRect" parent="BackBoard"]
-offset_left = 239.0
+offset_left = 439.0
 offset_top = 92.0
-offset_right = 1121.0
+offset_right = 1321.0
 offset_bottom = 743.0
 texture = ExtResource("4_k4tnd")
 expand_mode = 1
@@ -146,14 +146,15 @@ stretch_mode = 4
 
 [node name="GameOver" type="Control" parent="."]
 anchors_preset = 0
-offset_right = 1360.0
+offset_left = 200.0
+offset_right = 1560.0
 offset_bottom = 1001.0
 
 [node name="LeaderboardButton" type="TextureButton" parent="GameOver"]
 layout_mode = 0
-offset_left = 1098.0
+offset_left = 1320.0
 offset_top = 945.0
-offset_right = 1330.0
+offset_right = 1552.0
 offset_bottom = 974.0
 
 [node name="Label" type="Label" parent="GameOver/LeaderboardButton"]
@@ -279,9 +280,9 @@ vertical_alignment = 1
 [node name="Leaderboard" type="Control" parent="."]
 visible = false
 anchors_preset = 0
-offset_left = -3.0
+offset_left = 197.0
 offset_top = 2.0
-offset_right = 1357.0
+offset_right = 1557.0
 offset_bottom = 1004.0
 
 [node name="Label" type="Label" parent="Leaderboard"]
@@ -309,17 +310,16 @@ bbcode_enabled = true
 
 [node name="ReturnGameStats" type="TextureButton" parent="Leaderboard"]
 layout_mode = 0
-offset_left = 868.0
+offset_left = 1089.0
 offset_top = 936.0
-offset_right = 1335.0
+offset_right = 1557.0
 offset_bottom = 976.0
 
 [node name="Label" type="Label" parent="Leaderboard/ReturnGameStats"]
 texture_filter = 1
 layout_mode = 0
-offset_left = -1.0
 offset_top = 30.0
-offset_right = 469.0
+offset_right = 470.0
 offset_bottom = 53.0
 text = "< Return to Your Game Stats"
 label_settings = SubResource("LabelSettings_mnuaa")
@@ -335,10 +335,11 @@ theme_override_fonts/normal_font = ExtResource("3_kcrra")
 bbcode_enabled = true
 
 [node name="MainMenuReturn" type="TextureButton" parent="."]
+texture_filter = 1
 layout_mode = 0
-offset_left = 24.0
+offset_left = 34.0
 offset_top = 946.0
-offset_right = 223.0
+offset_right = 233.0
 offset_bottom = 976.0
 script = ExtResource("9_3kgf2")
 dest_scene = ExtResource("10_4witt")
@@ -354,23 +355,26 @@ label_settings = SubResource("LabelSettings_s3bej")
 [node name="BulletHoles" type="Node" parent="."]
 
 [node name="BGMusicEND" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(200, 0)
 stream = ExtResource("10_4jql0")
 volume_db = -9.0
 autoplay = true
 
 [node name="ShootSound" type="AudioStreamPlayer2D" parent="."]
-position = Vector2(829, 777)
+position = Vector2(1029, 777)
 stream = ExtResource("13_ossr3")
 volume_db = 0.99
 attenuation = 2.82
 bus = &"Sound"
 
 [node name="ButtonSound" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(200, 0)
 stream = ExtResource("11_oy57u")
 pitch_scale = 1.4
 bus = &"Sound"
 
 [node name="ButtonParticles" type="CPUParticles2D" parent="."]
+position = Vector2(200, 0)
 emitting = false
 amount = 5
 one_shot = true
@@ -388,6 +392,7 @@ scale_amount_max = 5.0
 color = Color(1, 0.627451, 0, 1)
 
 [node name="ShootParticles" type="CPUParticles2D" parent="."]
+position = Vector2(200, 0)
 emitting = false
 amount = 3
 lifetime = 2.0

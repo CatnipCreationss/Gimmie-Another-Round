@@ -227,8 +227,8 @@ func _is_hit_on_background(event: InputEventMouse) -> bool:
 		var ex = event.global_position.x
 		var ey = event.global_position.y
 		
-		var bx = b.position.x
-		var by = b.position.y
+		var bx = b.global_position.x
+		var by = b.global_position.y
 		var bw = b.size.x
 		var bh = b.size.y
 		

@@ -81,18 +81,21 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 					emit_signal("bottle_hit") # This needs to be emitted at the end, so next round is correctly set up if this is the last bottle
 				if type == bottle_type.time_inc:
 					#emit_signal("time_inc")
-					bottle_sprite.play("time", 1)
+					bottle_sprite.play("time", 15)
 					
 					emit_signal("time_inc")
 					
 				if type == bottle_type.combo:
+					bottle_sprite.play("combo", 15)
 					emit_signal("combo")
 					
 					
 				if type == bottle_type.random:
+					bottle_sprite.play("random", 15)
 					emit_signal("random")
 					
 				if type == bottle_type.shrink:
+					bottle_sprite.play("shrink", 15)
 					emit_signal("shrink")
 					
 				else:

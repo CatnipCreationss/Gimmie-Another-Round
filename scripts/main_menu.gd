@@ -26,6 +26,8 @@ func _ready() -> void:
 	else:
 		name_field.text = Globals.player_name
 		
+	Globals.game_mode = Globals.GameModes.NORMAL
+	
 	update_music_state()
 	update_sound_state()
 	

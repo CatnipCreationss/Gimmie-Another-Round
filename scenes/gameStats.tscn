@@ -365,11 +365,15 @@ position = Vector2(1029, 777)
 stream = ExtResource("13_ossr3")
 volume_db = 0.99
 attenuation = 2.82
+bus = &"Sound"
+playback_type = 1
 
 [node name="ButtonSound" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(200, 0)
 stream = ExtResource("11_oy57u")
 pitch_scale = 1.4
+bus = &"Sound"
+playback_type = 1
 
 [node name="ButtonParticles" type="CPUParticles2D" parent="."]
 position = Vector2(200, 0)

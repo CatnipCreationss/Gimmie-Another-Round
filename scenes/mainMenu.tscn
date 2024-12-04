@@ -636,6 +636,8 @@ autoplay = true
 stream = ExtResource("11_tacvn")
 volume_db = 3.0
 pitch_scale = 1.4
+bus = &"Sound"
+playback_type = 1
 
 [node name="ButtonParticles" type="CPUParticles2D" parent="."]
 emitting = false

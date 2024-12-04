@@ -264,6 +264,8 @@ metadata/_edit_use_anchors_ = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TimerBar"]
 stream = ExtResource("8_0bcjt")
+bus = &"Sound"
+playback_type = 1
 
 [node name="TimeTimer" type="Timer" parent="TimerBar"]
 wait_time = 2.5
@@ -397,6 +399,8 @@ metadata/_edit_use_anchors_ = true
 stream = SubResource("AudioStream_3tmw0")
 volume_db = 0.99
 attenuation = 2.82842
+bus = &"Sound"
+playback_type = 1
 script = ExtResource("7_tla1y")
 
 [node name="BottleWalls" type="Node" parent="."]
@@ -484,6 +488,8 @@ vertical_alignment = 2
 
 [node name="RoundFX" type="AudioStreamPlayer2D" parent="GimmeAnotherRoundDisplay"]
 volume_db = -2.0
+bus = &"Sound"
+playback_type = 1
 script = ExtResource("11_ibyjd")
 
 [node name="OptionsMenuButton" type="TextureButton" parent="."]

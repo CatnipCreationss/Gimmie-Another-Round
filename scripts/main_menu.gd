@@ -26,21 +26,17 @@ func _ready() -> void:
 	else:
 		name_field.text = Globals.player_name
 		
+	update_music_state()
 		
-
+	if Globals.sound_on:
+		$SoundOption/Label.visible = true
+	else:
+		$SoundOption/Label.visible = false
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if !Globals.music_on:
-		$AudioStreamPlayer2D.playing = false
-	else:
-		if !$AudioStreamPlayer2D.playing:
-			$AudioStreamPlayer2D.playing = true
-			
-	if Globals.music_on:
-		$MusicOption/Label.visible = true
-	else:
-		$MusicOption/Label.visible = false
-		
+	
+	update_music_state()
 	if Globals.sound_on:
 		$SoundOption/Label.visible = true
 	else:
@@ -60,6 +56,17 @@ func _on_credits_button_pressed() -> void:
 	_emit_button_particles($UI/CreditsButton)
 		
 	
+func update_music_state():
+	if Globals.music_on:
+		$AudioStreamPlayer2D.volume_db = 0
+	else:
+		$AudioStreamPlayer2D.volume_db = -80
+			
+	if Globals.music_on:
+		$MusicOption/Label.visible = true
+	else:
+		$MusicOption/Label.visible = false
+		
 # Go to main menu	
 func _on_main_menu_return_pressed() -> void:
 	# Show mainscreen elements

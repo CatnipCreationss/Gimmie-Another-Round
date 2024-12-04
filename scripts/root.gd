@@ -64,11 +64,7 @@ func _ready():
 	print("Player Name: " + Globals.player_name)
 	game_start_time = Time.get_ticks_msec()
 	
-	#manually setting the bus
-	$TimerBar/AudioStreamPlayer2D.bus = "Sound"
-	$SoundEffects.bus = "Sound"
-	$GimmeAnotherRoundDisplay/RoundFX.bus = "Sound"
-	
+	update_music_state()
 
 # Organize spawn points!
 func initialize_spawn_points():
@@ -84,6 +80,12 @@ func get_spawn_markers(group: String, marker_names: Array) -> Array:
 		markers.append($spawnpoints.get_node(group + "/" + marker))
 	return markers
 
+func update_music_state():
+	if Globals.music_on:
+		$BGMusic.volume_db = 0
+	else:
+		$BGMusic.volume_db = -80
+		
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if hit_streak > max_streak:
@@ -99,12 +101,7 @@ func _process(_delta: float) -> void:
 		
 	_update_streak_on_screen()
 	_update_multiplier_on_screen()
-	
-	if !Globals.music_on:
-		$BGMusic.playing = false
-	else:
-		if !$BGMusic.playing:
-			$BGMusic.playing = true
+	update_music_state()
 	#print(clicks)
 	#print(max_streak)
 	#print(hit_streak)
@@ -543,18 +540,11 @@ func _on_options_menu_resume_game() -> void:
 	Globals.game_paused = false
 
 func _on_options_menu_check_music() -> void:
-	if $BGMusic.playing:
-		$BGMusic.stop() 
-	else:
-		if !$BGMusic.playing:
-			$BGMusic.play()
+	update_music_state()
 			
 func _emit_shoot_particles() -> void:
 		shoot_particles.global_position = get_global_mouse_position()
 		shoot_particles.restart()
 
 func _on_options_menu_check_sound() -> void:
-	if Globals.sound_on:
-		AudioServer.set_bus_mute(Globals.sound_bus, false) 
-	else:
-		AudioServer.set_bus_mute(Globals.sound_bus, true) 
+	AudioServer.set_bus_mute(Globals.sound_bus, not AudioServer.is_bus_mute(Globals.sound_bus)) 

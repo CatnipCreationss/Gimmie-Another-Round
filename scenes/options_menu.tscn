@@ -310,6 +310,8 @@ metadata/_edit_use_anchors_ = true
 
 [node name="ButtonSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("10_i8s3d")
+bus = &"Sound"
+playback_type = 1
 
 [connection signal="button_down" from="ResumeButton" to="." method="_on_resume_button_button_down"]
 [connection signal="button_down" from="SoundButton" to="." method="_on_sound_button_button_down"]

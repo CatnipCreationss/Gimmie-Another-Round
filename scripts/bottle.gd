@@ -37,7 +37,6 @@ func _ready() -> void:
 		#$HealthBar.show_percentage = true
 	else:
 		$HealthBar.value = 1
-		print(9)
 		$HealthBar.visible = false
 	match type:
 		bottle_type.normal:
@@ -68,7 +67,6 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 			if order == get_parent().get_parent().get("next_bottle_to_shoot") or type != bottle_type.normal:
 				$HealthBar.value -= 1
 			else:
-				print(1)
 				emit_signal("bottle_miss")
 			#$HealthBar
 			#print(get_parent().get_parent().get("next_bottle_to_shoot"))

@@ -404,16 +404,16 @@ script = ExtResource("7_tla1y")
 [node name="BottleWalls" type="Node" parent="."]
 
 [node name="BottleWallL" parent="BottleWalls" instance=ExtResource("8_xgmky")]
-position = Vector2(84, 177)
+position = Vector2(82, 177)
 
 [node name="BottleWallR" parent="BottleWalls" instance=ExtResource("8_xgmky")]
 position = Vector2(1161, 194)
 
 [node name="BottleWallLC" parent="BottleWalls" instance=ExtResource("8_xgmky")]
-position = Vector2(400, 381)
+position = Vector2(401, 381)
 
 [node name="BottleWallRC" parent="BottleWalls" instance=ExtResource("8_xgmky")]
-position = Vector2(825, 396)
+position = Vector2(827, 395)
 
 [node name="BottleWallBC" parent="BottleWalls" instance=ExtResource("8_xgmky")]
 position = Vector2(582, 707)
@@ -432,7 +432,7 @@ position = Vector2(816, 699)
 scale = Vector2(3.95, 0.95)
 
 [node name="BottleWallBR" parent="BottleWalls" instance=ExtResource("8_xgmky")]
-position = Vector2(1050, 707)
+position = Vector2(1053, 707)
 scale = Vector2(3.95, 0.95)
 
 [node name="TimeUpDisplay" type="Control" parent="."]

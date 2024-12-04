@@ -53,7 +53,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if is_moving == true:
-		global_position.x += SPEED*delta
+		var rand_speed = randf_range(0.8,1.2)
+		global_position.x += SPEED*rand_speed*delta
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if !Globals.game_paused:

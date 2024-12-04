@@ -16,6 +16,8 @@ func _on_pressed() -> void:
 	# Must reload the scene in case it was previously unloaded (in which it would have no children)
 	if (Globals.game_mode == Globals.GameModes.CHAOS):
 		destination_scene = load("res://scenes/chaos.tscn")
+	elif (Globals.game_mode == Globals.GameModes.ZEN):
+		destination_scene = load("res://scenes/zen.tscn")
 	else:
 		destination_scene = load("res://scenes/root.tscn")
 	

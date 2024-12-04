@@ -275,6 +275,8 @@ func _on_classic_button_pressed() -> void:
 	
 	_exit_label($UI/ChaosButton/ChaosModeLabel)
 	$UI/ChaosButton/ChaosSelect.hide()
+	_exit_label($UI/ZenButton/ZenModeLabel)
+	$UI/ZenButton/ZenSelect.hide()
 
 func _on_chaos_button_mouse_entered() -> void:
 	_enter_label($UI/ChaosButton/ChaosModeLabel)
@@ -293,6 +295,8 @@ func _on_chaos_button_pressed() -> void:
 
 	_exit_label($UI/ClassicButton/ClassicModeLabel)
 	$UI/ClassicButton/ClassicSelect.hide()
+	_exit_label($UI/ZenButton/ZenModeLabel)
+	$UI/ZenButton/ZenSelect.hide()
 
 
 func _on_leaderboard_chaos_button_mouse_entered() -> void:
@@ -337,3 +341,21 @@ func _on_sound_option_button_down() -> void:
 	Globals.sound_on = not Globals.sound_on
 	AudioServer.set_bus_mute(Globals.sound_bus, not AudioServer.is_bus_mute(Globals.sound_bus)) 
 	
+
+func _on_zen_button_pressed() -> void:
+	button_sound_player.play()
+	Globals.game_mode = Globals.GameModes.ZEN
+	
+	_enter_label($UI/ZenButton/ZenModeLabel)
+	$UI/ZenButton/ZenSelect.show()
+
+	_exit_label($UI/ChaosButton/ChaosModeLabel)
+	$UI/ChaosButton/ChaosSelect.hide()
+	_exit_label($UI/ClassicButton/ClassicModeLabel)
+	$UI/ClassicButton/ClassicSelect.hide()
+
+func _on_zen_button_mouse_entered() -> void:
+	_enter_label($UI/ZenButton/ZenModeLabel)
+
+func _on_zen_button_mouse_exited() -> void:
+	_exit_label($UI/ZenButton/ZenModeLabel)

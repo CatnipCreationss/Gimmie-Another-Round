@@ -459,21 +459,6 @@ func save_to_leaderboard():
 func _compare_scores(player1, player2):
 	return player1["Score"] > player2["Score"]
 	
-func _on_timer_bar_game_over() -> void:
-	$BGMusic.volume_db *= 1.8
-	sound_controller.play_sound("game_over")
-	game_end_time = Time.get_ticks_msec()
-	save_to_file()
-	save_to_leaderboard()
-	print("game_over")
-	print()
-	
-	# Display Time's Up before transition to stats page
-	$TimeUpDisplay.visible = true
-	await get_tree().create_timer(2.5).timeout
-	
-	get_tree().change_scene_to_packed(gameStatsScene)
-	
 
 func _spawn_bullet_hole() -> void: 
 	var bullethole = bullet_hole_scene.instantiate()
@@ -514,3 +499,18 @@ func _emit_shoot_particles() -> void:
 
 func _on_options_menu_check_sound() -> void:
 	AudioServer.set_bus_mute(Globals.sound_bus, not AudioServer.is_bus_mute(Globals.sound_bus)) 
+
+func _on_imdone_pressed() -> void:
+	#$BGMusic.volume_db *= 1.8
+	sound_controller.play_sound("game_over")
+	game_end_time = Time.get_ticks_msec()
+	save_to_file()
+	save_to_leaderboard()
+	print("game_over")
+	print()
+	
+	# Display Time's Up before transition to stats page
+	$TimeUpDisplay.visible = true
+	await get_tree().create_timer(2).timeout
+	
+	get_tree().change_scene_to_packed(gameStatsScene)

@@ -1,11 +1,13 @@
-[gd_scene load_steps=17 format=3 uid="uid://cohwage3nwgmr"]
+[gd_scene load_steps=21 format=3 uid="uid://cohwage3nwgmr"]
 
 [ext_resource type="Script" path="res://scripts/zen.gd" id="1_dj6k5"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="3_o32s2"]
 [ext_resource type="Texture2D" uid="uid://c2i7ooo6nf4yf" path="res://assets/mainBGv2.jpg" id="4_vvgd5"]
 [ext_resource type="Script" path="res://scripts/score.gd" id="7_scmhy"]
 [ext_resource type="Script" path="res://scripts/sound_effects.gd" id="8_iler7"]
+[ext_resource type="Texture2D" uid="uid://dw25ms75kwtp6" path="res://assets/pause_hover.png" id="9_hdwe1"]
 [ext_resource type="PackedScene" uid="uid://cowloxckdpha7" path="res://scenes/bottle_wall.tscn" id="9_u06yk"]
+[ext_resource type="Texture2D" uid="uid://cgx8h1emwiusv" path="res://assets/checkbox_hover.png" id="9_ubb1b"]
 [ext_resource type="Script" path="res://scripts/round_fx.gd" id="10_b6i5j"]
 [ext_resource type="Texture2D" uid="uid://eu3vh5wsdesj" path="res://assets/checkbox.png" id="11_egy61"]
 [ext_resource type="Texture2D" uid="uid://bbt04sy4yvxce" path="res://assets/pause.png" id="11_m8xul"]
@@ -33,6 +35,21 @@ font_size = 60
 font_color = Color(1, 0.627451, 0, 1)
 outline_size = 25
 outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_nilff"]
+font = ExtResource("3_o32s2")
+font_size = 31
+font_color = Color(0, 0, 0, 1)
+outline_size = 3
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_w87n0"]
+font = ExtResource("3_o32s2")
+font_size = 60
+font_color = Color(0.948775, 0.302774, 0, 1)
+outline_size = 25
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
 
 [node name="Zen" type="Node2D"]
 script = ExtResource("1_dj6k5")
@@ -439,6 +456,8 @@ offset_top = 852.0
 offset_right = 148.0
 offset_bottom = 952.0
 texture_normal = ExtResource("11_m8xul")
+texture_pressed = ExtResource("9_hdwe1")
+texture_hover = ExtResource("9_hdwe1")
 stretch_mode = 0
 metadata/_edit_use_anchors_ = true
 
@@ -456,15 +475,54 @@ texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 169.0
-offset_top = 853.0
-offset_right = 385.0
-offset_bottom = 953.0
+offset_left = 174.0
+offset_top = 852.0
+offset_right = 274.0
+offset_bottom = 952.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("11_egy61")
+texture_pressed = ExtResource("9_ubb1b")
+texture_hover = ExtResource("9_ubb1b")
 ignore_texture_size = true
 stretch_mode = 0
+
+[node name="Label" type="Label" parent="Imdone"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 65.0
+offset_right = 73.0
+offset_bottom = 88.0
+text = "S"
+label_settings = SubResource("LabelSettings_nilff")
+
+[node name="TimeUpDisplay" type="Control" parent="."]
+visible = false
+z_index = 4
+layout_mode = 3
+anchors_preset = 0
+offset_top = -3.0
+offset_right = 1360.0
+offset_bottom = 998.0
+
+[node name="TimeUp" type="Label" parent="TimeUpDisplay"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -679.0
+offset_top = -31.5
+offset_right = 1099.0
+offset_bottom = 64.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "NO MORE ROUNDS!"
+label_settings = SubResource("LabelSettings_w87n0")
+horizontal_alignment = 1
+vertical_alignment = 2
 
 [connection signal="timeout" from="BonusTimer" to="." method="_on_bonus_timer_timeout"]
 [connection signal="timeout" from="BonusTimer" to="BonusTimer" method="_on_timeout"]
@@ -474,4 +532,4 @@ stretch_mode = 0
 [connection signal="check_music" from="OptionsMenu" to="." method="_on_options_menu_check_music"]
 [connection signal="check_sound" from="OptionsMenu" to="." method="_on_options_menu_check_sound"]
 [connection signal="resume_game" from="OptionsMenu" to="." method="_on_options_menu_resume_game"]
-[connection signal="button_down" from="Imdone" to="." method="_on_options_menu_button_button_down"]
+[connection signal="pressed" from="Imdone" to="." method="_on_imdone_pressed"]

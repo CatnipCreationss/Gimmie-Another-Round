@@ -467,7 +467,7 @@ z_index = 3
 
 [node name="BGMusic" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("13_81o8q")
-volume_db = -2.971
+volume_db = -5.0
 autoplay = true
 
 [node name="Imdone" type="TextureButton" parent="."]

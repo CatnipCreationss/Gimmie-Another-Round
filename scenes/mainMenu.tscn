@@ -660,6 +660,7 @@ offset_bottom = 33.0
 color = Color(1, 0.627451, 0, 1)
 
 [node name="LeaderboardZenButton" type="TextureButton" parent="Leaderboard"]
+layout_mode = 0
 offset_left = 1050.0
 offset_top = 845.0
 offset_right = 1151.0
@@ -678,6 +679,7 @@ label_settings = SubResource("LabelSettings_t5ukv")
 
 [node name="ZenSelect" type="ColorRect" parent="Leaderboard/LeaderboardZenButton"]
 visible = false
+layout_mode = 0
 offset_left = 2.0
 offset_top = 29.0
 offset_right = 65.0

@@ -82,7 +82,7 @@ func get_spawn_markers(group: String, marker_names: Array) -> Array:
 
 func update_music_state():
 	if Globals.music_on:
-		$BGMusic.volume_db = 0
+		$BGMusic.volume_db = -2
 	else:
 		$BGMusic.volume_db = -80
 		
@@ -492,7 +492,7 @@ func _compare_scores(player1, player2):
 	return player1["Score"] > player2["Score"]
 	
 func _on_timer_bar_game_over() -> void:
-	$BGMusic.volume_db *= 1.8
+	$BGMusic.volume_db *= 1.5
 	sound_controller.play_sound("game_over")
 	game_end_time = Time.get_ticks_msec()
 	save_to_file()

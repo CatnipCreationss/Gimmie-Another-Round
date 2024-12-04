@@ -264,6 +264,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TimerBar"]
 stream = ExtResource("8_0bcjt")
+volume_db = 12.0
 bus = &"Sound"
 playback_type = 1
 
@@ -513,6 +514,7 @@ z_index = 3
 
 [node name="BGMusic" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("9_wm7dq")
+volume_db = -5.0
 autoplay = true
 
 [connection signal="game_over" from="TimerBar" to="." method="_on_timer_bar_game_over"]

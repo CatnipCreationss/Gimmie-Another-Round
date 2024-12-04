@@ -81,7 +81,7 @@ func get_spawn_markers(group: String, marker_names: Array) -> Array:
 
 func update_music_state():
 	if Globals.music_on:
-		$BGMusic.volume_db = 0
+		$BGMusic.volume_db = -2
 	else:
 		$BGMusic.volume_db = -80
 		

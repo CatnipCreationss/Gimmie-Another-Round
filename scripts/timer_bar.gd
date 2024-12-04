@@ -91,7 +91,7 @@ func restart_timer() -> void:
 func play_ticking_sound():
 	if (default_color == Color.ORANGE_RED or default_color == Color.AQUA) and !$AudioStreamPlayer2D.playing:
 		$AudioStreamPlayer2D.play()
-	elif default_color != Color.ORANGE_RED:
+	elif default_color != Color.ORANGE_RED or !game_on:
 		$AudioStreamPlayer2D.stop()
 	
 

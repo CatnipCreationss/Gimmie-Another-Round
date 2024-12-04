@@ -37,24 +37,29 @@ func _ready() -> void:
 		#$HealthBar.show_percentage = true
 	else:
 		$HealthBar.value = 1
+		print(9)
 		$HealthBar.visible = false
 	match type:
 		bottle_type.normal:
-			bottle_sprite.play("default")
+			bottle_sprite.play("default", 0)
+			bottle_sprite.scale = Vector2(2,2)
 		bottle_type.time_inc:
-			bottle_sprite.play("time") # 230 495 <- important
+			bottle_sprite.play("time", 0) # 230 495 <- important
+			#bottle_sprite.scale = Vector2(2,2)
 		bottle_type.shrink:
-			bottle_sprite.play("shrink") 
+			bottle_sprite.play("shrink", 0) 
 		bottle_type.combo:
-			bottle_sprite.play("combo")
+			bottle_sprite.play("combo", 0)
 		bottle_type.random:
-			bottle_sprite.play("random")
+			bottle_sprite.play("random", 0)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if is_moving == true:
 		var rand_speed = randf_range(0.8,1.2)
 		global_position.x += SPEED*rand_speed*delta
+	if bottle_sprite.is_playing() == false:
+		queue_free()  # Despawn the bottle
 
 func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if !Globals.game_paused:
@@ -70,22 +75,26 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 				if type == bottle_type.normal and order == get_parent().get_parent().get("next_bottle_to_shoot"): # Goes to the parent node, the root/main scene. Checks if the bottle "order" is the scene "order" so ensure the right bottle is deleted and the others aren't
 					print("Correct bottle: " + str(order)) # Debugging
 					get_parent().get_parent().set("next_bottle_to_shoot", order + 1)  # Increment the next bottle number pn the root node
-					queue_free()  # Despawn the bottle
+					bottle_sprite.play("default", 15)
+					#queue_free()  # Despawn the bottle
 					
 					emit_signal("bottle_hit") # This needs to be emitted at the end, so next round is correctly set up if this is the last bottle
-				elif type == bottle_type.time_inc:
+				if type == bottle_type.time_inc:
+					#emit_signal("time_inc")
+					bottle_sprite.play("time", 1)
+					
 					emit_signal("time_inc")
-					queue_free()  # Despawn the bottle
-				elif type == bottle_type.combo:
+					
+				if type == bottle_type.combo:
 					emit_signal("combo")
-					#$BonusTimer.start()
-					queue_free()  # Despawn the bottle
-				elif type == bottle_type.random:
+					
+					
+				if type == bottle_type.random:
 					emit_signal("random")
-					queue_free()
-				elif type == bottle_type.shrink:
+					
+				if type == bottle_type.shrink:
 					emit_signal("shrink")
-					queue_free()
+					
 				else:
 					emit_signal("bottle_miss")
 					print("Wrong bottle: " + str(order)) # Debugging

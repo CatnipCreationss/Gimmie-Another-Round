@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://djlfn6bfivspd"]
+[gd_scene load_steps=26 format=3 uid="uid://djlfn6bfivspd"]
 
 [ext_resource type="Script" path="res://scripts/bottle.gd" id="1_morep"]
 [ext_resource type="Texture2D" uid="uid://be7ekkmd15n2t" path="res://assets/bottle.png" id="2_vv41a"]
@@ -6,12 +6,62 @@
 [ext_resource type="Texture2D" uid="uid://be3a7qu68h7fc" path="res://assets/orangebottle.png" id="4_jqu0n"]
 [ext_resource type="Texture2D" uid="uid://dv648qr7ltv82" path="res://assets/beerbottle.png" id="4_xkudn"]
 [ext_resource type="Texture2D" uid="uid://d06hy8nkfpsvh" path="res://assets/darkbottle.png" id="5_ped48"]
+[ext_resource type="Texture2D" uid="uid://d4cufch1rijbg" path="res://assets/yellowshatter.png" id="6_kmm28"]
 [ext_resource type="Texture2D" uid="uid://bywekfw0j2op4" path="res://assets/greybottle.png" id="7_u2ovu"]
 [ext_resource type="Texture2D" uid="uid://358uw1plkqy3" path="res://assets/green.tres" id="7_v4q6p"]
 [ext_resource type="Texture2D" uid="uid://se6r4d4gcytg" path="res://assets/greenbottle.png" id="8_kp6fp"]
+[ext_resource type="Texture2D" uid="uid://bip5e0smglupa" path="res://assets/greenshatter.png" id="10_5ohsc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g665s"]
 size = Vector2(116, 247)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtcyq"]
+atlas = ExtResource("6_kmm28")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3yhn"]
+atlas = ExtResource("6_kmm28")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_miyo0"]
+atlas = ExtResource("6_kmm28")
+region = Rect2(400, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7uekq"]
+atlas = ExtResource("6_kmm28")
+region = Rect2(600, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tey6r"]
+atlas = ExtResource("6_kmm28")
+region = Rect2(800, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dekcn"]
+atlas = ExtResource("6_kmm28")
+region = Rect2(1000, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yn525"]
+atlas = ExtResource("10_5ohsc")
+region = Rect2(0, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osw6b"]
+atlas = ExtResource("10_5ohsc")
+region = Rect2(200, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_glepx"]
+atlas = ExtResource("10_5ohsc")
+region = Rect2(400, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jyjua"]
+atlas = ExtResource("10_5ohsc")
+region = Rect2(600, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilo0b"]
+atlas = ExtResource("10_5ohsc")
+region = Rect2(800, 0, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kw0tm"]
+atlas = ExtResource("10_5ohsc")
+region = Rect2(1000, 0, 200, 200)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_sao3g"]
 animations = [{
@@ -26,8 +76,26 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("4_xkudn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtcyq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3yhn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_miyo0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7uekq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tey6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dekcn")
 }],
-"loop": true,
+"loop": false,
 "name": &"default",
 "speed": 5.0
 }, {
@@ -50,8 +118,26 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("8_kp6fp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yn525")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osw6b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_glepx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jyjua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ilo0b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kw0tm")
 }],
-"loop": true,
+"loop": false,
 "name": &"time",
 "speed": 5.0
 }]
@@ -67,7 +153,7 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_vv41a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, -0.5)
+position = Vector2(0, -6.66667)
 shape = SubResource("RectangleShape2D_g665s")
 metadata/_edit_lock_ = true
 
@@ -84,9 +170,12 @@ horizontal_alignment = 1
 vertical_alignment = 2
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(0.5, 0.5)
+position = Vector2(0, -5)
+scale = Vector2(1.75, 1.75)
 sprite_frames = SubResource("SpriteFrames_sao3g")
-metadata/_edit_lock_ = true
+animation = &"time"
+frame = 6
+frame_progress = 1.0
 
 [node name="HealthBar" type="TextureProgressBar" parent="."]
 offset_left = -83.0

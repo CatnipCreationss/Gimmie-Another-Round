@@ -27,13 +27,15 @@ func spawn_bottles(count):
 		
 		# Select a random bonus bottle type
 		var bottle_type = Bottle.bottle_type.random
-		match randi_range(1, 4): # if 4 nothing happens so the default is shrink to make it harder haha
-			1:
+		var type = randi_range(1, 4) # if 4 nothing happens so the default is shrink to make it harder haha
+		if type == 1:
 				bottle_type = Bottle.bottle_type.time_inc
-			2:
+		elif type == 2:
 				bottle_type = Bottle.bottle_type.combo
-			3:
+		elif type == 3:
 				bottle_type = Bottle.bottle_type.shrink
+		elif type == 4:
+			bottle_type = Bottle.bottle_type.random
 		
 		# Create a bottle instance with the selected type
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)

@@ -264,7 +264,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TimerBar"]
 stream = ExtResource("8_0bcjt")
-bus = &"Sound"
 
 [node name="TimeTimer" type="Timer" parent="TimerBar"]
 wait_time = 2.5
@@ -398,7 +397,6 @@ metadata/_edit_use_anchors_ = true
 stream = SubResource("AudioStream_3tmw0")
 volume_db = 0.99
 attenuation = 2.82842
-bus = &"Sound"
 script = ExtResource("7_tla1y")
 
 [node name="BottleWalls" type="Node" parent="."]
@@ -486,15 +484,7 @@ vertical_alignment = 2
 
 [node name="RoundFX" type="AudioStreamPlayer2D" parent="GimmeAnotherRoundDisplay"]
 volume_db = -2.0
-bus = &"Sound"
 script = ExtResource("11_ibyjd")
-
-[node name="BGMusic" type="AudioStreamPlayer2D" parent="."]
-position = Vector2(-1166, 2.00214)
-scale = Vector2(1, 0.999999)
-stream = ExtResource("9_wm7dq")
-volume_db = 10.0
-autoplay = true
 
 [node name="OptionsMenuButton" type="TextureButton" parent="."]
 texture_filter = 1
@@ -514,6 +504,10 @@ metadata/_edit_use_anchors_ = true
 [node name="OptionsMenu" parent="." instance=ExtResource("12_w2l1r")]
 visible = false
 z_index = 3
+
+[node name="BGMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_wm7dq")
+autoplay = true
 
 [connection signal="game_over" from="TimerBar" to="." method="_on_timer_bar_game_over"]
 [connection signal="timeout" from="TimerBar/TimeTimer" to="TimerBar" method="_on_time_timer_timeout"]

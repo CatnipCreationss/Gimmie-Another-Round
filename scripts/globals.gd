@@ -3,9 +3,11 @@ extends Node
 var player_name = ""
 var number_of_bottles := 5
 var game_paused = false
+
 var music_on := true
 var sound_on := true
 var sound_bus := AudioServer.get_bus_index("Sound")
+
 enum GameModes {NORMAL, CHAOS}
 var game_mode := GameModes.NORMAL
 

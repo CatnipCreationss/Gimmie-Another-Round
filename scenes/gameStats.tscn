@@ -365,13 +365,11 @@ position = Vector2(1029, 777)
 stream = ExtResource("13_ossr3")
 volume_db = 0.99
 attenuation = 2.82
-bus = &"Sound"
 
 [node name="ButtonSound" type="AudioStreamPlayer2D" parent="."]
 position = Vector2(200, 0)
 stream = ExtResource("11_oy57u")
 pitch_scale = 1.4
-bus = &"Sound"
 
 [node name="ButtonParticles" type="CPUParticles2D" parent="."]
 position = Vector2(200, 0)
@@ -418,8 +416,8 @@ color = Color(0.431797, 0.237326, 0.1504, 1)
 [connection signal="pressed" from="GameOver/PlayButton" to="GameOver/PlayButton" method="_on_pressed"]
 [connection signal="mouse_entered" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_mouse_entered"]
 [connection signal="mouse_exited" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_mouse_exited"]
-[connection signal="pressed" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_pressed"]
 [connection signal="pressed" from="Leaderboard/ReturnGameStats" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_pressed"]
 [connection signal="mouse_entered" from="MainMenuReturn" to="MainMenuReturn" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="MainMenuReturn" to="MainMenuReturn" method="_on_mouse_exited"]
 [connection signal="pressed" from="MainMenuReturn" to="." method="_on_button_pressed"]

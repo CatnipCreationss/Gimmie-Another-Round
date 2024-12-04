@@ -18,8 +18,6 @@ func _ready() -> void:
 	_display_stats()
 	_display_leaderboard()
 	_display_gametip()
-	$ShootSound.bus = "Sound"
-	$ButtonSound.bus = "Sound"
 	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.

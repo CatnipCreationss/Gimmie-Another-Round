@@ -68,6 +68,7 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 			if order == get_parent().get_parent().get("next_bottle_to_shoot") or type != bottle_type.normal:
 				$HealthBar.value -= 1
 			else:
+				print(1)
 				emit_signal("bottle_miss")
 			#$HealthBar
 			#print(get_parent().get_parent().get("next_bottle_to_shoot"))
@@ -79,22 +80,22 @@ func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> voi
 					#queue_free()  # Despawn the bottle
 					
 					emit_signal("bottle_hit") # This needs to be emitted at the end, so next round is correctly set up if this is the last bottle
-				if type == bottle_type.time_inc:
+				elif type == bottle_type.time_inc:
 					#emit_signal("time_inc")
 					bottle_sprite.play("time", 15)
 					
 					emit_signal("time_inc")
 					
-				if type == bottle_type.combo:
+				elif type == bottle_type.combo:
 					bottle_sprite.play("combo", 15)
 					emit_signal("combo")
 					
 					
-				if type == bottle_type.random:
+				elif type == bottle_type.random:
 					bottle_sprite.play("random", 15)
 					emit_signal("random")
 					
-				if type == bottle_type.shrink:
+				elif type == bottle_type.shrink:
 					bottle_sprite.play("shrink", 15)
 					emit_signal("shrink")
 					

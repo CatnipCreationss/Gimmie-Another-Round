@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://cohwage3nwgmr"]
+[gd_scene load_steps=21 format=3 uid="uid://cjeeenaqlf3fo"]
 
 [ext_resource type="Script" path="res://scripts/zen.gd" id="1_dj6k5"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="3_o32s2"]

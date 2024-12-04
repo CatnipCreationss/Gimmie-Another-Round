@@ -339,6 +339,7 @@ offset_bottom = 33.0
 color = Color(1, 0.627451, 0, 1)
 
 [node name="ZenButton" type="TextureButton" parent="UI"]
+layout_mode = 0
 offset_left = 1596.0
 offset_top = 842.0
 offset_right = 1696.0

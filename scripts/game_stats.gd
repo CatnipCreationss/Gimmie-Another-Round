@@ -105,6 +105,8 @@ func _display_leaderboard() -> void:
 	
 	if Globals.game_mode == Globals.GameModes.NORMAL:
 		leaderboard_path = "user://normal_leaderboard.json"
+	elif Globals.game_mode == Globals.GameModes.ZEN:
+		leaderboard_path = "user://zen_leaderboard.json"
 	elif Globals.game_mode == Globals.GameModes.CHAOS:
 		leaderboard_path = "user://chaos_leaderboard.json"
 		

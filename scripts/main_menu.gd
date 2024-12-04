@@ -27,20 +27,13 @@ func _ready() -> void:
 		name_field.text = Globals.player_name
 		
 	update_music_state()
-		
-	if Globals.sound_on:
-		$SoundOption/Label.visible = true
-	else:
-		$SoundOption/Label.visible = false
+	update_sound_state()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	
 	update_music_state()
-	if Globals.sound_on:
-		$SoundOption/Label.visible = true
-	else:
-		$SoundOption/Label.visible = false
+	update_sound_state()
 
 # Go to credits
 func _on_credits_button_pressed() -> void:
@@ -67,6 +60,12 @@ func update_music_state():
 	else:
 		$MusicOption/Label.visible = false
 		
+func update_sound_state():
+	if Globals.sound_on:
+		$SoundOption/Label.visible = true
+	else:
+		$SoundOption/Label.visible = false
+	
 # Go to main menu	
 func _on_main_menu_return_pressed() -> void:
 	# Show mainscreen elements
@@ -330,7 +329,6 @@ func _on_leaderboard_classic_button_pressed() -> void:
 	
 	_exit_label($Leaderboard/LeaderboardChaosButton/ChaosModeLabel)
 	$Leaderboard/LeaderboardChaosButton/ChaosSelect.hide()
-
 
 func _on_sound_option_button_down() -> void:
 	$ButtonSound.play()

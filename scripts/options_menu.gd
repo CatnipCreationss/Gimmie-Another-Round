@@ -24,8 +24,6 @@ func _process(delta: float) -> void:
 	else:
 		$SoundButton/SoundOn.visible = false
 		
-	emit_signal("check_sound")
-
 
 func _on_music_button_button_down() -> void:
 	button_sound_player.play()

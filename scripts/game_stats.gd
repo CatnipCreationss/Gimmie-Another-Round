@@ -19,18 +19,17 @@ func _ready() -> void:
 	_display_leaderboard()
 	_display_gametip()
 	
+	update_music_state()
+	
+func update_music_state():
 	if Globals.music_on:
 		$BGMusicEND.volume_db = 0
 	else:
 		$BGMusicEND.volume_db = -80
-	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Globals.music_on:
-		$BGMusicEND.volume_db = 0
-	else:
-		$BGMusicEND.volume_db = -80
+	update_music_state()
 	
 func _display_stats() -> void:
 	# Read stored data from JSON file

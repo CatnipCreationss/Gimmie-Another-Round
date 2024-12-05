@@ -87,9 +87,9 @@ expand_mode = 1
 stretch_mode = 4
 
 [node name="Accent1" type="Label" parent="Background"]
-offset_left = 1289.0
+offset_left = 1286.0
 offset_top = 411.0
-offset_right = 1604.0
+offset_right = 1601.0
 offset_bottom = 625.0
 rotation = -0.261799
 text = "<"

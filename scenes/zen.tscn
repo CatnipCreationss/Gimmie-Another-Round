@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://cjeeenaqlf3fo"]
+[gd_scene load_steps=21 format=3 uid="uid://kydj7q4e2gp5"]
 
 [ext_resource type="Script" path="res://scripts/zen.gd" id="1_dj6k5"]
 [ext_resource type="FontFile" uid="uid://btjy2pt03hbs7" path="res://assets/Pixel-Western.ttf" id="3_o32s2"]
@@ -264,6 +264,7 @@ shape = SubResource("RectangleShape2D_gtfxt")
 [node name="ScoreMultiplier" type="Node2D" parent="."]
 
 [node name="Border" type="ColorRect" parent="ScoreMultiplier"]
+visible = false
 offset_left = 1357.0
 offset_top = 192.0
 offset_right = 1635.0
@@ -273,6 +274,7 @@ color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="ScoreMultiplier"]
+visible = false
 offset_left = 1363.0
 offset_top = 198.0
 offset_right = 1629.0
@@ -280,6 +282,20 @@ offset_bottom = 261.0
 mouse_filter = 2
 color = Color(0.498039, 0.278431, 0.180392, 1)
 metadata/_edit_use_anchors_ = true
+
+[node name="BiggerBorder" type="ColorRect" parent="ScoreMultiplier"]
+offset_left = 1294.0
+offset_top = 191.0
+offset_right = 1708.0
+offset_bottom = 266.0
+color = Color(0, 0, 0, 1)
+
+[node name="BiggerRect" type="ColorRect" parent="ScoreMultiplier"]
+offset_left = 1301.0
+offset_top = 197.0
+offset_right = 1702.0
+offset_bottom = 260.0
+color = Color(0.498039, 0.278431, 0.180392, 1)
 
 [node name="Label" type="Label" parent="ScoreMultiplier"]
 texture_filter = 1
@@ -330,7 +346,25 @@ mouse_filter = 2
 color = Color(0.498039, 0.278431, 0.180392, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="Score"]
+[node name="BiggerBorder" type="ColorRect" parent="Score"]
+offset_left = -205.0
+offset_top = -62.0
+offset_right = 209.0
+offset_bottom = 66.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="BiggerRect" type="ColorRect" parent="Score"]
+offset_left = -198.0
+offset_top = -56.0
+offset_right = 210.0
+offset_bottom = 62.0
+scale = Vector2(0.98, 0.98)
+color = Color(0.498039, 0.278431, 0.180392, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="OldLabel" type="Label" parent="Score"]
+visible = false
 offset_left = -137.0
 offset_top = -11.0
 offset_right = 140.0
@@ -341,6 +375,17 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Score"]
+texture_filter = 1
+offset_left = -197.0
+offset_top = 17.0
+offset_right = 211.0
+offset_bottom = 40.0
+theme_override_fonts/font = ExtResource("3_o32s2")
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
 
 [node name="Streak" type="Node2D" parent="."]
 position = Vector2(1499, 331)
@@ -363,7 +408,22 @@ mouse_filter = 2
 color = Color(0.498039, 0.278431, 0.180392, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="Streak"]
+[node name="BiggerBorder" type="ColorRect" parent="Streak"]
+offset_left = -205.0
+offset_top = -61.0
+offset_right = 209.0
+offset_bottom = 14.0
+color = Color(0, 0, 0, 1)
+
+[node name="BiggerRect" type="ColorRect" parent="Streak"]
+offset_left = -198.0
+offset_top = -55.0
+offset_right = 203.0
+offset_bottom = 8.0
+color = Color(0.498039, 0.278431, 0.180392, 1)
+
+[node name="OldLabel" type="Label" parent="Streak"]
+visible = false
 offset_left = -129.0
 offset_top = -40.0
 offset_right = 122.0
@@ -374,6 +434,17 @@ text = "x0"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Streak"]
+offset_left = -198.0
+offset_top = -15.0
+offset_right = 191.0
+offset_bottom = 10.0
+theme_override_fonts/font = ExtResource("3_o32s2")
+theme_override_font_sizes/font_size = 24
+text = "x0
+"
+horizontal_alignment = 1
 
 [node name="SoundEffects" type="AudioStreamPlayer2D" parent="."]
 stream = SubResource("AudioStream_3tmw0")

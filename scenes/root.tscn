@@ -285,6 +285,7 @@ shape = SubResource("RectangleShape2D_gtfxt")
 [node name="ScoreMultiplier" type="Node2D" parent="."]
 
 [node name="Border" type="ColorRect" parent="ScoreMultiplier"]
+visible = false
 offset_left = 1357.0
 offset_top = 192.0
 offset_right = 1635.0
@@ -294,6 +295,7 @@ color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="ScoreMultiplier"]
+visible = false
 offset_left = 1363.0
 offset_top = 198.0
 offset_right = 1629.0
@@ -301,6 +303,20 @@ offset_bottom = 261.0
 mouse_filter = 2
 color = Color(0.498039, 0.278431, 0.180392, 1)
 metadata/_edit_use_anchors_ = true
+
+[node name="BiggerBorder" type="ColorRect" parent="ScoreMultiplier"]
+offset_left = 1294.0
+offset_top = 191.0
+offset_right = 1708.0
+offset_bottom = 266.0
+color = Color(0, 0, 0, 1)
+
+[node name="BiggerRect" type="ColorRect" parent="ScoreMultiplier"]
+offset_left = 1301.0
+offset_top = 197.0
+offset_right = 1702.0
+offset_bottom = 260.0
+color = Color(0.498039, 0.278431, 0.180392, 1)
 
 [node name="Label" type="Label" parent="ScoreMultiplier"]
 texture_filter = 1
@@ -330,10 +346,11 @@ horizontal_alignment = 1
 vertical_alignment = 2
 
 [node name="Score" type="Node2D" parent="."]
-position = Vector2(1498, 85)
+position = Vector2(1504, 85)
 script = ExtResource("4_x5eu8")
 
 [node name="Border" type="ColorRect" parent="Score"]
+visible = false
 offset_left = -142.0
 offset_top = -61.0
 offset_right = 136.0
@@ -343,6 +360,7 @@ color = Color(0, 0, 0, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="Score"]
+visible = false
 offset_left = -136.0
 offset_top = -55.0
 offset_right = 130.0
@@ -351,7 +369,25 @@ mouse_filter = 2
 color = Color(0.498039, 0.278431, 0.180392, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="Score"]
+[node name="BiggerBorder" type="ColorRect" parent="Score"]
+offset_left = -211.0
+offset_top = -62.0
+offset_right = 203.0
+offset_bottom = 66.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="BiggerRect" type="ColorRect" parent="Score"]
+offset_left = -204.0
+offset_top = -56.0
+offset_right = 204.0
+offset_bottom = 62.0
+scale = Vector2(0.98, 0.98)
+color = Color(0.498039, 0.278431, 0.180392, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="OldLabel" type="Label" parent="Score"]
+visible = false
 offset_left = -137.0
 offset_top = -11.0
 offset_right = 140.0
@@ -361,6 +397,19 @@ theme_override_font_sizes/font_size = 32
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Score"]
+texture_filter = 1
+offset_left = -204.0
+offset_top = 18.0
+offset_right = 203.0
+offset_bottom = 46.0
+theme_override_fonts/font = ExtResource("5_nmldb")
+theme_override_font_sizes/font_size = 32
+text = "0
+"
+horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Streak" type="Node2D" parent="."]
@@ -384,7 +433,22 @@ mouse_filter = 2
 color = Color(0.498039, 0.278431, 0.180392, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="Streak"]
+[node name="BiggerBorder" type="ColorRect" parent="Streak"]
+offset_left = -205.0
+offset_top = -61.0
+offset_right = 209.0
+offset_bottom = 14.0
+color = Color(0, 0, 0, 1)
+
+[node name="BiggerRect" type="ColorRect" parent="Streak"]
+offset_left = -198.0
+offset_top = -55.0
+offset_right = 203.0
+offset_bottom = 8.0
+color = Color(0.498039, 0.278431, 0.180392, 1)
+
+[node name="OldLabel" type="Label" parent="Streak"]
+visible = false
 offset_left = -129.0
 offset_top = -40.0
 offset_right = 122.0
@@ -395,6 +459,17 @@ text = "x0"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Streak"]
+texture_filter = 1
+offset_left = -199.0
+offset_top = -15.0
+offset_right = 194.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("5_nmldb")
+theme_override_font_sizes/font_size = 24
+text = "x0"
+horizontal_alignment = 1
 
 [node name="SoundEffects" type="AudioStreamPlayer2D" parent="."]
 stream = SubResource("AudioStream_3tmw0")

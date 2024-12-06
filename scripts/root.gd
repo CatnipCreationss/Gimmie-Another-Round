@@ -361,7 +361,7 @@ func _spawn_new_round() -> void:
 		$BGMusic.pitch_scale += 0.025
 
 func miss_bottle(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
-	if event is InputEventMouseButton and event.pressed:
+	if event is InputEventMouseButton and event.pressed and Input.is_action_pressed("MOUSE_BUTTON_LEFT"):
 		#clicks += 1
 		var bottle_clicked = false
 		
@@ -548,3 +548,11 @@ func _emit_shoot_particles() -> void:
 
 func _on_options_menu_check_sound() -> void:
 	AudioServer.set_bus_mute(Globals.sound_bus, not AudioServer.is_bus_mute(Globals.sound_bus)) 
+	
+func _unhandled_input(event: InputEvent):
+	if event is InputEventMouseButton:  # Ensure it's a button event
+		if event.button_index == MOUSE_BUTTON_WHEEL_UP or event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			return
+	# Process other inputs here
+
+	# Process other inputs here

@@ -83,98 +83,98 @@ vertical_alignment = 2
 [node name="left" type="Node" parent="spawnpoints"]
 
 [node name="markerL11" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(163, 459)
+position = Vector2(163, 463)
 
 [node name="markerL12" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(246, 459)
+position = Vector2(246, 463)
 
 [node name="markerL13" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(340, 459)
+position = Vector2(340, 463)
 
 [node name="markerL21" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(165, 538)
+position = Vector2(165, 542)
 
 [node name="markerL22" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(248, 538)
+position = Vector2(248, 542)
 
 [node name="markerL23" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(342, 538)
+position = Vector2(342, 542)
 
 [node name="markerL31" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(168, 617)
+position = Vector2(168, 621)
 
 [node name="markerL32" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(251, 617)
+position = Vector2(251, 621)
 
 [node name="markerL33" type="Marker2D" parent="spawnpoints/left"]
-position = Vector2(345, 617)
+position = Vector2(345, 621)
 
 [node name="right" type="Node" parent="spawnpoints"]
 
 [node name="markerR11" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(912, 459)
+position = Vector2(912, 463)
 
 [node name="markerR12" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(995, 459)
+position = Vector2(995, 463)
 
 [node name="markerR13" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(1089, 459)
+position = Vector2(1089, 463)
 
 [node name="markerR21" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(911, 538)
+position = Vector2(911, 542)
 
 [node name="markerR22" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(994, 538)
+position = Vector2(994, 542)
 
 [node name="markerR23" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(1088, 538)
+position = Vector2(1088, 542)
 
 [node name="markerR31" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(914, 617)
+position = Vector2(914, 621)
 
 [node name="markerR32" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(997, 617)
+position = Vector2(997, 621)
 
 [node name="markerR33" type="Marker2D" parent="spawnpoints/right"]
-position = Vector2(1091, 617)
+position = Vector2(1091, 621)
 
 [node name="centre" type="Node" parent="spawnpoints"]
 
 [node name="markerC11" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(466, 459)
+position = Vector2(466, 463)
 
 [node name="markerC12" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(569, 459)
+position = Vector2(569, 463)
 
 [node name="markerC13" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(675, 459)
+position = Vector2(675, 463)
 
 [node name="markerC21" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(465, 538)
+position = Vector2(465, 542)
 
 [node name="markerC22" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(568, 538)
+position = Vector2(568, 542)
 
 [node name="markerC23" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(674, 538)
+position = Vector2(674, 542)
 
 [node name="markerC31" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(468, 617)
+position = Vector2(468, 621)
 
 [node name="markerC32" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(571, 617)
+position = Vector2(571, 621)
 
 [node name="markerC33" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(677, 617)
+position = Vector2(677, 621)
 
 [node name="markerC14" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(777, 459)
+position = Vector2(777, 463)
 
 [node name="markerC24" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(776, 538)
+position = Vector2(776, 542)
 
 [node name="markerC34" type="Marker2D" parent="spawnpoints/centre"]
-position = Vector2(779, 617)
+position = Vector2(779, 621)
 
 [node name="seats" type="Node" parent="spawnpoints"]
 
@@ -277,6 +277,7 @@ wait_time = 5.0
 [node name="Area2D" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+visible = false
 position = Vector2(890.5, 500.5)
 shape = SubResource("RectangleShape2D_gtfxt")
 

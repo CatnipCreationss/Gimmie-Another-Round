@@ -46,9 +46,10 @@ func _ready() -> void:
 			bottle_sprite.play("time", 0) # 230 495 <- important
 			#bottle_sprite.scale = Vector2(2,2)
 		bottle_type.shrink:
-			bottle_sprite.play("shrink", 0) 
+			bottle_sprite.play("shrink", 0)
 		bottle_type.combo:
 			bottle_sprite.play("combo", 0)
+			self.position.y += 5
 		bottle_type.random:
 			bottle_sprite.play("random", 0)
 

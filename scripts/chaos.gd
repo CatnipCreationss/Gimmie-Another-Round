@@ -39,7 +39,7 @@ func spawn_bottles(count):
 		
 		# Create a bottle instance with the selected type
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
-		if round_number >= 5 and randi_range(0, 4) == 0:
+		if round_number >= 1 and randi_range(0, 0) == 0:
 			bottle_instance.is_moving = true
 		if round_number >= 10 and randi_range(0, 4) == 0:
 			bottle_instance.has_health = true

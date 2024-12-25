@@ -117,6 +117,9 @@ func _on_bottle_bottle_hit(bottle_obj: Bottle) -> void:
 		alivebottles.erase(bottle_obj)
 		
 	if curr_bottles == 0:
+		if $BonusTimer.is_stopped() == false:
+				$BonusTimer.stop() # Makes it so the timer inc doesnt go between rounds
+				$BonusTimer.wait_time = 5
 		_spawn_new_round()
 
 

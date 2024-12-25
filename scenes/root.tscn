@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://yo58anw51o4i"]
+[gd_scene load_steps=20 format=3 uid="uid://yo58anw51o4i"]
 
 [ext_resource type="Script" path="res://scripts/root.gd" id="1_lt8k8"]
 [ext_resource type="PackedScene" uid="uid://qslnskn1nyvs" path="res://scenes/gameStats.tscn" id="2_l2xo5"]
@@ -13,7 +13,6 @@
 [ext_resource type="Script" path="res://scripts/round_fx.gd" id="11_ibyjd"]
 [ext_resource type="PackedScene" path="res://scenes/options_menu.tscn" id="12_w2l1r"]
 [ext_resource type="Texture2D" uid="uid://bbt04sy4yvxce" path="res://assets/pause.png" id="13_qeu2f"]
-[ext_resource type="PackedScene" uid="uid://djlfn6bfivspd" path="res://scenes/bottle.tscn" id="14_mtbaj"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_fatx4"]
 font = ExtResource("5_nmldb")
@@ -592,10 +591,6 @@ z_index = 3
 stream = ExtResource("9_wm7dq")
 volume_db = -5.0
 autoplay = true
-
-[node name="bottle" parent="." instance=ExtResource("14_mtbaj")]
-position = Vector2(1715, 527)
-is_moving = true
 
 [connection signal="game_over" from="TimerBar" to="." method="_on_timer_bar_game_over"]
 [connection signal="timeout" from="TimerBar/TimeTimer" to="TimerBar" method="_on_time_timer_timeout"]

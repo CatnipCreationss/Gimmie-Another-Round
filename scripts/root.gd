@@ -560,5 +560,5 @@ func _unhandled_input(event: InputEvent):
 
 
 func _on_area_2d_area_exited(area: Area2D) -> void:
-	if area is Bottle:
+	if area is Bottle and (area.position.x < 90 or area.position.x > 1200):
 			_on_bottle_bottle_hit(area)

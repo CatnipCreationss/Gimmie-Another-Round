@@ -39,7 +39,7 @@ func spawn_bottles(count):
 		
 		# Create a bottle instance with the selected type
 		var bottle_instance = create_bottle_instance(totalspawn, bottle_type)
-		if round_number >= 1 and randi_range(0, 0) == 0:
+		if round_number >= 1 and randi_range(0, 4) == 0:
 			bottle_instance.is_moving = true
 		if round_number >= 10 and randi_range(0, 4) == 0:
 			bottle_instance.has_health = true
@@ -56,7 +56,7 @@ func spawn_bottles(count):
 		bottle_instance.set("order", i + 1)
 		curr_bottles += 1
 	# Log that only bonus bottles were spawned
-	print("Spawned", count, "bonus bottles")
+	# print("Spawned", count, "bonus bottles")
 
 func create_bottle_instance(totalspawn: Array, bottle_type: Bottle.bottle_type) -> Node2D:
 	var bottle_instance = bottlescene.instantiate()
@@ -200,11 +200,11 @@ func _on_shrink_bottle_hit(bottle) -> void:
 			var bot = alivebottles[i]
 			if bot and bot.is_inside_tree(): # Ensure the bottle is valid and still in the scene
 				bot.scale *= .5
-				bot.position -= Vector2(0, -20)
+				bot.position += Vector2(0, 15)
 	else:
 		shrink = false
 		for i in range(alivebottles.size()):
 			var bot = alivebottles[i]
 			if bot and bot.is_inside_tree():
 				bot.scale /= .5
-				bot.position += Vector2(0, -20)
+				bot.position += Vector2(0, -15)

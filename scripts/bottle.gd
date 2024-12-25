@@ -10,7 +10,7 @@ var SPEED = 50
 var tmp = 0 # Debugging spawn locations
 var order = 0  # Sets the order on which it has to get shot
 
-var is_moving = false
+@export var is_moving = false
 var is_math = false
 var has_health = false
 var chaos = false
@@ -116,3 +116,7 @@ func _on_area_entered(area: Area2D) -> void:
 
 #func _on_bonus_timer_timeout() -> void:
 	#emit_signal("combo_over")
+
+
+func _on_area_exited(area: Area2D) -> void:
+	pass # Replace with function body.

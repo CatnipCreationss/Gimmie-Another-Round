@@ -558,6 +558,8 @@ func _unhandled_input(event: InputEvent):
 	# Process other inputs here
 
 
+
 func _on_area_2d_area_exited(area: Area2D) -> void:
 	if area is Bottle:
 			_on_bottle_bottle_hit(area)
+

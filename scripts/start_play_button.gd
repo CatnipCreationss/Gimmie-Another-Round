@@ -22,3 +22,4 @@ func _on_pressed() -> void:
 		destination_scene = load("res://scenes/root.tscn")
 	
 	get_tree().change_scene_to_packed(destination_scene)
+	

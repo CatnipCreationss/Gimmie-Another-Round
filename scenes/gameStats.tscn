@@ -418,8 +418,8 @@ color = Color(0.431797, 0.237326, 0.1504, 1)
 
 [connection signal="mouse_entered" from="GameOver/LeaderboardButton" to="." method="_on_leaderboard_button_mouse_entered"]
 [connection signal="mouse_exited" from="GameOver/LeaderboardButton" to="." method="_on_leaderboard_button_mouse_exited"]
-[connection signal="pressed" from="GameOver/LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]
 [connection signal="pressed" from="GameOver/LeaderboardButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="GameOver/LeaderboardButton" to="." method="_on_leaderboard_button_pressed"]
 [connection signal="pressed" from="GameOver/PlayButton" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="GameOver/PlayButton" to="GameOver/PlayButton" method="_on_pressed"]
 [connection signal="mouse_entered" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_mouse_entered"]
@@ -428,6 +428,6 @@ color = Color(0.431797, 0.237326, 0.1504, 1)
 [connection signal="pressed" from="Leaderboard/ReturnGameStats" to="." method="_on_return_game_stats_pressed"]
 [connection signal="mouse_entered" from="MainMenuReturn" to="MainMenuReturn" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="MainMenuReturn" to="MainMenuReturn" method="_on_mouse_exited"]
-[connection signal="pressed" from="MainMenuReturn" to="." method="_on_main_menu_return_pressed"]
 [connection signal="pressed" from="MainMenuReturn" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MainMenuReturn" to="." method="_on_main_menu_return_pressed"]
 [connection signal="pressed" from="MainMenuReturn" to="MainMenuReturn" method="_on_pressed"]

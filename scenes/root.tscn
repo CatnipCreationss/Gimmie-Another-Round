@@ -9,7 +9,7 @@
 [ext_resource type="Script" path="res://scripts/sound_effects.gd" id="7_tla1y"]
 [ext_resource type="AudioStream" uid="uid://lg7n5ginchkg" path="res://assets/tickingsound.mp3" id="8_0bcjt"]
 [ext_resource type="PackedScene" uid="uid://cowloxckdpha7" path="res://scenes/bottle_wall.tscn" id="8_xgmky"]
-[ext_resource type="AudioStream" uid="uid://c65d2njranjrq" path="res://assets/gamemusic.ogg" id="9_wm7dq"]
+[ext_resource type="AudioStream" uid="uid://yooplfj315p" path="res://assets/gamemusic.ogg" id="9_wm7dq"]
 [ext_resource type="Script" path="res://scripts/round_fx.gd" id="11_ibyjd"]
 [ext_resource type="PackedScene" path="res://scenes/options_menu.tscn" id="12_w2l1r"]
 [ext_resource type="Texture2D" uid="uid://bbt04sy4yvxce" path="res://assets/pause.png" id="13_qeu2f"]

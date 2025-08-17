@@ -71,7 +71,7 @@ func gameplayStop():
 	if not SDK: return
 	SDK.game.gameplayStop()
 
-func happytime():
+func happytime(): # IDK if we need this tbh but it's there if we do
 	if not SDK: return
 	SDK.game.happytime()
 
